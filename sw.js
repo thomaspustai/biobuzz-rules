@@ -1,6 +1,6 @@
 // BIOBUZZ rules: offline support.
-// Bump VERSION whenever you upload changed files, so phones pick them up.
-const VERSION = "biobuzz-v4";
+// Bump VERSION whenever you upload changed files.
+const VERSION = "biobuzz-v5";
 const SHELL = [
   "./",
   "index.html",
@@ -13,10 +13,17 @@ const SHELL = [
   "pdf.min.js",
   "pdf.worker.min.js"
 ];
+// Files that change when the app is updated: always try the network first.
+const FRESH = ["", "index.html", "rules.json", "questions.json", "manifest.json"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: "reload" skips the browser's own HTTP cache, so an old copy is never saved.
+  e.waitUntil(
+    caches.open(VERSION)
+      .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", e => {
@@ -27,6 +34,12 @@ self.addEventListener("activate", e => {
   );
 });
 
+const scopePath = () => new URL(self.registration.scope).pathname;
+function relPath(url) {
+  const sp = scopePath();
+  return url.pathname.startsWith(sp) ? url.pathname.slice(sp.length) : null;
+}
+
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -34,24 +47,36 @@ self.addEventListener("fetch", e => {
   const sameOrigin = url.origin === self.location.origin;
   const font = FONT_HOSTS.includes(url.hostname);
   if (!sameOrigin && !font) return;
+  const rel = sameOrigin ? relPath(url) : null;
 
-  // Serve from cache straight away, refresh the cache in the background.
-  e.respondWith(
-    caches.open(VERSION).then(async cache => {
-      const key = req.mode === "navigate" ? "index.html" : req;
-      const cached = await cache.match(key, { ignoreSearch: sameOrigin });
-      const network = fetch(req)
-        .then(res => {
-          if (res && (res.ok || res.type === "opaque")) cache.put(key, res.clone());
-          return res;
-        })
-        .catch(() => null);
-      if (cached) {
-        e.waitUntil(network);
-        return cached;
+  // App pages and question files: network first, saved copy only when offline.
+  if (req.mode === "navigate" || (rel !== null && FRESH.includes(rel))) {
+    const key = req.mode === "navigate" || rel === "" ? "index.html" : rel;
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      try {
+        const res = await fetch(new Request(key, { cache: "no-cache" }));
+        if (res.ok) cache.put(key, res.clone());
+        return res;
+      } catch (err) {
+        const cached = await cache.match(key);
+        return cached || new Response("You're offline and the app isn't saved yet. Open it once with internet.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
-      const res = await network;
-      return res || new Response("Offline and not cached yet.", { status: 503, headers: { "Content-Type": "text/plain" } });
-    })
-  );
+    })());
+    return;
+  }
+
+  // Big files that rarely change (PDF viewer, icons, fonts): cache first.
+  e.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const cached = await cache.match(req, { ignoreSearch: sameOrigin });
+    if (cached) return cached;
+    try {
+      const res = await fetch(req);
+      if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
+      return res;
+    } catch (err) {
+      return new Response("", { status: 503 });
+    }
+  })());
 });

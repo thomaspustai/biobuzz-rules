@@ -646,7 +646,12 @@ Q=qj.filter(q=>q.kind!=="qbox"&&RM[q.answer==="NONE"?q.related:q.answer]);QB=qj.
 $("loading").remove();route();startSync()}
 catch(e){$("loading").textContent="Couldn't load the questions. Check your connection and reload."}}
 boot();
-if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost"){try{navigator.serviceWorker?.register("sw.js").catch(()=>{})}catch(e){}}
+if("serviceWorker" in navigator&&!window.claude?.use&&(location.protocol==="https:"||location.hostname==="localhost")){try{
+const hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;
+const doReload=()=>{if(reloaded)return;reloaded=true;location.reload()};
+navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW)return;if(!sess)doReload();else pendingReload=true});
+addEventListener("hashchange",()=>{if(pendingReload&&!sess)doReload()});
+navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}}
 }
 </script>
 </body>

@@ -1,0 +1,5588 @@
+[
+{
+"kind": "violation",
+"text": "During TELEOP, a team member who is not on the DRIVE TEAM steps over the perimeter wall and walks onto the TILES to pick up a part that fell off their ROBOT.",
+"answer": "G101",
+"related": null,
+"distractors": [
+"G102",
+"G422",
+"G425"
+],
+"explain": "G101 says a team member may not enter the FIELD during a MATCH; walking onto the TILES is entering it. The listed penalty is a VERBAL WARNING.",
+"basis": "rule",
+"refcall": false,
+"id": "G101-1"
+},
+{
+"kind": "violation",
+"text": "Midway through TELEOP, a team's scout standing beside the FIELD plants one foot on the TILES to film their ROBOT up close.",
+"answer": "G101",
+"related": null,
+"distractors": [
+"G422",
+"G102",
+"G406"
+],
+"explain": "Even one foot on the TILES is entering the FIELD during a MATCH, which G101 forbids for any team member. The orange box also names stepping onto the FIELD as a violation.",
+"basis": "rule",
+"refcall": false,
+"id": "G101-2"
+},
+{
+"kind": "trap",
+"text": "A team member beside the FIELD (not on the DRIVE TEAM) leans over the wall until most of their upper body hangs above the FIELD to watch a HIVE, touching nothing.",
+"answer": "G101",
+"related": null,
+"distractors": [
+"G422",
+"G425",
+"G102"
+],
+"explain": "The G101 orange box says hanging a large portion of the body over the FIELD is a violation, even without contact. Whether the portion is 'large' is the REFEREE's judgement.",
+"basis": "note",
+"refcall": true,
+"id": "G101-3"
+},
+{
+"kind": "trap",
+"text": "During the 8-second transition between AUTO and TELEOP, a team member who is not on the DRIVE TEAM steps into the FIELD to grab a ROBOT SIGN that fell off.",
+"answer": "G101",
+"related": null,
+"distractors": [
+"G403",
+"G414",
+"G422"
+],
+"explain": "The glossary defines a MATCH as AUTO, the 8-second transition, and TELEOP, so the transition is still during the MATCH. Entering the FIELD then breaks G101.",
+"basis": "rule",
+"refcall": false,
+"id": "G101-4"
+},
+{
+"kind": "violation",
+"text": "With a few seconds of TELEOP still on the clock, a team member who is not on the DRIVE TEAM walks onto the FIELD to collect their ROBOT, which has already stopped.",
+"answer": "G101",
+"related": null,
+"distractors": [
+"G404",
+"G422",
+"G102"
+],
+"explain": "The MATCH is not over until TELEOP ends, so walking onto the FIELD early is entering the FIELD during a MATCH under G101.",
+"basis": "rule",
+"refcall": false,
+"id": "G101-5"
+},
+{
+"kind": "noviolation",
+"text": "During TELEOP, a team member who is not on the DRIVE TEAM, standing beside the FIELD, points an arm out over the perimeter wall toward their ROBOT, touching nothing and not affecting play.",
+"answer": "NONE",
+"related": "G101",
+"distractors": [
+"G101",
+"G422",
+"G425"
+],
+"explain": "The G101 orange box says pointing an arm over the perimeter wall without impacting the MATCH is not a violation. This comes from the note, not the rule statement.",
+"basis": "note",
+"refcall": false,
+"id": "G101-6"
+},
+{
+"kind": "noviolation",
+"text": "A team member (not on the DRIVE TEAM) next to the FIELD waves and leans slightly over the perimeter wall to cheer during a MATCH, without impacting the MATCH.",
+"answer": "NONE",
+"related": "G101",
+"distractors": [
+"G101",
+"G102",
+"G202"
+],
+"explain": "The G101 orange box lists waving or leaning over the perimeter wall without impacting the MATCH as not violations. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G101-7"
+},
+{
+"kind": "violation",
+"text": "Between MATCHES, a team member climbs onto the FIELD perimeter wall to get a better photo of the FIELD.",
+"answer": "G102",
+"related": null,
+"distractors": [
+"G101",
+"G406",
+"G201"
+],
+"explain": "G102.A forbids team members from climbing on ARENA elements, and the FIELD perimeter is part of the ARENA. G101 does not apply because no MATCH is running.",
+"basis": "rule",
+"refcall": false,
+"id": "G102-1"
+},
+{
+"kind": "violation",
+"text": "While waiting in the queue, a student grabs the top of the FIELD timer display stand and hangs from it.",
+"answer": "G102",
+"related": null,
+"distractors": [
+"G406",
+"G101",
+"G201"
+],
+"explain": "G102.B prohibits a team member from hanging from an ARENA element, and the FIELD timer display is part of the ARENA equipment.",
+"basis": "rule",
+"refcall": false,
+"id": "G102-2"
+},
+{
+"kind": "trap",
+"text": "During set-up before the MATCH, a DRIVE TEAM member leans hard on the FIELD perimeter and shifts a wall section out of position.",
+"answer": "G102",
+"related": null,
+"distractors": [
+"G406",
+"G304",
+"G425"
+],
+"explain": "The G102 orange box says moving the FIELD perimeter out of position counts as a G102.C violation, since the wall does not return to its original shape without human help.",
+"basis": "note",
+"refcall": false,
+"id": "G102-3"
+},
+{
+"kind": "violation",
+"text": "During FIELD calibration time, a team member pries up a TILE edge so it no longer lies flat, then walks away and leaves it that way.",
+"answer": "G102",
+"related": null,
+"distractors": [
+"G406",
+"T405",
+"G101"
+],
+"explain": "G102.C forbids manipulating an ARENA element so it does not return to its original shape without human intervention. A TILE left lifted is exactly that.",
+"basis": "rule",
+"refcall": false,
+"id": "G102-4"
+},
+{
+"kind": "violation",
+"text": "While leaning on the FIELD perimeter to watch, a team member who is not on a DRIVE TEAM accidentally snaps off a corner bracket.",
+"answer": "G102",
+"related": null,
+"distractors": [
+"G406",
+"G201",
+"G101"
+],
+"explain": "G102.D prohibits a team member from damaging ARENA elements. The rule's wording does not require the damage to be deliberate.",
+"basis": "rule",
+"refcall": false,
+"id": "G102-5"
+},
+{
+"kind": "noviolation",
+"text": "During TELEOP, as ROBOTS slam into the wall in front of them, a DRIVE TEAM member holds the FIELD perimeter steady with both hands.",
+"answer": "NONE",
+"related": "G102",
+"distractors": [
+"G102",
+"G425",
+"G101"
+],
+"explain": "The G102 orange box says DRIVE TEAM members 'may brace the FIELD perimeter at any point during the MATCH'. Only moving it out of position is a violation. This is note wording. Caveat: G425.D bars DRIVE TEAM members from contacting a FIELD element after the start, and the manual doesn't say whether the perimeter counts as one; the bracing allowance is a note, so this is ultimately the referee's call.",
+"basis": "note",
+"refcall": true,
+"id": "G102-6"
+},
+{
+"kind": "violation",
+"text": "After a call goes against them, a DRIVE COACH shouts insults at a volunteer REFEREE.",
+"answer": "G201",
+"related": null,
+"distractors": [
+"G202",
+"G205",
+"T301"
+],
+"explain": "G201 requires all teams to be civil toward everyone at the event. Insulting a volunteer is uncivil; how serious it is, and any escalation, is the Head REFEREE's call.",
+"basis": "rule",
+"refcall": true,
+"id": "G201-1"
+},
+{
+"kind": "violation",
+"text": "In the pits, a team member mocks another team's ROBOT and calls its STUDENTS names.",
+"answer": "G201",
+"related": null,
+"distractors": [
+"G202",
+"G205",
+"G204"
+],
+"explain": "Name-calling breaks G201's requirement to be civil toward everyone at the event. This happens in the pits, not during a MATCH, so G202's taunting example does not fit.",
+"basis": "rule",
+"refcall": true,
+"id": "G201-2"
+},
+{
+"kind": "trap",
+"text": "After a loss, a DRIVER smashes their own team's DRIVER STATION phone on the floor in the pits.",
+"answer": "G201",
+"related": null,
+"distractors": [
+"G406",
+"G102",
+"G202"
+],
+"explain": "G201 requires respect for team equipment as well as event equipment, so wrecking your own team's gear still counts. It is not an ARENA element, so G102 and G406 do not apply.",
+"basis": "rule",
+"refcall": true,
+"id": "G201-3"
+},
+{
+"kind": "violation",
+"text": "Frustrated, a team member throws the event's loaner battery charger across the pit area.",
+"answer": "G201",
+"related": null,
+"distractors": [
+"G102",
+"G406",
+"G202"
+],
+"explain": "G201 requires teams to be respectful of event equipment. A pit loaner charger is not part of the ARENA, so the ARENA-damage rules do not fit.",
+"basis": "rule",
+"refcall": true,
+"id": "G201-4"
+},
+{
+"kind": "violation",
+"text": "A mentor keeps speaking rudely to the queueing volunteers who ask the team to line up.",
+"answer": "G201",
+"related": null,
+"distractors": [
+"G301",
+"G202",
+"T301"
+],
+"explain": "G201 says all teams must be civil toward everyone, and that includes event volunteers. Being rude to queueing staff breaks it.",
+"basis": "rule",
+"refcall": true,
+"id": "G201-5"
+},
+{
+"kind": "violation",
+"text": "To help a friend's team rank higher, a team deliberately drives poorly and loses its Qualification MATCH.",
+"answer": "G202",
+"related": null,
+"distractors": [
+"G201",
+"G204",
+"G205"
+],
+"explain": "G202 lists throwing MATCHES or playing beneath your ability to manipulate rankings as a breach of the Competition Integrity Contract. Deciding that it was deliberate is the REFEREE's judgement.",
+"basis": "rule",
+"refcall": true,
+"id": "G202-1"
+},
+{
+"kind": "violation",
+"text": "A team could easily PARK to help earn the SWARM RP but deliberately skips it so that another team ranks above them.",
+"answer": "G202",
+"related": null,
+"distractors": [
+"G201",
+"G204",
+"G411"
+],
+"explain": "Deliberately missing RPs to manipulate rankings is a listed G202 example. Whether it was deliberate is for the REFEREES to judge.",
+"basis": "rule",
+"refcall": true,
+"id": "G202-2"
+},
+{
+"kind": "violation",
+"text": "A team asks an upcoming opponent to deliberately miss an RP in their shared MATCH so the team's own ranking improves.",
+"answer": "G202",
+"related": null,
+"distractors": [
+"G201",
+"G204",
+"G205"
+],
+"explain": "G202 lists asking other teams to deliberately miss RPs or play beneath their ability to manipulate rankings. Making the request is itself the violation.",
+"basis": "rule",
+"refcall": false,
+"id": "G202-3"
+},
+{
+"kind": "violation",
+"text": "A team asks another team to stay away from their next Qualification MATCH.",
+"answer": "G202",
+"related": null,
+"distractors": [
+"G203",
+"G201",
+"G204"
+],
+"explain": "Asking teams not to show up to their MATCH is a listed G202 example. G203 would cover the team that fails to show, not the team that asked.",
+"basis": "rule",
+"refcall": false,
+"id": "G202-4"
+},
+{
+"kind": "violation",
+"text": "During a MATCH, a DRIVE TEAM member turns toward the opposing ALLIANCE AREA and taunts their DRIVERS after every score.",
+"answer": "G202",
+"related": null,
+"distractors": [
+"G205",
+"G422",
+"G423"
+],
+"explain": "G202 lists taunting opponents as a breach of the Competition Integrity Contract during a MATCH. The severity of the response is at the Head REFEREE's discretion.",
+"basis": "rule",
+"refcall": true,
+"id": "G202-5"
+},
+{
+"kind": "violation",
+"text": "A DRIVE COACH yells loudly at the opposing DRIVERS while they line up a shot, trying to break their concentration.",
+"answer": "G202",
+"related": null,
+"distractors": [
+"G204",
+"G205",
+"G423"
+],
+"explain": "Distracting or disrupting opponents is a listed G202 example. The REFEREE judges whether the behavior meets that bar.",
+"basis": "rule",
+"refcall": true,
+"id": "G202-6"
+},
+{
+"kind": "noviolation",
+"text": "An ALLIANCE agrees that one ROBOT will play only defense all MATCH and never score, because they think that gives them the best chance to win.",
+"answer": "NONE",
+"related": "G202",
+"distractors": [
+"G202",
+"G204",
+"G411"
+],
+"explain": "The G202 orange box says the rules are not meant to stop an ALLIANCE that intends to play and follow the rules from using 'specific and potentially unconventional roles'. This is note wording. The manual frames this as intent ('not intended to prevent'), so treat it as the referee's call, not a guarantee.",
+"basis": "note",
+"refcall": true,
+"id": "G202-7"
+},
+{
+"kind": "violation",
+"text": "A team whose ROBOT passed inspection sends nobody to the ARENA for its Qualification MATCH 12.",
+"answer": "G203",
+"related": null,
+"distractors": [
+"G301",
+"G202",
+"G303"
+],
+"explain": "Under G203, once a ROBOT has passed inspection, at least 1 DRIVE TEAM member must report to the ARENA for each assigned Qualification MATCH. The penalty is DISQUALIFIED from the current MATCH.",
+"basis": "rule",
+"refcall": false,
+"id": "G203-1"
+},
+{
+"kind": "trap",
+"text": "Their inspected ROBOT broke beyond repair, so the team stays in the pits and sends no one to their next Qualification MATCH.",
+"answer": "G203",
+"related": null,
+"distractors": [
+"G301",
+"G303",
+"G305"
+],
+"explain": "A broken ROBOT does not excuse the team: G203 still requires at least 1 DRIVE TEAM member to report to the ARENA. The orange box says the team should tell the Lead Queuer the ROBOT cannot play.",
+"basis": "rule",
+"refcall": false,
+"id": "G203-2"
+},
+{
+"kind": "trap",
+"text": "A team whose ROBOT passed inspection is assigned an extra Qualification MATCH as a SURROGATE and sends nobody, thinking it is only an extra MATCH.",
+"answer": "G203",
+"related": null,
+"distractors": [
+"G202",
+"G301",
+"T407"
+],
+"explain": "A SURROGATE MATCH is an extra Qualification MATCH assigned to the team. G203 covers each assigned Qualification MATCH, so at least 1 DRIVE TEAM member must still report.",
+"basis": "rule",
+"refcall": false,
+"id": "G203-3"
+},
+{
+"kind": "violation",
+"text": "After passing inspection, a team leaves the event at lunch and misses its last two Qualification MATCHES.",
+"answer": "G203",
+"related": null,
+"distractors": [
+"G301",
+"G205",
+"T407"
+],
+"explain": "G203 requires a DRIVE TEAM member to report and take part in each assigned Qualification MATCH. Each missed MATCH means DISQUALIFIED for that MATCH.",
+"basis": "rule",
+"refcall": false,
+"id": "G203-4"
+},
+{
+"kind": "violation",
+"text": "All members of a team whose ROBOT passed inspection are at a JUDGE interview, and nobody reports to the FIELD for their Qualification MATCH.",
+"answer": "G203",
+"related": null,
+"distractors": [
+"G301",
+"G202",
+"T406"
+],
+"explain": "G203 requires at least 1 DRIVE TEAM member at each assigned Qualification MATCH once the ROBOT has passed inspection. The orange box says a team with extenuating circumstances should discuss with FIELD STAFF whether an accommodation is available.",
+"basis": "rule",
+"refcall": false,
+"id": "G203-5"
+},
+{
+"kind": "violation",
+"text": "With 70 seconds left, a red ROBOT deliberately rams a blue ROBOT lined up over a FLOWER, making it drop its NECTAR into the FLOWER early.",
+"answer": "G204",
+"related": null,
+"distractors": [
+"G410",
+"G419",
+"G202"
+],
+"explain": "This is the manual's own G204 example of forcing an opponent into a G410 violation. Red gets the MAJOR FOUL and blue is not penalized; deciding it was deliberate is the REFEREE's call.",
+"basis": "note",
+"refcall": true,
+"id": "G204-1"
+},
+{
+"kind": "violation",
+"text": "A red ROBOT drives through the blue LOADING ZONE just as a blue DRIVE TEAM member drops NECTAR in, so the NECTAR hits the red ROBOT before the TILE.",
+"answer": "G204",
+"related": null,
+"distractors": [
+"G427",
+"G402",
+"G411"
+],
+"explain": "The manual gives this as a G204 example: red forces blue into a G427 violation. Blue is not penalized.",
+"basis": "note",
+"refcall": true,
+"id": "G204-2"
+},
+{
+"kind": "violation",
+"text": "A red ROBOT deliberately shoves red NECTAR into a blue ROBOT's intake until it gets stuck, so blue is now CONTROLLING opponent NECTAR.",
+"answer": "G204",
+"related": null,
+"distractors": [
+"G408",
+"G407",
+"G202"
+],
+"explain": "Under G204, actions clearly aimed at forcing the opponent to break a rule (here G408) are not allowed, and the forced ALLIANCE is not penalized. Whether it was clearly aimed is the REFEREE's judgement.",
+"basis": "rule",
+"refcall": true,
+"id": "G204-3"
+},
+{
+"kind": "violation",
+"text": "A red ROBOT deliberately pushes a POLLEN into the intake of a blue ROBOT already holding 4 SCORING ELEMENTS, jamming it in so blue CONTROLS 5.",
+"answer": "G204",
+"related": null,
+"distractors": [
+"G407",
+"G411",
+"G202"
+],
+"explain": "Red's deliberate act is clearly aimed at forcing blue into a G407 violation, which G204 forbids. Blue is not assessed a penalty for the forced violation.",
+"basis": "rule",
+"refcall": true,
+"id": "G204-4"
+},
+{
+"kind": "situation",
+"text": "A red ROBOT's deliberate action forces a blue ROBOT to break a rule, and blue had no real chance to avoid it. Which rule says blue gets no penalty?",
+"answer": "G204",
+"related": null,
+"distractors": [
+"G205",
+"G202",
+"G419"
+],
+"explain": "G204 says violations forced this way are not penalized against the targeted ALLIANCE; the forcing ALLIANCE gets a MAJOR FOUL instead. The orange box adds that the act must be deliberate, with limited or no chance to avoid it.",
+"basis": "rule",
+"refcall": true,
+"id": "G204-5"
+},
+{
+"kind": "violation",
+"text": "Before any HIVE TIP, a DRIVE TEAM enters all its NECTAR at 1:30 left, judging the points worth a MINOR FOUL per NECTAR. Besides G426, which rule makes this egregious?",
+"answer": "G205",
+"related": null,
+"distractors": [
+"G204",
+"G201",
+"G427"
+],
+"explain": "G205 says deliberately breaking a rule because the benefit outweighs the penalty is egregious, especially repeated violations with no escalation path. The Head REFEREE may give a YELLOW or RED CARD.",
+"basis": "rule",
+"refcall": true,
+"id": "G205-1"
+},
+{
+"kind": "violation",
+"text": "In its last Qualification MATCH, a team deliberately breaks a rule that only carries a YELLOW CARD, reasoning that cards clear before Playoffs anyway.",
+"answer": "G205",
+"related": null,
+"distractors": [
+"G201",
+"G204",
+"G413"
+],
+"explain": "G205 says a YELLOW-CARD-only violation in a team's possible last MATCH before cards clear gets increased scrutiny and will likely result in a RED CARD. 'Likely' leaves it to the Head REFEREE.",
+"basis": "rule",
+"refcall": true,
+"id": "G205-2"
+},
+{
+"kind": "situation",
+"text": "A team gets VERBAL WARNINGS for G101 in three separate MATCHES. G101 lists only a VERBAL WARNING. Which rule lets the Head REFEREE now give a YELLOW CARD?",
+"answer": "G205",
+"related": null,
+"distractors": [
+"G101",
+"G201",
+"G204"
+],
+"explain": "G205 prohibits subsequent violations of any rule during the event, with a YELLOW or RED CARD as the penalty. That gives the Head REFEREE a path to escalate beyond G101's own penalty.",
+"basis": "rule",
+"refcall": true,
+"id": "G205-3"
+},
+{
+"kind": "situation",
+"text": "A ROBOT does something exceptionally egregious once, and the Head REFEREE gives a RED CARD although the rule broken lists only a VERBAL WARNING. Which rule allows this?",
+"answer": "G205",
+"related": null,
+"distractors": [
+"G204",
+"G413",
+"G201"
+],
+"explain": "G205 lets the Head REFEREE give a YELLOW or RED CARD for egregious ROBOT actions at any time. Its orange box adds that one instance of any rule violation can escalate to a card.",
+"basis": "rule",
+"refcall": true,
+"id": "G205-4"
+},
+{
+"kind": "situation",
+"text": "A team keeps racking up violations at an event, and FIRST Headquarters works with event staff to remove the team from award consideration. Which rule describes this?",
+"answer": "G205",
+"related": null,
+"distractors": [
+"G204",
+"G301",
+"T403"
+],
+"explain": "G205 says continued violations are brought to FIRST Headquarters, which may escalate further, including removal from award consideration or from the event.",
+"basis": "rule",
+"refcall": true,
+"id": "G205-5"
+},
+{
+"kind": "violation",
+"text": "The expected start time has passed and the ARENA is open, but the DRIVE TEAM is still in the pits rebuilding their intake and has told no one.",
+"answer": "G301",
+"related": null,
+"distractors": [
+"G303",
+"G305",
+"G302"
+],
+"explain": "Both G301 conditions are met (start time passed, ARENA access), and the team is neither MATCH ready nor making a good faith effort to become ready. The Head REFEREE must perceive the delay as significant.",
+"basis": "rule",
+"refcall": true,
+"id": "G301-1"
+},
+{
+"kind": "trap",
+"text": "Past the expected start time, a DRIVE TEAM at the FIELD rewrites and redeploys its AUTO OpMode to add a new scoring path while everyone waits.",
+"answer": "G301",
+"related": null,
+"distractors": [
+"G305",
+"G303",
+"G304"
+],
+"explain": "The G301 orange box says good faith efforts are only about getting the ROBOT MATCH ready, not attempts to significantly alter its capabilities. Work at the FIELD can still be a delay.",
+"basis": "note",
+"refcall": true,
+"id": "G301-2"
+},
+{
+"kind": "violation",
+"text": "After the expected start time, a DRIVE TEAM with ARENA access stands chatting with friends instead of setting up their ROBOT.",
+"answer": "G301",
+"related": null,
+"distractors": [
+"G303",
+"G304",
+"G305"
+],
+"explain": "With the start time passed and ARENA access given, a team that is neither MATCH ready nor making a good faith effort is causing a delay under G301, as perceived by the Head REFEREE.",
+"basis": "rule",
+"refcall": true,
+"id": "G301-3"
+},
+{
+"kind": "situation",
+"text": "Two minutes after a delay warning, a team still is not MATCH ready and is making no good faith effort. Which rule leads to its ROBOT being DISABLED?",
+"answer": "G301",
+"related": null,
+"distractors": [
+"G304",
+"G303",
+"G305"
+],
+"explain": "G301 says that if the team is not MATCH ready within 2 minutes of the VERBAL WARNING or MAJOR FOUL, and the Head REFEREE sees no good faith effort, its ROBOT is DISABLED.",
+"basis": "rule",
+"refcall": true,
+"id": "G301-4"
+},
+{
+"kind": "situation",
+"text": "A team already warned for delaying earlier in Qualifications delays its MATCH start again later in Qualifications. Which rule gives a MAJOR FOUL for the upcoming MATCH?",
+"answer": "G301",
+"related": null,
+"distractors": [
+"G205",
+"G202",
+"G303"
+],
+"explain": "G301's penalty is a VERBAL WARNING, then a MAJOR FOUL for the upcoming MATCH if there is a subsequent violation within the same tournament phase.",
+"basis": "rule",
+"refcall": true,
+"id": "G301-5"
+},
+{
+"kind": "situation",
+"text": "In a Playoff MATCH, one team on an ALLIANCE causes a significant delay, and the VERBAL WARNING is issued to the whole ALLIANCE. Which rule?",
+"answer": "G301",
+"related": null,
+"distractors": [
+"G303",
+"T406",
+"G205"
+],
+"explain": "G301 says that in a Playoff MATCH, the delay VERBAL WARNING is issued to the entire ALLIANCE.",
+"basis": "rule",
+"refcall": true,
+"id": "G301-6"
+},
+{
+"kind": "noviolation",
+"text": "Past the expected start time, a team is walking carefully toward the FIELD carrying its ROBOT, not working on it.",
+"answer": "NONE",
+"related": "G301",
+"distractors": [
+"G301",
+"G303",
+"G305"
+],
+"explain": "The G301 orange box lists walking safely toward the FIELD with a ROBOT that is not being actively modified as a good faith effort that would not be a violation. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G301-7"
+},
+{
+"kind": "noviolation",
+"text": "Past the expected start time, a DRIVE TEAM puts tape on a loose cable so the ROBOT fits within its STARTING CONFIGURATION.",
+"answer": "NONE",
+"related": "G301",
+"distractors": [
+"G301",
+"G304",
+"G303"
+],
+"explain": "The G301 orange box names quick fixes such as tape or cable ties to meet STARTING CONFIGURATION as good faith efforts that are not violations. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G301-8"
+},
+{
+"kind": "noviolation",
+"text": "Past the expected start time, a team is at the FIELD waiting for its DRIVER STATION device to finish booting.",
+"answer": "NONE",
+"related": "G301",
+"distractors": [
+"G301",
+"G305",
+"G303"
+],
+"explain": "The G301 orange box lists waiting for a DRIVER STATION device to boot as a good faith effort that is not a violation. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G301-9"
+},
+{
+"kind": "noviolation",
+"text": "Past the expected start time, before INITing its MATCH OpMode, a team runs a MOMENTARY wiggle test of a MECHANISM to confirm DRIVER STATION to ROBOT CONTROLLER communication, without driving.",
+"answer": "NONE",
+"related": "G301",
+"distractors": [
+"G301",
+"G304",
+"G305"
+],
+"explain": "The G301 orange box lists a MOMENTARY wiggle test as a good faith effort that is not a violation, as long as the ROBOT does not drive or touch SCORING ELEMENTS other than pre-loaded POLLEN. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G301-10"
+},
+{
+"kind": "noviolation",
+"text": "A team's ROBOT cannot play, so one DRIVE TEAM member comes to the FIELD and tells FIELD STAFF the ROBOT will not participate.",
+"answer": "NONE",
+"related": "G301",
+"distractors": [
+"G301",
+"G203",
+"G303"
+],
+"explain": "The G301 orange box says a team with 1 DRIVE TEAM member present that has told FIELD STAFF its ROBOT will not participate is considered MATCH ready and not in violation. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G301-11"
+},
+{
+"kind": "noviolation",
+"text": "The FIELD is being repaired and DRIVE TEAMS have not been given access to the ARENA yet; one team's ROBOT is still not ready.",
+"answer": "NONE",
+"related": "G301",
+"distractors": [
+"G301",
+"G303",
+"G305"
+],
+"explain": "G301 says team actions are only considered once the expected start time has passed and the DRIVE TEAM has access to the ARENA. Without ARENA access, condition B is not met. This is rule wording.",
+"basis": "rule",
+"refcall": false,
+"id": "G301-12"
+},
+{
+"kind": "violation",
+"text": "For most of the MATCH, a DRIVE COACH holds up a team flag on a pole reaching about 7 ft above the TILES.",
+"answer": "G302",
+"related": null,
+"distractors": [
+"G303",
+"G422",
+"G423"
+],
+"explain": "G302.B says equipment brought for a MATCH may not extend more than 6 ft. 6 in. above the TILES. Only MOMENTARY extensions are excepted.",
+"basis": "rule",
+"refcall": false,
+"id": "G302-1"
+},
+{
+"kind": "violation",
+"text": "During a MATCH, a DRIVE COACH uses a two-way radio to get advice from a team scout sitting in the stands.",
+"answer": "G302",
+"related": null,
+"distractors": [
+"G423",
+"G202",
+"G422"
+],
+"explain": "G302.C forbids equipment that communicates with anyone outside the ARENA, except medically required equipment.",
+"basis": "rule",
+"refcall": false,
+"id": "G302-2"
+},
+{
+"kind": "violation",
+"text": "During a MATCH, a DRIVE TEAM member shines a laser pointer onto the FIELD.",
+"answer": "G302",
+"related": null,
+"distractors": [
+"G425",
+"G406",
+"G412"
+],
+"explain": "G302.E bans equipment that jams or interferes with another team's remote sensing. The orange box gives laser pointers and bright lights on the FIELD as examples.",
+"basis": "note",
+"refcall": false,
+"id": "G302-3"
+},
+{
+"kind": "violation",
+"text": "A DRIVE COACH holds up a printed copy of a FIELD AprilTag, hoping to confuse an opponent ROBOT's camera.",
+"answer": "G302",
+"related": null,
+"distractors": [
+"G204",
+"G425",
+"G414"
+],
+"explain": "The G302 orange box lists mimicking the FIELD AprilTags as an example of interfering with another team's remote sensing, which G302.E forbids.",
+"basis": "note",
+"refcall": false,
+"id": "G302-4"
+},
+{
+"kind": "violation",
+"text": "A team wheels a large tool cart to the FIELD for the MATCH, and it does not fit inside its ALLIANCE AREA.",
+"answer": "G302",
+"related": null,
+"distractors": [
+"G303",
+"G422",
+"G301"
+],
+"explain": "Under G302, items brought for a MATCH must fit in the team's ALLIANCE AREA, be worn or held, or be an accommodation. The MATCH will not start until this is remedied.",
+"basis": "rule",
+"refcall": false,
+"id": "G302-5"
+},
+{
+"kind": "violation",
+"text": "A DRIVE TEAM sets up a stepladder in its ALLIANCE AREA so the DRIVER can stand on it to see over the HIVE.",
+"answer": "G302",
+"related": null,
+"distractors": [
+"G422",
+"G412",
+"G303"
+],
+"explain": "G302.A forbids equipment that introduces a safety hazard, and the orange box gives a ladder as an example that may be considered one. The final call is the REFEREE's.",
+"basis": "note",
+"refcall": true,
+"id": "G302-6"
+},
+{
+"kind": "noviolation",
+"text": "A team brings a 3D-printed alignment jig to line up its ROBOT before the MATCH, then quickly takes it back out of the FIELD.",
+"answer": "NONE",
+"related": "G302",
+"distractors": [
+"G302",
+"G303",
+"G304"
+],
+"explain": "The G302 orange box says bringing an alignment device to aid pre-MATCH set-up is not a violation, as long as it does not delay the MATCH start. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G302-7"
+},
+{
+"kind": "noviolation",
+"text": "A DRIVE COACH uses a phone with all wireless communications turned off as a stopwatch during the MATCH.",
+"answer": "NONE",
+"related": "G302",
+"distractors": [
+"G302",
+"G423",
+"G422"
+],
+"explain": "The G302 orange box says an item with wireless communications disabled complies with G302.C. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G302-8"
+},
+{
+"kind": "noviolation",
+"text": "A very tall DRIVER wears an ordinary baseball cap whose top is more than 6 ft. 6 in. above the TILES.",
+"answer": "NONE",
+"related": "G302",
+"distractors": [
+"G302",
+"G422",
+"G414"
+],
+"explain": "G302's rule text exempts people wearing reasonable decorative apparel 'such as hats, headbands' from the 6 ft. 6 in. limit.",
+"basis": "rule",
+"refcall": false,
+"id": "G302-9"
+},
+{
+"kind": "noviolation",
+"text": "To celebrate, a DRIVE COACH thrusts a small sign above 6 ft. 6 in. for about a second, then lowers it.",
+"answer": "NONE",
+"related": "G302",
+"distractors": [
+"G302",
+"G202",
+"G422"
+],
+"explain": "G302's rule text exempts MOMENTARY extensions above 6 ft. 6 in. from G302.B.",
+"basis": "rule",
+"refcall": false,
+"id": "G302-10"
+},
+{
+"kind": "noviolation",
+"text": "A DRIVER wears a medically required glucose monitor that sends readings to a parent's phone outside the ARENA.",
+"answer": "NONE",
+"related": "G302",
+"distractors": [
+"G302",
+"G423",
+"G101"
+],
+"explain": "G302.C's ban on communicating outside the ARENA makes an exception for medically required equipment. This is rule wording.",
+"basis": "rule",
+"refcall": false,
+"id": "G302-11"
+},
+{
+"kind": "violation",
+"text": "A team on the blue ALLIANCE places its ROBOT for the MATCH showing red ROBOT SIGNS.",
+"answer": "G303",
+"related": null,
+"distractors": [
+"G414",
+"G304",
+"G305"
+],
+"explain": "G303.D requires ROBOT SIGNS that show the correct ALLIANCE color at MATCH start. The MATCH will not start until this is remedied, if it can be fixed quickly.",
+"basis": "rule",
+"refcall": false,
+"id": "G303-1"
+},
+{
+"kind": "trap",
+"text": "After using an alignment jig, a team leaves it sitting on the TILES beside its ROBOT as the MATCH is about to start.",
+"answer": "G303",
+"related": null,
+"distractors": [
+"G302",
+"G304",
+"G406"
+],
+"explain": "Bringing the jig is fine, but G303.C requires the ROBOT to be the only team-provided item left in the FIELD at MATCH start.",
+"basis": "rule",
+"refcall": false,
+"id": "G303-2"
+},
+{
+"kind": "violation",
+"text": "A team puts its ROBOT on the FIELD for a Qualification MATCH even though the ROBOT has never passed inspection.",
+"answer": "G303",
+"related": null,
+"distractors": [
+"G203",
+"G304",
+"G416"
+],
+"explain": "G303.B requires the ROBOT to meet the MATCH eligibility rules, including inspection. If a non-compliant ROBOT plays the MATCH, the team gets a RED CARD.",
+"basis": "rule",
+"refcall": false,
+"id": "G303-3"
+},
+{
+"kind": "violation",
+"text": "As the team places its ROBOT on the FIELD for the MATCH, the ROBOT's battery is visibly smoking.",
+"answer": "G303",
+"related": null,
+"distractors": [
+"G412",
+"G304",
+"G406"
+],
+"explain": "G303.A requires that a ROBOT at MATCH start pose no hazard to humans, ARENA elements, or other ROBOTS. G412 covers hazards during the MATCH itself.",
+"basis": "rule",
+"refcall": false,
+"id": "G303-4"
+},
+{
+"kind": "violation",
+"text": "A team forgets to attach any ROBOT SIGNS before placing its ROBOT on the FIELD for the MATCH.",
+"answer": "G303",
+"related": null,
+"distractors": [
+"G414",
+"G304",
+"G305"
+],
+"explain": "With no ROBOT SIGNS, the ROBOT cannot meet G303.D, which requires ROBOT SIGNS indicating the correct ALLIANCE color at MATCH start.",
+"basis": "rule",
+"refcall": false,
+"id": "G303-5"
+},
+{
+"kind": "violation",
+"text": "A DRIVE TEAM member's water bottle is left standing on the TILES near the team's ROBOT as the MATCH is about to start.",
+"answer": "G303",
+"related": null,
+"distractors": [
+"G302",
+"G304",
+"G406"
+],
+"explain": "G303.C requires the ROBOT to be the only team-provided item left in the FIELD.",
+"basis": "rule",
+"refcall": false,
+"id": "G303-6"
+},
+{
+"kind": "violation",
+"text": "A red ROBOT is set up with part of its frame extending past the FIELD centerline into column D.",
+"answer": "G304",
+"related": null,
+"distractors": [
+"G402",
+"G303",
+"G416"
+],
+"explain": "G304.A requires the ROBOT to be fully contained on its own ALLIANCE's side, which is columns A, B, C for red.",
+"basis": "rule",
+"refcall": false,
+"id": "G304-1"
+},
+{
+"kind": "trap",
+"text": "A ROBOT is set up touching the perimeter wall from inside its own side, with an arm resting over the top of the wall.",
+"answer": "G304",
+"related": null,
+"distractors": [
+"G303",
+"G415",
+"G416"
+],
+"explain": "The G304 orange box says G304.A requires the ROBOT to be fully inside the FIELD perimeter, not overhanging the wall.",
+"basis": "note",
+"refcall": false,
+"id": "G304-2"
+},
+{
+"kind": "violation",
+"text": "During pre-MATCH set-up, a team hooks its ROBOT onto the FIELD perimeter wall so it hangs slightly off the TILES.",
+"answer": "G304",
+"related": null,
+"distractors": [
+"G415",
+"G303",
+"G102"
+],
+"explain": "G304.B requires that the ROBOT at set-up is not attached to, entangled with, or suspended from any FIELD element. G415 covers similar interactions once the MATCH is under way.",
+"basis": "rule",
+"refcall": false,
+"id": "G304-3"
+},
+{
+"kind": "violation",
+"text": "A ROBOT is set up in the middle of its ALLIANCE's side of the FIELD, not touching any perimeter wall.",
+"answer": "G304",
+"related": null,
+"distractors": [
+"G303",
+"G402",
+"G305"
+],
+"explain": "G304.C requires the ROBOT to start touching the FIELD perimeter wall.",
+"basis": "rule",
+"refcall": false,
+"id": "G304-4"
+},
+{
+"kind": "violation",
+"text": "A ROBOT is set up against the perimeter wall with its side touching the base of a FLOWER.",
+"answer": "G304",
+"related": null,
+"distractors": [
+"G418",
+"G303",
+"G415"
+],
+"explain": "G304.D says a ROBOT may not start contacting a FLOWER or in its scoring volume.",
+"basis": "rule",
+"refcall": false,
+"id": "G304-5"
+},
+{
+"kind": "violation",
+"text": "A ROBOT is set up inside its own ALLIANCE's LOADING ZONE.",
+"answer": "G304",
+"related": null,
+"distractors": [
+"G427",
+"G303",
+"G422"
+],
+"explain": "G304.E says the ROBOT must not start in the LOADING ZONE.",
+"basis": "rule",
+"refcall": false,
+"id": "G304-6"
+},
+{
+"kind": "violation",
+"text": "A ROBOT is set up with its arm already extended beyond its STARTING CONFIGURATION.",
+"answer": "G304",
+"related": null,
+"distractors": [
+"G416",
+"G303",
+"G305"
+],
+"explain": "G304.F requires the ROBOT to be confined to its STARTING CONFIGURATION at set-up. G416 covers expansion during the MATCH.",
+"basis": "rule",
+"refcall": false,
+"id": "G304-7"
+},
+{
+"kind": "violation",
+"text": "A ROBOT is set up touching only 3 of its pre-load POLLEN.",
+"answer": "G304",
+"related": null,
+"distractors": [
+"G407",
+"G303",
+"G305"
+],
+"explain": "G304.G requires the ROBOT to be in contact with exactly 4 POLLEN pre-loads, fully on its own ALLIANCE side.",
+"basis": "rule",
+"refcall": false,
+"id": "G304-8"
+},
+{
+"kind": "violation",
+"text": "After the team presses INIT, the ROBOT's intake keeps slowly spinning while it waits for the MATCH to start.",
+"answer": "G304",
+"related": null,
+"distractors": [
+"G403",
+"G305",
+"G303"
+],
+"explain": "G304.H requires the ROBOT to be fully motionless once OpMode initialization is complete. G403 covers the AUTO to TELEOP transition instead.",
+"basis": "rule",
+"refcall": false,
+"id": "G304-9"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT starts with its 4 pre-load POLLEN sitting on the TILES touching it, rather than held inside it.",
+"answer": "NONE",
+"related": "G304",
+"distractors": [
+"G304",
+"G303",
+"G407"
+],
+"explain": "The G304 orange box says the pre-load POLLEN may be in or on the ROBOT, or on the TILES contacting the ROBOT. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G304-10"
+},
+{
+"kind": "noviolation",
+"text": "At set-up, a ROBOT touches its 4 pre-load POLLEN and also 2 other POLLEN that were placed on the FIELD as part of the FIELD set-up.",
+"answer": "NONE",
+"related": "G304",
+"distractors": [
+"G304",
+"G407",
+"G303"
+],
+"explain": "The G304 orange box says ROBOTS may contact other POLLEN set up on the FIELD, which simply do not count toward the pre-load requirement. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G304-11"
+},
+{
+"kind": "violation",
+"text": "A team selects its AUTO OpMode on the DRIVER STATION app but never presses INIT before the MATCH.",
+"answer": "G305",
+"related": null,
+"distractors": [
+"G401",
+"G304",
+"G303"
+],
+"explain": "G305 requires an OpMode to be selected and initialized by pressing INIT. The MATCH will not start until this is remedied.",
+"basis": "rule",
+"refcall": false,
+"id": "G305-1"
+},
+{
+"kind": "violation",
+"text": "A team INITs its AUTO OpMode with the 30-second AUTO timer turned off.",
+"answer": "G305",
+"related": null,
+"distractors": [
+"G401",
+"G403",
+"G304"
+],
+"explain": "G305 says that if the selected OpMode is an AUTO OpMode, the 30-second AUTO timer must be enabled.",
+"basis": "rule",
+"refcall": false,
+"id": "G305-2"
+},
+{
+"kind": "trap",
+"text": "A team with no AUTO routine leaves the DRIVER STATION with no OpMode selected, planning to pick its TELEOP OpMode after AUTO.",
+"answer": "G305",
+"related": null,
+"distractors": [
+"G401",
+"G403",
+"G304"
+],
+"explain": "G305 requires an OpMode to be selected and INIT pressed. The orange box stresses this applies whether or not an AUTO OpMode is planned.",
+"basis": "rule",
+"refcall": false,
+"id": "G305-3"
+},
+{
+"kind": "situation",
+"text": "A ROBOT's control system crashes every time any OpMode is INITed, and the team cannot fix it quickly. Which rule leads to the ROBOT being DISABLED?",
+"answer": "G305",
+"related": null,
+"distractors": [
+"G303",
+"G304",
+"G413"
+],
+"explain": "G305's penalty says the ROBOT is DISABLED if it cannot initialize an OpMode or the situation cannot be remedied quickly.",
+"basis": "rule",
+"refcall": false,
+"id": "G305-4"
+},
+{
+"kind": "violation",
+"text": "A team presses INIT on its AUTO OpMode, then presses stop to cancel it, leaving no OpMode initialized as the MATCH is about to begin.",
+"answer": "G305",
+"related": null,
+"distractors": [
+"G401",
+"G304",
+"G403"
+],
+"explain": "G305 requires an OpMode to be selected and initialized before the MATCH starts, and cancelling the INIT leaves that unmet.",
+"basis": "rule",
+"refcall": false,
+"id": "G305-5"
+},
+{
+"kind": "violation",
+"text": "Midway through AUTO, a DRIVER pushes a gamepad joystick to steer their drifting ROBOT back toward a FLOWER.",
+"answer": "G401",
+"related": null,
+"distractors": [
+"G402",
+"G425",
+"G423"
+],
+"explain": "From the start countdown until AUTO ends, DRIVE TEAM members may not interact with the ROBOT or OPERATOR CONSOLE except to press start, stop, or for safety. Using the gamepad is none of those.",
+"basis": "rule",
+"refcall": false,
+"id": "G401-1"
+},
+{
+"kind": "violation",
+"text": "The countdown to start the MATCH has begun. A DRIVER leans over the wall and nudges their ROBOT a little straighter before AUTO starts.",
+"answer": "G401",
+"related": null,
+"distractors": [
+"G425",
+"G304",
+"G101"
+],
+"explain": "G401 applies \"as soon as the countdown to start the MATCH begins\", so touching the ROBOT during the countdown is already forbidden interaction.",
+"basis": "rule",
+"refcall": false,
+"id": "G401-2"
+},
+{
+"kind": "trap",
+"text": "A DRIVER forgets to press the start button and only presses it about 10 seconds after the MATCH begins.",
+"answer": "G401",
+"related": null,
+"distractors": [
+"G402",
+"G425",
+"G423"
+],
+"explain": "Pressing start is only allowed \"within a MOMENTARY margin\" of the MATCH start, and MOMENTARY means fewer than about 3 seconds. Pressing it 10 seconds late is interaction that the exception does not cover.",
+"basis": "rule",
+"refcall": false,
+"id": "G401-3"
+},
+{
+"kind": "trap",
+"text": "Eight seconds into AUTO, the DRIVE COACH presses stop, then selects and starts a different AUTO OpMode on the DRIVER STATION.",
+"answer": "G401",
+"related": null,
+"distractors": [
+"G423",
+"G402",
+"G425"
+],
+"explain": "Pressing stop is allowed, but starting a new OpMode well after the MATCH start is not one of the G401 exceptions. G423 lets a DRIVE COACH select OpModes, but that does not override the AUTO restriction.",
+"basis": "rule",
+"refcall": false,
+"id": "G401-4"
+},
+{
+"kind": "violation",
+"text": "During AUTO their ROBOT stalls, so a DRIVER restarts the DRIVER STATION app and reconnects to try to get it moving again.",
+"answer": "G401",
+"related": null,
+"distractors": [
+"G402",
+"G425",
+"G423"
+],
+"explain": "Working the DRIVER STATION during AUTO is interacting with the OPERATOR CONSOLE, and it is not one of the exceptions (start within a MOMENTARY margin, stop, or safety).",
+"basis": "rule",
+"refcall": false,
+"id": "G401-5"
+},
+{
+"kind": "noviolation",
+"text": "Ten seconds into AUTO, a DRIVER sees their ROBOT heading the wrong way and presses the stop button.",
+"answer": "NONE",
+"related": "G401",
+"distractors": [
+"G401",
+"G403",
+"G413"
+],
+"explain": "G401.B, in the rule text, allows pressing the stop button \"at the team's discretion\" during AUTO.",
+"basis": "rule",
+"refcall": false,
+"id": "G401-6"
+},
+{
+"kind": "noviolation",
+"text": "A DRIVER presses the start button about one second after the MATCH begins.",
+"answer": "NONE",
+"related": "G401",
+"distractors": [
+"G401",
+"G402",
+"G423"
+],
+"explain": "G401.A, in the rule text, allows pressing start within a MOMENTARY margin (fewer than about 3 seconds) of the MATCH start.",
+"basis": "rule",
+"refcall": false,
+"id": "G401-7"
+},
+{
+"kind": "noviolation",
+"text": "During AUTO, the DRIVER STATION starts sliding off its stand and a DRIVER grabs it before it falls.",
+"answer": "NONE",
+"related": "G401",
+"distractors": [
+"G401",
+"G425",
+"G412"
+],
+"explain": "G401.C, in the rule text, allows interaction for personal safety or OPERATOR CONSOLE safety.",
+"basis": "rule",
+"refcall": false,
+"id": "G401-8"
+},
+{
+"kind": "noviolation",
+"text": "A team with no AUTO routine selects and INITs its TELEOP OpMode before the MATCH, then never presses start during AUTO, so their ROBOT sits still for all of AUTO.",
+"answer": "NONE",
+"related": "G401",
+"distractors": [
+"G401",
+"G305",
+"G301"
+],
+"explain": "The G401 orange-box note says teams do not have to start an OpMode if they choose not to run an AUTO OpMode.",
+"basis": "note",
+"refcall": false,
+"id": "G401-9"
+},
+{
+"kind": "violation",
+"text": "In AUTO, a red ROBOT drives into FIELD column E and picks up a POLLEN there.",
+"answer": "G402",
+"related": null,
+"distractors": [
+"G401",
+"G408",
+"G407"
+],
+"explain": "During AUTO, columns D, E, F are blue's side. The G402 note gives CONTROLLING SCORING ELEMENTS on the opposing side as an example of disrupting the opponent's AUTO.",
+"basis": "note",
+"refcall": false,
+"id": "G402-1"
+},
+{
+"kind": "violation",
+"text": "During AUTO, a blue ROBOT's path takes it into column B, where it bumps into a red ROBOT.",
+"answer": "G402",
+"related": null,
+"distractors": [
+"G401",
+"G419",
+"G421"
+],
+"explain": "Column B is red's side during AUTO. The G402 note lists contact with an opposing ROBOT on their side of the FIELD as disrupting the opponent's AUTO.",
+"basis": "note",
+"refcall": false,
+"id": "G402-2"
+},
+{
+"kind": "trap",
+"text": "In AUTO, a red ROBOT never picks anything up, but uses its flat front face to push 2 POLLEN in column D toward its own side.",
+"answer": "G402",
+"related": null,
+"distractors": [
+"G401",
+"G408",
+"G407"
+],
+"explain": "Herding, meaning deliberately pushing a SCORING ELEMENT in a preferred direction, counts as CONTROL. CONTROLLING SCORING ELEMENTS on the opposing side during AUTO is an example of disruption in the G402 note.",
+"basis": "note",
+"refcall": false,
+"id": "G402-3"
+},
+{
+"kind": "violation",
+"text": "During AUTO, a blue ROBOT crosses into column C and scoops up 2 POLLEN lying on the TILES there.",
+"answer": "G402",
+"related": null,
+"distractors": [
+"G401",
+"G408",
+"G407"
+],
+"explain": "Column C is red's side during AUTO, and each ALLIANCE has priority over the SCORING ELEMENTS on its side. The G402 note says CONTROLLING elements on the opposing side disrupts their AUTO.",
+"basis": "note",
+"refcall": false,
+"id": "G402-4"
+},
+{
+"kind": "trap",
+"text": "During AUTO, a red ROBOT crosses into column F and a POLLEN there gets stuck under its CHASSIS, so it drags the POLLEN along.",
+"answer": "G402",
+"related": null,
+"distractors": [
+"G407",
+"G408",
+"G401"
+],
+"explain": "A SCORING ELEMENT stuck under a ROBOT counts as CONTROL under the glossary. CONTROLLING an element on the opposing side during AUTO is the G402 note's first example of disruption.",
+"basis": "note",
+"refcall": false,
+"id": "G402-5"
+},
+{
+"kind": "violation",
+"text": "AUTO ends, but the ROBOT's program keeps running a loop, so its lift goes on rising during the transition before TELEOP.",
+"answer": "G403",
+"related": null,
+"distractors": [
+"G404",
+"G401",
+"G413"
+],
+"explain": "Powered movement of the ROBOT or any of its MECHANISMS is not allowed during the transition period between AUTO and TELEOP.",
+"basis": "rule",
+"refcall": false,
+"id": "G403-1"
+},
+{
+"kind": "trap",
+"text": "During the transition before TELEOP, a team presses INIT on their TELEOP OpMode and its servos snap to their starting positions.",
+"answer": "G403",
+"related": null,
+"distractors": [
+"G404",
+"G401",
+"G413"
+],
+"explain": "Pressing INIT is allowed, but the movement it causes is powered movement during the transition. The note says that if INIT makes actuators move or twitch, teams should wait for TELEOP before pressing it.",
+"basis": "rule",
+"refcall": false,
+"id": "G403-2"
+},
+{
+"kind": "violation",
+"text": "In the gap between AUTO and TELEOP, a DRIVER taps the gamepad and the ROBOT creeps forward a few inches.",
+"answer": "G403",
+"related": null,
+"distractors": [
+"G404",
+"G401",
+"G413"
+],
+"explain": "Any powered movement of the ROBOT during the AUTO-to-TELEOP transition period breaks G403.",
+"basis": "rule",
+"refcall": false,
+"id": "G403-3"
+},
+{
+"kind": "violation",
+"text": "After AUTO ends, the ROBOT's intake roller keeps spinning during the transition period.",
+"answer": "G403",
+"related": null,
+"distractors": [
+"G404",
+"G401",
+"G413"
+],
+"explain": "G403 forbids powered movement of the ROBOT \"or any of its MECHANISMS\" during the transition, so a spinning intake counts.",
+"basis": "rule",
+"refcall": false,
+"id": "G403-4"
+},
+{
+"kind": "violation",
+"text": "During the transition period, a ROBOT turns its turret to aim at the HIVE so it can fire as soon as TELEOP starts.",
+"answer": "G403",
+"related": null,
+"distractors": [
+"G404",
+"G401",
+"G413"
+],
+"explain": "Turning a MECHANISM with power during the transition between AUTO and TELEOP is powered movement, which G403 forbids.",
+"basis": "rule",
+"refcall": false,
+"id": "G403-5"
+},
+{
+"kind": "noviolation",
+"text": "When AUTO ends and the motors stop, a ROBOT's raised arm slowly sags under its own weight during the transition period.",
+"answer": "NONE",
+"related": "G403",
+"distractors": [
+"G403",
+"G404",
+"G416"
+],
+"explain": "The G403 note says movement from gravity or from actuators de-energizing is not powered movement.",
+"basis": "note",
+"refcall": false,
+"id": "G403-6"
+},
+{
+"kind": "noviolation",
+"text": "AUTO ends while a ROBOT is driving, and it coasts a few inches to a stop at the start of the transition period.",
+"answer": "NONE",
+"related": "G403",
+"distractors": [
+"G403",
+"G404",
+"G401"
+],
+"explain": "The G403 note says movement due to inertia is not powered movement.",
+"basis": "note",
+"refcall": false,
+"id": "G403-7"
+},
+{
+"kind": "noviolation",
+"text": "During the transition period, a DRIVER presses stop on the AUTO OpMode and INITs the TELEOP OpMode. The ROBOT does not move at all.",
+"answer": "NONE",
+"related": "G403",
+"distractors": [
+"G403",
+"G401",
+"G423"
+],
+"explain": "The G403 note says teams may press DRIVER STATION buttons to stop AUTO and to initialize or start TELEOP during the transition. Only powered movement is forbidden.",
+"basis": "note",
+"refcall": false,
+"id": "G403-8"
+},
+{
+"kind": "violation",
+"text": "When TELEOP ends, a DRIVER is still holding the lift button, so the lift keeps rising for a couple of seconds.",
+"answer": "G404",
+"related": null,
+"distractors": [
+"G403",
+"G413",
+"G401"
+],
+"explain": "ROBOTS must have no powered movement after TELEOP ends, until the Head REFEREE or their designee signals that teams may retrieve their ROBOTS.",
+"basis": "rule",
+"refcall": false,
+"id": "G404-1"
+},
+{
+"kind": "violation",
+"text": "After the MATCH ends, a DRIVER drives the ROBOT over to the wall to make pickup easier. The REFEREE has not yet signaled retrieval.",
+"answer": "G404",
+"related": null,
+"distractors": [
+"G403",
+"G413",
+"G401"
+],
+"explain": "Until the Head REFEREE or designee signals retrieval, the ROBOT must have no powered movement, even for convenience.",
+"basis": "rule",
+"refcall": false,
+"id": "G404-2"
+},
+{
+"kind": "trap",
+"text": "A team's TELEOP code stows the arm automatically when time runs out, so the arm folds in after the MATCH ends.",
+"answer": "G404",
+"related": null,
+"distractors": [
+"G403",
+"G413",
+"G401"
+],
+"explain": "Automatic movement is still powered movement, and G404 forbids any powered movement after TELEOP ends until retrieval is signaled.",
+"basis": "rule",
+"refcall": false,
+"id": "G404-3"
+},
+{
+"kind": "violation",
+"text": "The end-of-MATCH buzzer sounds with a ROBOT just short of its LOADING ZONE, and the DRIVER keeps driving it in to try to PARK.",
+"answer": "G404",
+"related": null,
+"distractors": [
+"G403",
+"G413",
+"G401"
+],
+"explain": "Powered movement after TELEOP ends breaks G404, even if the ROBOT was trying to reach a PARK.",
+"basis": "rule",
+"refcall": false,
+"id": "G404-4"
+},
+{
+"kind": "violation",
+"text": "Once the MATCH ends, a team starts a 'victory spin' routine and their ROBOT turns in place before retrieval is signaled.",
+"answer": "G404",
+"related": null,
+"distractors": [
+"G403",
+"G413",
+"G401"
+],
+"explain": "Any powered movement after the end of TELEOP, before the Head REFEREE or designee signals retrieval, breaks G404.",
+"basis": "rule",
+"refcall": false,
+"id": "G404-5"
+},
+{
+"kind": "noviolation",
+"text": "Once the MATCH ends and the DRIVERS press stop, a ROBOT's lift slides back down because its motors are no longer powered.",
+"answer": "NONE",
+"related": "G404",
+"distractors": [
+"G404",
+"G403",
+"G413"
+],
+"explain": "The G404 note says movement from gravity or from actuators de-energizing is not considered powered movement.",
+"basis": "note",
+"refcall": false,
+"id": "G404-6"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT is driving fast as the MATCH ends and rolls a short distance before it stops.",
+"answer": "NONE",
+"related": "G404",
+"distractors": [
+"G404",
+"G403",
+"G412"
+],
+"explain": "The G404 note says movement due to inertia is not considered powered movement.",
+"basis": "note",
+"refcall": false,
+"id": "G404-7"
+},
+{
+"kind": "violation",
+"text": "To keep a POLLEN away from blue, a red ROBOT deliberately LAUNCHES it over the perimeter wall and out of the FIELD.",
+"answer": "G405",
+"related": null,
+"distractors": [
+"G412",
+"G428",
+"G406"
+],
+"explain": "A ROBOT may not deliberately eject a SCORING ELEMENT from the FIELD. The penalty is a MAJOR FOUL per SCORING ELEMENT. Whether an ejection was deliberate is the REFEREE's call.",
+"basis": "rule",
+"refcall": true,
+"id": "G405-1"
+},
+{
+"kind": "trap",
+"text": "A ROBOT deliberately banks a POLLEN off an opponent ROBOT so it bounces out of the FIELD.",
+"answer": "G405",
+"related": null,
+"distractors": [
+"G419",
+"G412",
+"G428"
+],
+"explain": "G405 covers ejections made directly \"or by bouncing it off a FIELD element or another ROBOT\". A deliberate bank shot out of the FIELD counts.",
+"basis": "rule",
+"refcall": true,
+"id": "G405-2"
+},
+{
+"kind": "violation",
+"text": "A ROBOT's sorter is built to fling unwanted POLLEN up and over the perimeter wall, and it does this several times in a MATCH (it never holds more than 4 SCORING ELEMENTS).",
+"answer": "G405",
+"related": null,
+"distractors": [
+"G407",
+"G406",
+"G412"
+],
+"explain": "Throwing SCORING ELEMENTS out of the FIELD on purpose is deliberate ejection: a MAJOR FOUL for each element ejected.",
+"basis": "rule",
+"refcall": true,
+"id": "G405-3"
+},
+{
+"kind": "trap",
+"text": "A ROBOT deliberately pushes its own ALLIANCE's NECTAR out of the FIELD toward its ALLIANCE AREA so its DRIVE TEAM can re-enter it through the LOADING ZONE.",
+"answer": "G405",
+"related": null,
+"distractors": [
+"G428",
+"G427",
+"G426"
+],
+"explain": "Deliberately ejecting a SCORING ELEMENT from the FIELD breaks G405 even when it is your own NECTAR and you plan to bring it back.",
+"basis": "rule",
+"refcall": true,
+"id": "G405-4"
+},
+{
+"kind": "violation",
+"text": "Late in the MATCH, a ROBOT scoops up 3 POLLEN and deliberately dumps them over the wall out of the FIELD.",
+"answer": "G405",
+"related": null,
+"distractors": [
+"G412",
+"G428",
+"G406"
+],
+"explain": "This is a deliberate ejection, and the penalty is a MAJOR FOUL per SCORING ELEMENT, so 3 MAJOR FOULS here.",
+"basis": "rule",
+"refcall": true,
+"id": "G405-5"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT LAUNCHES POLLEN at its HIVE, misses high, and the POLLEN sails out of the FIELD.",
+"answer": "NONE",
+"related": "G405",
+"distractors": [
+"G405",
+"G412",
+"G417"
+],
+"explain": "The G405 note says SCORING ELEMENTS that leave the FIELD during scoring attempts are not deliberate ejections and are not violations.",
+"basis": "note",
+"refcall": false,
+"id": "G405-6"
+},
+{
+"kind": "noviolation",
+"text": "A blue ROBOT blocks a red ROBOT's shot, and the POLLEN glances off the blue ROBOT and out of the FIELD.",
+"answer": "NONE",
+"related": "G405",
+"distractors": [
+"G405",
+"G409",
+"G412"
+],
+"explain": "The G405 note says elements that leave the FIELD because a ROBOT blocked another ROBOT's scoring attempt are not violations.",
+"basis": "note",
+"refcall": false,
+"id": "G405-7"
+},
+{
+"kind": "noviolation",
+"text": "Two ROBOTS collide while fighting for position, and the jolt throws a POLLEN out of one ROBOT's intake and over the wall.",
+"answer": "NONE",
+"related": "G405",
+"distractors": [
+"G405",
+"G419",
+"G412"
+],
+"explain": "The G405 note says elements that leave the FIELD as a result of ROBOT-to-ROBOT interactions are not deliberate ejections and are not violations.",
+"basis": "note",
+"refcall": false,
+"id": "G405-8"
+},
+{
+"kind": "violation",
+"text": "Match after match, a ROBOT's intake tears small chunks off the POLLEN it picks up.",
+"answer": "G406",
+"related": null,
+"distractors": [
+"G102",
+"G412",
+"G405"
+],
+"explain": "The G406 note says SCORING ELEMENTS can expect normal wear, but routinely gouging or tearing pieces off them is a violation.",
+"basis": "note",
+"refcall": false,
+"id": "G406-1"
+},
+{
+"kind": "violation",
+"text": "A sharp edge on a ROBOT's CHASSIS cuts a gash in a FIELD TILE as the ROBOT drives over it.",
+"answer": "G406",
+"related": null,
+"distractors": [
+"G102",
+"G412",
+"G415"
+],
+"explain": "A ROBOT may not damage any part of the ARENA, and the TILES are part of the FIELD. If more damage is likely, the ROBOT may be DISABLED.",
+"basis": "rule",
+"refcall": false,
+"id": "G406-2"
+},
+{
+"kind": "violation",
+"text": "A ROBOT's intake has a protruding bolt that punctures a NECTAR and deflates it.",
+"answer": "G406",
+"related": null,
+"distractors": [
+"G419",
+"G405",
+"G412"
+],
+"explain": "SCORING ELEMENTS are part of the ARENA, and G406 forbids a ROBOT from damaging any part of the ARENA.",
+"basis": "rule",
+"refcall": false,
+"id": "G406-3"
+},
+{
+"kind": "violation",
+"text": "A ROBOT rams the FIELD perimeter wall and cracks one of the wall panels.",
+"answer": "G406",
+"related": null,
+"distractors": [
+"G102",
+"G412",
+"G415"
+],
+"explain": "Damaging any part of the ARENA, including the FIELD perimeter, breaks G406. The Head REFEREE may DISABLE the ROBOT if further damage is likely.",
+"basis": "rule",
+"refcall": false,
+"id": "G406-4"
+},
+{
+"kind": "violation",
+"text": "A ROBOT's leaking gearbox smears grease across several TILES, and FIELD STAFF have to clean it up before the next MATCH.",
+"answer": "G406",
+"related": null,
+"distractors": [
+"G412",
+"G102",
+"G303"
+],
+"explain": "A ROBOT may not make a mess in the ARENA. The note says the rule is aimed at messes that need extensive cleanup and disrupt ARENA operations, so the REFEREE judges how serious it is.",
+"basis": "rule",
+"refcall": true,
+"id": "G406-5"
+},
+{
+"kind": "violation",
+"text": "A ROBOT drives across the FIELD with 5 POLLEN in its hopper.",
+"answer": "G407",
+"related": null,
+"distractors": [
+"G408",
+"G411",
+"G409"
+],
+"explain": "A ROBOT may not CONTROL more than 4 SCORING ELEMENTS at once, and POLLEN fully supported by the ROBOT is CONTROLLED.",
+"basis": "rule",
+"refcall": false,
+"id": "G407-1"
+},
+{
+"kind": "trap",
+"text": "A ROBOT holds 3 POLLEN in its intake and uses its flat front face to push 2 more toward a FLOWER.",
+"answer": "G407",
+"related": null,
+"distractors": [
+"G408",
+"G411",
+"G409"
+],
+"explain": "Herding, meaning deliberately pushing elements in a preferred direction, counts as CONTROL. That makes 3 + 2 = 5 CONTROLLED SCORING ELEMENTS, more than the limit of 4.",
+"basis": "rule",
+"refcall": false,
+"id": "G407-2"
+},
+{
+"kind": "trap",
+"text": "A ROBOT carries 4 POLLEN in its hopper while a fifth POLLEN rides stuck on top of its frame.",
+"answer": "G407",
+"related": null,
+"distractors": [
+"G408",
+"G411",
+"G409"
+],
+"explain": "Under the glossary, an element \"stuck in, on, or under\" the ROBOT is CONTROLLED, so the ROBOT CONTROLS 5.",
+"basis": "rule",
+"refcall": false,
+"id": "G407-3"
+},
+{
+"kind": "trap",
+"text": "A ROBOT holds 2 of its own ALLIANCE's NECTAR and 3 POLLEN at the same time.",
+"answer": "G407",
+"related": null,
+"distractors": [
+"G408",
+"G411",
+"G410"
+],
+"explain": "Both POLLEN and NECTAR are SCORING ELEMENTS, so the ROBOT CONTROLS 5, over the limit of 4.",
+"basis": "rule",
+"refcall": false,
+"id": "G407-4"
+},
+{
+"kind": "trap",
+"text": "A ROBOT's concave front deliberately pushes a row of 6 POLLEN along the TILES toward a FLOWER. Only the first POLLEN actually touches the ROBOT.",
+"answer": "G407",
+"related": null,
+"distractors": [
+"G408",
+"G411",
+"G409"
+],
+"explain": "CONTROL can be through contact that is \"direct or transitive through other SCORING ELEMENTS\", and pushing with a concave face in a preferred direction is CONTROL. The ROBOT CONTROLS 6.",
+"basis": "rule",
+"refcall": false,
+"id": "G407-5"
+},
+{
+"kind": "trap",
+"text": "A ROBOT holding 4 POLLEN briefly sucks in a fifth, then reverses its intake within a second to spit it back out.",
+"answer": "G407",
+"related": null,
+"distractors": [
+"G408",
+"G411",
+"G409"
+],
+"explain": "For that moment the ROBOT CONTROLLED 5, which is more than 4. The note says a quick reversal like this is likely not STRATEGIC, so it would likely be a VERBAL WARNING rather than a MAJOR FOUL.",
+"basis": "rule",
+"refcall": true,
+"id": "G407-6"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT holding 4 POLLEN drives to a FLOWER and accidentally bumps a loose POLLEN that was in its path.",
+"answer": "NONE",
+"related": "G407",
+"distractors": [
+"G407",
+"G408",
+"G411"
+],
+"explain": "The G407 note says \"bulldozing\" (accidentally contacting an element in the ROBOT's path) is not CONTROL and is not a violation.",
+"basis": "note",
+"refcall": false,
+"id": "G407-7"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT holding 4 POLLEN gets hit by a POLLEN another ROBOT LAUNCHED, and it bounces off.",
+"answer": "NONE",
+"related": "G407",
+"distractors": [
+"G407",
+"G409",
+"G408"
+],
+"explain": "The G407 note says \"deflecting\" (being hit by an element that bounces into or off the ROBOT) is not CONTROL and is not a violation.",
+"basis": "note",
+"refcall": false,
+"id": "G407-8"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT LAUNCHES 2 POLLEN at its HIVE and, while they are still in the air, intakes 2 more, so it now holds 4.",
+"answer": "NONE",
+"related": "G407",
+"distractors": [
+"G407",
+"G417",
+"G409"
+],
+"explain": "The G407 note says LAUNCHED elements no longer in contact with the ROBOT are not CONTROLLED, so the ROBOT only CONTROLS the 4 it holds.",
+"basis": "note",
+"refcall": false,
+"id": "G407-9"
+},
+{
+"kind": "violation",
+"text": "A red ROBOT picks up a blue NECTAR and carries it across the FIELD.",
+"answer": "G408",
+"related": null,
+"distractors": [
+"G407",
+"G411",
+"G402"
+],
+"explain": "A ROBOT may not CONTROL the opponent's NECTAR, and carrying it is CONTROL.",
+"basis": "rule",
+"refcall": false,
+"id": "G408-1"
+},
+{
+"kind": "trap",
+"text": "A red ROBOT never picks it up, but uses its flat side to push a blue NECTAR into a corner, away from blue ROBOTS.",
+"answer": "G408",
+"related": null,
+"distractors": [
+"G407",
+"G411",
+"G402"
+],
+"explain": "Herding, meaning deliberately pushing an element to a desired location, is CONTROL under the glossary, so this is CONTROLLING opponent NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G408-2"
+},
+{
+"kind": "trap",
+"text": "A blue NECTAR gets wedged under a red ROBOT's CHASSIS, and the red ROBOT keeps driving with it trapped there.",
+"answer": "G408",
+"related": null,
+"distractors": [
+"G407",
+"G411",
+"G402"
+],
+"explain": "An element \"stuck in, on, or under\" a ROBOT is CONTROLLED under the glossary, so the red ROBOT is CONTROLLING blue NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G408-3"
+},
+{
+"kind": "violation",
+"text": "A red ROBOT's sorter keeps pulling in blue NECTAR and automatically spitting it back out, several times in one MATCH.",
+"answer": "G408",
+"related": null,
+"distractors": [
+"G407",
+"G405",
+"G411"
+],
+"explain": "Each time the blue NECTAR is in the intake, the red ROBOT CONTROLS it. The note says REPEATED instances are likely STRATEGIC even with a sorter that puts the NECTAR back.",
+"basis": "rule",
+"refcall": true,
+"id": "G408-4"
+},
+{
+"kind": "violation",
+"text": "A red ROBOT intakes a blue NECTAR and LAUNCHES it into a HIVE CELL.",
+"answer": "G408",
+"related": null,
+"distractors": [
+"G417",
+"G407",
+"G410"
+],
+"explain": "To LAUNCH the blue NECTAR, the red ROBOT first had to CONTROL it, which G408 forbids.",
+"basis": "rule",
+"refcall": false,
+"id": "G408-5"
+},
+{
+"kind": "noviolation",
+"text": "A red ROBOT driving to its LOADING ZONE accidentally bumps a blue NECTAR that was in its path.",
+"answer": "NONE",
+"related": "G408",
+"distractors": [
+"G408",
+"G407",
+"G411"
+],
+"explain": "The G407 note says \"bulldozing\" (accidental contact with an element in the ROBOT's path) is not CONTROL, so it does not break G408.",
+"basis": "note",
+"refcall": false,
+"id": "G408-6"
+},
+{
+"kind": "violation",
+"text": "A ROBOT waits under a HIVE, and when the HIVE TIPS it catches 2 falling POLLEN in an open hopper before they touch anything else.",
+"answer": "G409",
+"related": null,
+"distractors": [
+"G407",
+"G417",
+"G408"
+],
+"explain": "A ROBOT may not catch a SCORING ELEMENT released by a TIPPED HIVE until that element has touched something other than that ROBOT. The note says repeatedly waiting under the HIVE like this is likely STRATEGIC.",
+"basis": "rule",
+"refcall": true,
+"id": "G409-1"
+},
+{
+"kind": "violation",
+"text": "A ROBOT opens a wide funnel on its top and drives under a HIVE that is TIPPING, catching one of its own ALLIANCE's NECTAR as it falls.",
+"answer": "G409",
+"related": null,
+"distractors": [
+"G407",
+"G417",
+"G408"
+],
+"explain": "Catching elements released by a TIPPED HIVE before they touch anything else breaks G409. The note says a wide top MECHANISM used this way is likely STRATEGIC.",
+"basis": "rule",
+"refcall": true,
+"id": "G409-2"
+},
+{
+"kind": "trap",
+"text": "As a HIVE TIPS, a ROBOT swings its arm up and bats a falling NECTAR of its own ALLIANCE toward its own side of the FIELD.",
+"answer": "G409",
+"related": null,
+"distractors": [
+"G417",
+"G408",
+"G405"
+],
+"explain": "G409 forbids deflecting as well as catching. Hitting a falling element before it touches anything else is a deflection.",
+"basis": "rule",
+"refcall": false,
+"id": "G409-3"
+},
+{
+"kind": "violation",
+"text": "A ROBOT keeps placing itself so that POLLEN falling from a TIPPED HIVE bounce off its side and roll toward its intake.",
+"answer": "G409",
+"related": null,
+"distractors": [
+"G407",
+"G417",
+"G408"
+],
+"explain": "Deflecting elements released by a TIPPED HIVE before they touch anything else breaks G409. The note says repeatedly doing this for an advantageous bounce is likely STRATEGIC.",
+"basis": "rule",
+"refcall": true,
+"id": "G409-4"
+},
+{
+"kind": "violation",
+"text": "When its HIVE TIPS, a ROBOT reaches up with its intake and grabs a POLLEN out of the air.",
+"answer": "G409",
+"related": null,
+"distractors": [
+"G407",
+"G417",
+"G408"
+],
+"explain": "Catching a SCORING ELEMENT released by a TIPPED HIVE before it contacts anything besides that ROBOT breaks G409.",
+"basis": "rule",
+"refcall": false,
+"id": "G409-5"
+},
+{
+"kind": "noviolation",
+"text": "A POLLEN spills out of a TIPPED HIVE, bounces off the TILE, and a ROBOT then scoops it up in its intake.",
+"answer": "NONE",
+"related": "G409",
+"distractors": [
+"G409",
+"G407",
+"G417"
+],
+"explain": "G409 only applies \"unless and until\" the element touches something besides that ROBOT. Once the POLLEN has hit the TILE, collecting it is allowed. This comes from the rule text.",
+"basis": "rule",
+"refcall": false,
+"id": "G409-6"
+},
+{
+"kind": "noviolation",
+"text": "A red NECTAR spilling from a TIPPED HIVE hits the FIELD perimeter wall first, then drops straight into a red ROBOT's intake before reaching the TILE.",
+"answer": "NONE",
+"related": "G409",
+"distractors": [
+"G409",
+"G408",
+"G407"
+],
+"explain": "Under the rule text, the restriction lasts only \"unless and until\" the element contacts anything else besides that ROBOT. The NECTAR touched the perimeter wall first, so collecting it is allowed.",
+"basis": "rule",
+"refcall": false,
+"id": "G409-7"
+},
+{
+"kind": "violation",
+"text": "With 75 seconds left in the MATCH, a ROBOT drops its NECTAR into a FLOWER.",
+"answer": "G410",
+"related": null,
+"distractors": [
+"G426",
+"G418",
+"G417"
+],
+"explain": "ROBOTS may not enter NECTAR into the FLOWER scoring volume until the last 60 seconds. The penalty is a MAJOR FOUL per NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G410-1"
+},
+{
+"kind": "violation",
+"text": "With 1:30 left, a ROBOT LAUNCHES a NECTAR from across the FIELD and it lands in a FLOWER.",
+"answer": "G410",
+"related": null,
+"distractors": [
+"G418",
+"G417",
+"G426"
+],
+"explain": "However it gets there, NECTAR may not be entered into a FLOWER before the last 60 seconds of the MATCH.",
+"basis": "rule",
+"refcall": false,
+"id": "G410-2"
+},
+{
+"kind": "trap",
+"text": "The DRIVE COACH's stopwatch shows under a minute left, but the primary FIELD timer display reads 1:04 when their ROBOT drops NECTAR into a FLOWER.",
+"answer": "G410",
+"related": null,
+"distractors": [
+"G426",
+"G418",
+"G427"
+],
+"explain": "The G410 note says the primary FIELD timer display is the cue for 60 seconds remaining, so by that clock the NECTAR went in too early.",
+"basis": "note",
+"refcall": false,
+"id": "G410-3"
+},
+{
+"kind": "violation",
+"text": "With 1:20 left, a ROBOT drops 3 NECTAR into a FLOWER one after another.",
+"answer": "G410",
+"related": null,
+"distractors": [
+"G426",
+"G418",
+"G417"
+],
+"explain": "Entering NECTAR into a FLOWER before the last 60 seconds is a MAJOR FOUL per NECTAR, so 3 MAJOR FOULS here.",
+"basis": "rule",
+"refcall": false,
+"id": "G410-4"
+},
+{
+"kind": "trap",
+"text": "With 80 seconds left, a ROBOT turning beside a FLOWER accidentally lets a NECTAR roll off its arm and into the FLOWER.",
+"answer": "G410",
+"related": null,
+"distractors": [
+"G418",
+"G426",
+"G417"
+],
+"explain": "G410 has no exception for accidents. The ROBOT entered NECTAR into the FLOWER before the last 60 seconds, which is a MAJOR FOUL per NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G410-5"
+},
+{
+"kind": "violation",
+"text": "A red ROBOT parks across the mouth of a FIELD corner where 9 loose POLLEN have collected, so blue ROBOTS can't reach them.",
+"answer": "G411",
+"related": null,
+"distractors": [
+"G407",
+"G408",
+"G421"
+],
+"explain": "An ALLIANCE may not prevent the opposing ALLIANCE from accessing more than 8 SCORING ELEMENTS. Here 9 loose POLLEN are blocked.",
+"basis": "rule",
+"refcall": false,
+"id": "G411-1"
+},
+{
+"kind": "trap",
+"text": "Each red ROBOT blocks blue from 6 loose POLLEN in separate parts of the FIELD at the same time.",
+"answer": "G411",
+"related": null,
+"distractors": [
+"G407",
+"G408",
+"G421"
+],
+"explain": "G411 limits the whole ALLIANCE, not each ROBOT. Together red is keeping blue from 12 SCORING ELEMENTS, more than 8.",
+"basis": "rule",
+"refcall": false,
+"id": "G411-2"
+},
+{
+"kind": "violation",
+"text": "Over the MATCH, red ROBOTS move loose POLLEN a few at a time into a GARDEN until more than 8 are there, then park to guard it so blue can't get in.",
+"answer": "G411",
+"related": null,
+"distractors": [
+"G407",
+"G408",
+"G421"
+],
+"explain": "Keeping blue from more than 8 SCORING ELEMENTS breaks G411. The note says corralling more than 8 into a limited area such as the GARDEN is likely a STRATEGIC violation.",
+"basis": "note",
+"refcall": true,
+"id": "G411-3"
+},
+{
+"kind": "trap",
+"text": "A red ROBOT walls off a section holding 6 loose POLLEN and 3 blue NECTAR, keeping blue ROBOTS out.",
+"answer": "G411",
+"related": null,
+"distractors": [
+"G408",
+"G407",
+"G421"
+],
+"explain": "POLLEN and NECTAR are both SCORING ELEMENTS, so red is keeping blue from 9, more than the limit of 8.",
+"basis": "rule",
+"refcall": false,
+"id": "G411-4"
+},
+{
+"kind": "violation",
+"text": "A red ROBOT parks across blue's LOADING ZONE, keeping blue ROBOTS away from the 9 blue NECTAR their DRIVE TEAM put there.",
+"answer": "G411",
+"related": null,
+"distractors": [
+"G408",
+"G427",
+"G421"
+],
+"explain": "Blocking blue from more than 8 SCORING ELEMENTS breaks G411, even though the red ROBOT never touches the NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G411-5"
+},
+{
+"kind": "noviolation",
+"text": "Late in the MATCH, red has 15 POLLEN and NECTAR scored in FLOWERS and in its HIVE, which blue cannot reach.",
+"answer": "NONE",
+"related": "G411",
+"distractors": [
+"G411",
+"G407",
+"G418"
+],
+"explain": "The G411 note says an ALLIANCE using its own elements for typical offensive gameplay, including elements scored in a FLOWER or HIVE, is not a violation.",
+"basis": "note",
+"refcall": false,
+"id": "G411-6"
+},
+{
+"kind": "noviolation",
+"text": "Each red ROBOT CONTROLS 4 POLLEN while red also has 5 more scored in a FLOWER, so 13 elements are out of blue's reach.",
+"answer": "NONE",
+"related": "G411",
+"distractors": [
+"G411",
+"G407",
+"G408"
+],
+"explain": "The G411 note lists elements CONTROLLED by a ROBOT and elements scored in a FLOWER as typical offensive gameplay, which is not a violation of this rule.",
+"basis": "note",
+"refcall": false,
+"id": "G411-7"
+},
+{
+"kind": "violation",
+"text": "A ROBOT swings its arm out over the FIELD wall and strikes a REFEREE standing just outside the FIELD.",
+"answer": "G412",
+"related": null,
+"distractors": [
+"G406",
+"G405",
+"G102"
+],
+"explain": "G412.A forbids a ROBOT from contacting a human who is outside the FIELD. The penalty is DISABLED and a VERBAL WARNING (YELLOW CARD for later violations at the event).",
+"basis": "rule",
+"refcall": false,
+"id": "G412-1"
+},
+{
+"kind": "violation",
+"text": "A ROBOT is holding a POLLEN in its claw, reaches over the perimeter wall, and the POLLEN bumps a FIELD STAFF member outside the FIELD.",
+"answer": "G412",
+"related": null,
+"distractors": [
+"G405",
+"G425",
+"G406"
+],
+"explain": "G412.A covers the ROBOT \"or anything it CONTROLS\", so a CONTROLLED SCORING ELEMENT touching a person outside the FIELD counts.",
+"basis": "rule",
+"refcall": false,
+"id": "G412-2"
+},
+{
+"kind": "trap",
+"text": "Touching a DRIVER STATION stand is fine, but this time the ROBOT's extended lift hits the stand so hard that it topples over.",
+"answer": "G412",
+"related": null,
+"distractors": [
+"G406",
+"G425",
+"G102"
+],
+"explain": "Contact with a DRIVER STATION stand is allowed, but the G412 orange box names knocking a DRIVER STATION stand over as an example violation.",
+"basis": "note",
+"refcall": false,
+"id": "G412-3"
+},
+{
+"kind": "violation",
+"text": "A ROBOT's arm reaches outside the FIELD and shoves the FIELD timer display out of position.",
+"answer": "G412",
+"related": null,
+"distractors": [
+"G406",
+"G102",
+"G405"
+],
+"explain": "The G412 orange box lists moving or damaging the FIELD timer display as an example of a ROBOT disrupting something outside the FIELD.",
+"basis": "note",
+"refcall": false,
+"id": "G412-4"
+},
+{
+"kind": "violation",
+"text": "With its MECHANISM sticking out past the FIELD wall, a ROBOT flails it wildly back and forth outside the FIELD.",
+"answer": "G412",
+"related": null,
+"distractors": [
+"G416",
+"G406",
+"G415"
+],
+"explain": "\"Wildly flailing outside the FIELD\" is an example violation in the G412 orange box. How wild counts as wild is up to the REFEREE.",
+"basis": "note",
+"refcall": true,
+"id": "G412-5"
+},
+{
+"kind": "violation",
+"text": "A ROBOT's software fails and it races around the FIELD at full speed, out of control. The REFEREE perceives its operation as dangerous.",
+"answer": "G412",
+"related": null,
+"distractors": [
+"G406",
+"G413",
+"G419"
+],
+"explain": "G412.B forbids ROBOT operation that is dangerous. Whether it is dangerous is the REFEREE's call. The penalty is DISABLED plus a VERBAL WARNING.",
+"basis": "rule",
+"refcall": true,
+"id": "G412-6"
+},
+{
+"kind": "noviolation",
+"text": "While stretching to grab POLLEN near the edge, a ROBOT's arm rests briefly on the floor just outside the FIELD wall.",
+"answer": "NONE",
+"related": "G412",
+"distractors": [
+"G412",
+"G405",
+"G406"
+],
+"explain": "The G412 orange box says ROBOT contact with ARENA elements outside the FIELD, naming \"the floor outside the FIELD\", is not a violation. This wording is a note, not rule text.",
+"basis": "note",
+"refcall": false,
+"id": "G412-7"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT's extension leans on the top of the FIELD wall perimeter on its outside face, touching nothing else.",
+"answer": "NONE",
+"related": "G412",
+"distractors": [
+"G412",
+"G415",
+"G102"
+],
+"explain": "The G412 orange box says contact with the FIELD wall perimeter outside of the FIELD is not a violation of G412. This wording is a note. Simply touching the wall is not grabbing, grasping, attaching or suspending under G415 either.",
+"basis": "note",
+"refcall": false,
+"id": "G412-8"
+},
+{
+"kind": "violation",
+"text": "A REFEREE tells Blue to DISABLE their ROBOT. Blue's DRIVERS ignore it and keep driving to block opponents until the MATCH ends.",
+"answer": "G413",
+"related": null,
+"distractors": [
+"T402",
+"G404",
+"G412"
+],
+"explain": "Once told to DISABLE, a DRIVE TEAM member must press the stop button and set down the controllers. VERBAL WARNING, or RED CARD if STRATEGIC.",
+"basis": "rule",
+"refcall": false,
+"id": "G413-1"
+},
+{
+"kind": "trap",
+"text": "After being told to DISABLE, the DRIVER presses the stop button but keeps holding both gamepads in their hands.",
+"answer": "G413",
+"related": null,
+"distractors": [
+"T402",
+"G404",
+"G423"
+],
+"explain": "G413 requires two things: press the stop button AND set down the controllers. Pressing stop alone does not meet the rule.",
+"basis": "rule",
+"refcall": false,
+"id": "G413-2"
+},
+{
+"kind": "violation",
+"text": "Instructed to DISABLE, Red's DRIVERS put their gamepads on the stand but nobody presses the stop button on the DRIVER STATION app.",
+"answer": "G413",
+"related": null,
+"distractors": [
+"T402",
+"G423",
+"G403"
+],
+"explain": "G413 requires a DRIVE TEAM member to press the stop button on the DRIVER STATION app as well as set the controllers down.",
+"basis": "rule",
+"refcall": false,
+"id": "G413-3"
+},
+{
+"kind": "violation",
+"text": "A REFEREE instructs a team to DISABLE. The DRIVERS first finish placing one more POLLEN in a FLOWER, then press stop.",
+"answer": "G413",
+"related": null,
+"distractors": [
+"T402",
+"G404",
+"G418"
+],
+"explain": "G413 says ROBOTS must stop when instructed, so a team that keeps playing to score first has not complied. If the delay is STRATEGIC, the penalty can rise to a RED CARD.",
+"basis": "rule",
+"refcall": false,
+"id": "G413-4"
+},
+{
+"kind": "violation",
+"text": "Told to DISABLE, the DRIVER presses stop, then right away presses INIT and start again and keeps driving.",
+"answer": "G413",
+"related": null,
+"distractors": [
+"T402",
+"G305",
+"G404"
+],
+"explain": "After a DISABLE instruction, the ROBOT must stay stopped and the controllers must be set down. Restarting the OpMode defeats both.",
+"basis": "rule",
+"refcall": false,
+"id": "G413-5"
+},
+{
+"kind": "violation",
+"text": "After a hard collision, a ROBOT's only ROBOT SIGN falls onto the TILES. The Head REFEREE can no longer tell its team number or ALLIANCE.",
+"answer": "G414",
+"related": null,
+"distractors": [
+"G416",
+"G304",
+"G412"
+],
+"explain": "A ROBOT's team number and ALLIANCE color must not become indeterminate, as perceived by the Head REFEREE. VERBAL WARNING, or YELLOW CARD if STRATEGIC.",
+"basis": "rule",
+"refcall": true,
+"id": "G414-1"
+},
+{
+"kind": "violation",
+"text": "When a ROBOT raises its lift, the folded MECHANISM covers both ROBOT SIGNS, so the Head REFEREE cannot see the number or ALLIANCE color.",
+"answer": "G414",
+"related": null,
+"distractors": [
+"G416",
+"G415",
+"G304"
+],
+"explain": "G414 is broken when the team number and ALLIANCE color become indeterminate, whatever the cause, including the ROBOT's own MECHANISMS covering its signs.",
+"basis": "rule",
+"refcall": true,
+"id": "G414-2"
+},
+{
+"kind": "trap",
+"text": "A ROBOT's team number is still readable, but its ROBOT SIGNS have twisted so the Head REFEREE can't tell whether it is red or blue.",
+"answer": "G414",
+"related": null,
+"distractors": [
+"G416",
+"G304",
+"G201"
+],
+"explain": "G414 covers ALLIANCE color as well as team number. A readable number does not help if the ALLIANCE color has become indeterminate.",
+"basis": "rule",
+"refcall": true,
+"id": "G414-3"
+},
+{
+"kind": "violation",
+"text": "A loosely mounted ROBOT SIGN flips over during play and hangs face-down, and the Head REFEREE can't read it from any side.",
+"answer": "G414",
+"related": null,
+"distractors": [
+"G416",
+"G412",
+"G304"
+],
+"explain": "Once the ROBOT SIGN no longer identifies the ROBOT, as perceived by the Head REFEREE, G414 is broken. The note urges teams to mount signs robustly so they don't fall off or get obscured.",
+"basis": "rule",
+"refcall": true,
+"id": "G414-4"
+},
+{
+"kind": "violation",
+"text": "The cover on a red ROBOT SIGN peels away mid-MATCH, so the sign now shows patches of both red and blue and the Head REFEREE cannot tell its ALLIANCE.",
+"answer": "G414",
+"related": null,
+"distractors": [
+"G416",
+"G304",
+"G406"
+],
+"explain": "The ROBOT's ALLIANCE color has become indeterminate to the Head REFEREE, which is exactly what G414 prohibits.",
+"basis": "rule",
+"refcall": true,
+"id": "G414-5"
+},
+{
+"kind": "violation",
+"text": "A ROBOT hooks its arm over the top of the FIELD perimeter wall and lifts its wheels off the TILES, hanging there.",
+"answer": "G415",
+"related": null,
+"distractors": [
+"G102",
+"G417",
+"G406"
+],
+"explain": "G415 prohibits a ROBOT from suspending from an ARENA element other than SCORING ELEMENTS. The baseline penalty is a VERBAL WARNING.",
+"basis": "rule",
+"refcall": false,
+"id": "G415-1"
+},
+{
+"kind": "violation",
+"text": "A defensive ROBOT uses suction cups to stick itself to the FIELD perimeter wall so it can't be pushed away.",
+"answer": "G415",
+"related": null,
+"distractors": [
+"G421",
+"G102",
+"G406"
+],
+"explain": "Attaching to an ARENA element (other than a SCORING ELEMENT) is prohibited by G415.C.",
+"basis": "rule",
+"refcall": false,
+"id": "G415-2"
+},
+{
+"kind": "violation",
+"text": "To anchor itself while defending, a ROBOT clamps its claw around the base of a FLOWER without moving any SCORING ELEMENTS.",
+"answer": "G415",
+"related": null,
+"distractors": [
+"G418",
+"G417",
+"G102"
+],
+"explain": "Grabbing or grasping a FIELD element such as a FLOWER breaks G415. G418 is not involved because no SCORING ELEMENT enters or leaves the FLOWER.",
+"basis": "rule",
+"refcall": false,
+"id": "G415-3"
+},
+{
+"kind": "violation",
+"text": "A loose cord hanging from a ROBOT wraps around a FLOWER pipe, and the ROBOT is stuck there until it backs out.",
+"answer": "G415",
+"related": null,
+"distractors": [
+"G420",
+"G418",
+"G406"
+],
+"explain": "G415.D prohibits a ROBOT from becoming entangled with an ARENA element other than a SCORING ELEMENT.",
+"basis": "rule",
+"refcall": false,
+"id": "G415-4"
+},
+{
+"kind": "trap",
+"text": "A ROBOT grabs the FIELD perimeter wall with its claw for just a second to swing itself around a corner, then lets go.",
+"answer": "G415",
+"related": null,
+"distractors": [
+"G102",
+"G412",
+"G406"
+],
+"explain": "G415 has no time allowance: grabbing an ARENA element is prohibited, however brief.",
+"basis": "rule",
+"refcall": false,
+"id": "G415-5"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT has a concave front that partly wraps around a FLOWER to help it line up for scoring.",
+"answer": "NONE",
+"related": "G415",
+"distractors": [
+"G415",
+"G418",
+"G417"
+],
+"explain": "The G415 orange box says a concave shape that partly wraps a FLOWER to help with alignment is not a violation. This wording is a note.",
+"basis": "note",
+"refcall": false,
+"id": "G415-6"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT's claw grasps a POLLEN and holds it tight while driving. POLLEN is part of the ARENA.",
+"answer": "NONE",
+"related": "G415",
+"distractors": [
+"G415",
+"G407",
+"G406"
+],
+"explain": "G415's rule text makes an exception for SCORING ELEMENTS (\"except for SCORING ELEMENTS\"), so grasping POLLEN is allowed.",
+"basis": "rule",
+"refcall": false,
+"id": "G415-7"
+},
+{
+"kind": "violation",
+"text": "To reach high during TELEOP, a ROBOT's lift raises its frame well past the R105 expansion height limit.",
+"answer": "G416",
+"related": null,
+"distractors": [
+"G414",
+"G415",
+"G406"
+],
+"explain": "G416.A forbids expanding beyond the expansion limits in R105. VERBAL WARNING, or a MAJOR FOUL per instance if STRATEGIC.",
+"basis": "rule",
+"refcall": false,
+"id": "G416-1"
+},
+{
+"kind": "violation",
+"text": "A ROBOT extends a long horizontal arm far across the FIELD, beyond its R105 expansion limits, to sweep POLLEN.",
+"answer": "G416",
+"related": null,
+"distractors": [
+"G407",
+"G415",
+"G411"
+],
+"explain": "Exceeding the R105 expansion limits in any direction during the MATCH breaks G416.A.",
+"basis": "rule",
+"refcall": false,
+"id": "G416-2"
+},
+{
+"kind": "violation",
+"text": "At the start of TELEOP, a ROBOT deliberately releases a wedge-shaped COMPONENT onto the TILES to block an opponent's path.",
+"answer": "G416",
+"related": null,
+"distractors": [
+"G406",
+"G411",
+"G420"
+],
+"explain": "G416.B forbids deliberately detaching parts (R105.C). The word \"deliberately\" makes this the REFEREE's call.",
+"basis": "rule",
+"refcall": true,
+"id": "G416-3"
+},
+{
+"kind": "violation",
+"text": "Partway through TELEOP, a ROBOT is programmed to deliberately drop its starting bracket on the FIELD to save weight.",
+"answer": "G416",
+"related": null,
+"distractors": [
+"G406",
+"G403",
+"G304"
+],
+"explain": "G416.B, citing R105.C, prohibits deliberately detaching parts during the MATCH. Whether it was deliberate is the REFEREE's call.",
+"basis": "rule",
+"refcall": true,
+"id": "G416-4"
+},
+{
+"kind": "noviolation",
+"text": "Once the MATCH starts, a ROBOT unfolds an intake that reaches outside its STARTING CONFIGURATION but stays inside the R105 expansion limit.",
+"answer": "NONE",
+"related": "G416",
+"distractors": [
+"G416",
+"G304",
+"G415"
+],
+"explain": "The G416 orange box says parts may move and extend outside the STARTING CONFIGURATION after the start, as long as they stay within the expansion limit. This wording is a note.",
+"basis": "note",
+"refcall": false,
+"id": "G416-5"
+},
+{
+"kind": "violation",
+"text": "A ROBOT reaches up with its arm and pushes down the raised side of the HIVE until it TIPS.",
+"answer": "G417",
+"related": null,
+"distractors": [
+"G418",
+"G415",
+"G409"
+],
+"explain": "The only allowed way to move the HIVE is LAUNCHING SCORING ELEMENTS into an upward-facing CELL. Pushing it with a MECHANISM is prohibited.",
+"basis": "rule",
+"refcall": false,
+"id": "G417-1"
+},
+{
+"kind": "violation",
+"text": "A ROBOT drives into the HIVE frame at high speed, setting the HIVE rocking.",
+"answer": "G417",
+"related": null,
+"distractors": [
+"G406",
+"G418",
+"G415"
+],
+"explain": "Contact with the HIVE that causes or could cause a TIP is a violation. The G417 note lists high-speed ramming of the frame as likely STRATEGIC (MAJOR FOUL and YELLOW CARD).",
+"basis": "note",
+"refcall": true,
+"id": "G417-2"
+},
+{
+"kind": "violation",
+"text": "A ROBOT deliberately LAUNCHES POLLEN at the external bottom of the HIVE's downward-facing CELL to make it move.",
+"answer": "G417",
+"related": null,
+"distractors": [
+"G409",
+"G405",
+"G418"
+],
+"explain": "The HIVE may only be moved by LAUNCHING into an upward-facing CELL. The note lists deliberately LAUNCHING at a CELL's external faces as likely STRATEGIC.",
+"basis": "note",
+"refcall": true,
+"id": "G417-3"
+},
+{
+"kind": "violation",
+"text": "Blue LAUNCHES its own NECTAR at Red's HIVE to stop it from TIPPING.",
+"answer": "G417",
+"related": null,
+"distractors": [
+"G408",
+"G409",
+"G418"
+],
+"explain": "Impeding a TIP is moving the HIVE in a way other than LAUNCHING into an upward-facing CELL. The note lists impeding an opponent's HIVE TIP this way as likely STRATEGIC.",
+"basis": "note",
+"refcall": true,
+"id": "G417-4"
+},
+{
+"kind": "violation",
+"text": "A ROBOT parks with its arm raised under the HIVE's lower CELL so the HIVE cannot rotate when the other ALLIANCE scores.",
+"answer": "G417",
+"related": null,
+"distractors": [
+"G415",
+"G409",
+"G411"
+],
+"explain": "The G417 note says any interaction other than LAUNCHING into an upward-facing CELL that causes, could cause or impedes a TIP is a violation. Blocking the rotation impedes it.",
+"basis": "note",
+"refcall": false,
+"id": "G417-5"
+},
+{
+"kind": "trap",
+"text": "Instead of shooting, a ROBOT's arm reaches up, sets a POLLEN it is holding directly into the upward-facing CELL, then lets go, and the HIVE TIPS.",
+"answer": "G417",
+"related": null,
+"distractors": [
+"G418",
+"G409",
+"G407"
+],
+"explain": "G417 allows HIVE motion only by LAUNCHING into an upward-facing CELL, and setting a held POLLEN in place is not LAUNCHING. The ROBOT also touches the HIVE through a CONTROLLED SCORING ELEMENT, which the G417 note specifically flags.",
+"basis": "rule",
+"refcall": false,
+"id": "G417-6"
+},
+{
+"kind": "violation",
+"text": "A ROBOT pulls a POLLEN out through the side of a FLOWER instead of the bottom.",
+"answer": "G418",
+"related": null,
+"distractors": [
+"G417",
+"G415",
+"G410"
+],
+"explain": "POLLEN may only be removed from the bottom of a FLOWER (G418.B). VERBAL WARNING, or a MAJOR FOUL and YELLOW CARD if STRATEGIC.",
+"basis": "rule",
+"refcall": false,
+"id": "G418-1"
+},
+{
+"kind": "trap",
+"text": "A ROBOT uses the normal bottom opening of a FLOWER, but what it pulls out is one of its own ALLIANCE's NECTAR.",
+"answer": "G418",
+"related": null,
+"distractors": [
+"G408",
+"G410",
+"G417"
+],
+"explain": "Only POLLEN may be removed from the bottom of a FLOWER. G418 allows no way to remove NECTAR at all.",
+"basis": "rule",
+"refcall": false,
+"id": "G418-2"
+},
+{
+"kind": "violation",
+"text": "A ROBOT pushes a POLLEN into a FLOWER through a gap in its side.",
+"answer": "G418",
+"related": null,
+"distractors": [
+"G417",
+"G410",
+"G407"
+],
+"explain": "G418.A allows POLLEN and NECTAR into a FLOWER only through the top.",
+"basis": "rule",
+"refcall": false,
+"id": "G418-3"
+},
+{
+"kind": "trap",
+"text": "A ROBOT drops POLLEN in through the top of a FLOWER, then reaches back in from the top and lifts a different POLLEN out.",
+"answer": "G418",
+"related": null,
+"distractors": [
+"G417",
+"G407",
+"G415"
+],
+"explain": "Entering through the top is allowed, but removing is allowed only from the bottom (G418.B). Taking POLLEN out the top breaks the rule.",
+"basis": "rule",
+"refcall": false,
+"id": "G418-4"
+},
+{
+"kind": "violation",
+"text": "With 30 seconds left, a ROBOT deliberately drives into the perimeter wall at high speed so a scored NECTAR falls out of the nearby FLOWER.",
+"answer": "G418",
+"related": null,
+"distractors": [
+"G406",
+"G417",
+"G412"
+],
+"explain": "Removing SCORING ELEMENTS from a FLOWER other than POLLEN out the bottom breaks G418. The note lists deliberate high-speed wall hits that knock elements out as likely STRATEGIC.",
+"basis": "note",
+"refcall": true,
+"id": "G418-5"
+},
+{
+"kind": "violation",
+"text": "In the last 20 seconds, a ROBOT deliberately holds one of its own ALLIANCE's NECTAR against the side of the FLOWER pipes so that it meets the FLOWER scoring criteria.",
+"answer": "G418",
+"related": null,
+"distractors": [
+"G410",
+"G417",
+"G408"
+],
+"explain": "SCORING ELEMENTS may enter a FLOWER only through the top. The G418 note lists this exact move as likely STRATEGIC.",
+"basis": "note",
+"refcall": true,
+"id": "G418-6"
+},
+{
+"kind": "noviolation",
+"text": "While dropping POLLEN into the top of a FLOWER, a ROBOT's intake bumps the FLOWER structure.",
+"answer": "NONE",
+"related": "G418",
+"distractors": [
+"G418",
+"G415",
+"G417"
+],
+"explain": "The G418 note lists contacting the FLOWER while attempting to enter or remove SCORING ELEMENTS as not a violation. This wording is a note.",
+"basis": "note",
+"refcall": false,
+"id": "G418-7"
+},
+{
+"kind": "noviolation",
+"text": "As a ROBOT scores a POLLEN, its MECHANISM touches POLLEN already scored in that FLOWER.",
+"answer": "NONE",
+"related": "G418",
+"distractors": [
+"G418",
+"G407",
+"G417"
+],
+"explain": "The G418 note says contacting POLLEN or NECTAR scored in a FLOWER while attempting to score is not a violation. This wording is a note.",
+"basis": "note",
+"refcall": false,
+"id": "G418-8"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT drives into a FLOWER and touches the POLLEN and NECTAR inside it, but nothing goes in or comes out.",
+"answer": "NONE",
+"related": "G418",
+"distractors": [
+"G418",
+"G415",
+"G408"
+],
+"explain": "The G418 note lists driving into a FLOWER and contacting the SCORING ELEMENTS inside as not a violation. This wording is a note.",
+"basis": "note",
+"refcall": false,
+"id": "G418-9"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT pulls a POLLEN out of the bottom of a FLOWER's middle ring.",
+"answer": "NONE",
+"related": "G418",
+"distractors": [
+"G418",
+"G417",
+"G407"
+],
+"explain": "G418.B in the rule text explicitly allows removing POLLEN from the bottom of a FLOWER.",
+"basis": "rule",
+"refcall": false,
+"id": "G418-10"
+},
+{
+"kind": "violation",
+"text": "Red high-speed rams Blue again and again, smashing it until parts of Blue's frame crack. Blue stays upright and unattached.",
+"answer": "G419",
+"related": null,
+"distractors": [
+"G420",
+"G421",
+"G406"
+],
+"explain": "Damaging an opponent ROBOT breaks G419. The note lists high-speed ramming or REPEATED smashing that causes damage as likely STRATEGIC (MAJOR FOUL and YELLOW CARD).",
+"basis": "rule",
+"refcall": true,
+"id": "G419-1"
+},
+{
+"kind": "violation",
+"text": "Red's arm reaches inside Blue's CHASSIS and pulls out wires, so one of Blue's motors stops working.",
+"answer": "G419",
+"related": null,
+"distractors": [
+"G420",
+"G406",
+"G425"
+],
+"explain": "Functionally impairing an opponent breaks G419. The note gives disconnecting wires inside the CHASSIS needed for a COMPONENT as an example.",
+"basis": "rule",
+"refcall": false,
+"id": "G419-2"
+},
+{
+"kind": "trap",
+"text": "Nothing breaks, but Red's MECHANISM reaches into Blue's CHASSIS and knocks Blue's well-protected battery connector loose, and Blue can no longer move.",
+"answer": "G419",
+"related": null,
+"distractors": [
+"G420",
+"G421",
+"G204"
+],
+"explain": "G419 covers functional impairment as well as damage. The note uses a disconnected battery as an example of impairment and of a ROBOT unable to drive.",
+"basis": "rule",
+"refcall": false,
+"id": "G419-3"
+},
+{
+"kind": "violation",
+"text": "Red's ROBOT presses Blue's reasonably well-protected power switch during contact, and Blue powers off.",
+"answer": "G419",
+"related": null,
+"distractors": [
+"G420",
+"G421",
+"G412"
+],
+"explain": "The note lists powering off an opponent through a reasonably well-protected power switch as functional impairment that leaves the ROBOT unable to drive. How well protected the switch is, is the REFEREE's call.",
+"basis": "note",
+"refcall": true,
+"id": "G419-4"
+},
+{
+"kind": "violation",
+"text": "Red's lift slams down on Blue's well-protected arm, bending it so it can no longer raise.",
+"answer": "G419",
+"related": null,
+"distractors": [
+"G420",
+"G406",
+"G416"
+],
+"explain": "Damaging or functionally impairing an opponent ROBOT breaks G419. No tipping or entanglement is involved, so G420 does not apply.",
+"basis": "rule",
+"refcall": false,
+"id": "G419-5"
+},
+{
+"kind": "violation",
+"text": "Red's hook latches onto Blue's frame and Red drags Blue across the FIELD.",
+"answer": "G420",
+"related": null,
+"distractors": [
+"G419",
+"G421",
+"G415"
+],
+"explain": "Attaching to an opponent ROBOT breaks G420. VERBAL WARNING, or MAJOR FOUL and YELLOW CARD per instance if STRATEGIC.",
+"basis": "rule",
+"refcall": false,
+"id": "G420-1"
+},
+{
+"kind": "violation",
+"text": "Red's arm gets caught inside Blue's CHASSIS frame, and the two ROBOTS stay locked together for about 12 seconds without damage.",
+"answer": "G420",
+"related": null,
+"distractors": [
+"G419",
+"G415",
+"G417"
+],
+"explain": "Entangling an opponent breaks G420. If STRATEGIC and CONTINUOUS (more than about 10 seconds), the penalty is a MAJOR FOUL and RED CARD. Because the ROBOTS are entangled rather than one holding the other in place, G420 is the rule; G419 and G420 are mutually exclusive for one interaction.",
+"basis": "rule",
+"refcall": false,
+"id": "G420-2"
+},
+{
+"kind": "violation",
+"text": "Red drives a wedge-like MECHANISM under Blue and flips Blue over.",
+"answer": "G420",
+"related": null,
+"distractors": [
+"G419",
+"G421",
+"G204"
+],
+"explain": "Tipping an opponent over breaks G420. The note lists using a wedge-like MECHANISM to do it as likely STRATEGIC.",
+"basis": "rule",
+"refcall": true,
+"id": "G420-3"
+},
+{
+"kind": "violation",
+"text": "Blue has fallen over and is trying to right itself. Red hits Blue frame-to-frame and knocks it back down.",
+"answer": "G420",
+"related": null,
+"distractors": [
+"G419",
+"G421",
+"G204"
+],
+"explain": "Tipping an opponent breaks G420. The note lists frame-to-frame contact that knocks over an opponent trying to right itself as likely STRATEGIC.",
+"basis": "rule",
+"refcall": true,
+"id": "G420-4"
+},
+{
+"kind": "trap",
+"text": "In normal defensive play, Red makes one frame-to-frame hit on Blue, and Blue unexpectedly tips over.",
+"answer": "G420",
+"related": null,
+"distractors": [
+"G419",
+"G421",
+"G204"
+],
+"explain": "Tipping an opponent falls under G420. The note says a single hit like this, as perceived by the REFEREE, is not a STRATEGIC violation, which only removes the STRATEGIC penalty tier.",
+"basis": "rule",
+"refcall": true,
+"id": "G420-5"
+},
+{
+"kind": "violation",
+"text": "Blue starts to tip. Red could easily back away but keeps pushing, and Blue falls over.",
+"answer": "G420",
+"related": null,
+"distractors": [
+"G419",
+"G421",
+"G204"
+],
+"explain": "Tipping an opponent breaks G420. The note lists avoidable contact after an opponent starts to tip as likely STRATEGIC. Whether the contact could have been avoided is the REFEREE's call.",
+"basis": "rule",
+"refcall": true,
+"id": "G420-6"
+},
+{
+"kind": "violation",
+"text": "Red drives Blue into a FIELD corner and holds it there by contact. Blue cannot move for about 6 seconds.",
+"answer": "G421",
+"related": null,
+"distractors": [
+"G420",
+"G419",
+"G411"
+],
+"explain": "Preventing an opponent's movement by contact is a PIN, and it may last no more than 3 seconds. MAJOR FOUL plus another MAJOR FOUL for every 3 seconds it continues.",
+"basis": "rule",
+"refcall": false,
+"id": "G421-1"
+},
+{
+"kind": "violation",
+"text": "Red pushes Blue against a FLOWER so Blue cannot move, and keeps it there for about 5 seconds.",
+"answer": "G421",
+"related": null,
+"distractors": [
+"G418",
+"G420",
+"G415"
+],
+"explain": "A PIN can be transitive, against a FIELD element. Holding it for more than 3 seconds breaks G421.",
+"basis": "rule",
+"refcall": false,
+"id": "G421-2"
+},
+{
+"kind": "trap",
+"text": "Red PINS Blue for 2 seconds, backs off about 1 ft. for a moment, then PINS Blue again for 2 more seconds.",
+"answer": "G421",
+"related": null,
+"distractors": [
+"G420",
+"G419",
+"G411"
+],
+"explain": "The count ends only after the ROBOTS are 2 ft. apart for more than 3 seconds. At 1 ft. the count never paused, so 4 seconds of PIN break G421.",
+"basis": "rule",
+"refcall": false,
+"id": "G421-3"
+},
+{
+"kind": "trap",
+"text": "Red PINS Blue for 2 seconds, backs 3 ft. away for 2 seconds, then returns and PINS Blue for another 2 seconds.",
+"answer": "G421",
+"related": null,
+"distractors": [
+"G420",
+"G411",
+"G419"
+],
+"explain": "At 2 ft. apart the count only pauses. It ends after more than 3 seconds apart, so it resumes when Red returns. The PIN reaches 4 seconds, which breaks G421.",
+"basis": "rule",
+"refcall": false,
+"id": "G421-4"
+},
+{
+"kind": "trap",
+"text": "While PINNING Blue against the wall, Red slides Blue about 1 ft. along it, keeping Blue trapped for 5 seconds.",
+"answer": "G421",
+"related": null,
+"distractors": [
+"G420",
+"G419",
+"G415"
+],
+"explain": "Criterion B needs a ROBOT to move 2 ft. from where the PIN started. A 1 ft. slide does not stop the count, so the 5-second PIN breaks G421.",
+"basis": "rule",
+"refcall": false,
+"id": "G421-5"
+},
+{
+"kind": "noviolation",
+"text": "Red PINS Blue for 2 seconds, drives away and stays over 2 ft. clear for 5 seconds, then PINS Blue again for 2 seconds.",
+"answer": "NONE",
+"related": "G421",
+"distractors": [
+"G421",
+"G420",
+"G411"
+],
+"explain": "G421.A in the rule text ends a PIN count once the ROBOTS are at least 2 ft. apart for more than 3 seconds. Each PIN here lasts 2 seconds, and the rule bans only more than 3 seconds.",
+"basis": "rule",
+"refcall": false,
+"id": "G421-6"
+},
+{
+"kind": "violation",
+"text": "During TELEOP, the DRIVE COACH walks around to the far side of the FIELD to get a better look at their ROBOT lining up on a FLOWER.",
+"answer": "G422",
+"related": null,
+"distractors": [
+"G101",
+"G425",
+"G302"
+],
+"explain": "Once a MATCH starts, DRIVE TEAM members may not leave their designated ALLIANCE AREA. Moving elsewhere for better viewing is the manual's own example of what the rule targets. VERBAL WARNING, or a MINOR FOUL per instance if STRATEGIC.",
+"basis": "rule",
+"refcall": false,
+"id": "G422-1"
+},
+{
+"kind": "trap",
+"text": "A NECTAR bounces out of the FIELD and rolls away across the floor. The DRIVER steps out of the ALLIANCE AREA to chase it down.",
+"answer": "G422",
+"related": null,
+"distractors": [
+"G428",
+"G427",
+"G424"
+],
+"explain": "Leaving the ALLIANCE AREA during the MATCH breaks G422. The note only lets DRIVE TEAM members retrieve their own NECTAR that left the FIELD if they can reach it while remaining in the ALLIANCE AREA.",
+"basis": "rule",
+"refcall": false,
+"id": "G422-2"
+},
+{
+"kind": "violation",
+"text": "Midway through TELEOP, a DRIVE TEAM member leaves the ALLIANCE AREA to fetch a spare battery from their cart in the queue area.",
+"answer": "G422",
+"related": null,
+"distractors": [
+"G302",
+"G101",
+"G423"
+],
+"explain": "Once the MATCH starts, DRIVE TEAM members must stay in their designated ALLIANCE AREA. Leaving it is a VERBAL WARNING, or a MINOR FOUL per instance if STRATEGIC.",
+"basis": "rule",
+"refcall": false,
+"id": "G422-3"
+},
+{
+"kind": "violation",
+"text": "Feeling crowded, a DRIVE TEAM member steps outside the ALLIANCE AREA tape mid-MATCH and watches the rest of TELEOP from there.",
+"answer": "G422",
+"related": null,
+"distractors": [
+"G101",
+"G302",
+"G201"
+],
+"explain": "Standing outside the ALLIANCE AREA after the MATCH has started is leaving the designated ALLIANCE AREA, which G422 forbids.",
+"basis": "rule",
+"refcall": false,
+"id": "G422-4"
+},
+{
+"kind": "trap",
+"text": "During the 8-second transition between AUTO and TELEOP, a DRIVER leaves the ALLIANCE AREA to grab a gamepad left on a chair behind it.",
+"answer": "G422",
+"related": null,
+"distractors": [
+"G401",
+"G403",
+"G302"
+],
+"explain": "The transition period is part of the MATCH by definition, so the MATCH has already started and DRIVE TEAM members may not leave their ALLIANCE AREA.",
+"basis": "rule",
+"refcall": false,
+"id": "G422-5"
+},
+{
+"kind": "noviolation",
+"text": "While reaching for a gamepad, a DRIVER's arm briefly breaks the plane of the ALLIANCE AREA boundary during normal play.",
+"answer": "NONE",
+"related": "G422",
+"distractors": [
+"G422",
+"G101",
+"G425"
+],
+"explain": "The G422 note says simply breaking the plane of the AREA during normal MATCH play is not a violation. That wording is an orange-box note, not rule text.",
+"basis": "note",
+"refcall": false,
+"id": "G422-6"
+},
+{
+"kind": "noviolation",
+"text": "A blue NECTAR bounces out of the FIELD and lands inside the blue ALLIANCE AREA. The blue DRIVER picks it up without leaving the AREA.",
+"answer": "NONE",
+"related": "G422",
+"distractors": [
+"G422",
+"G428",
+"G427"
+],
+"explain": "The G422 note lets DRIVE TEAM members retrieve their own ALLIANCE's NECTAR that has left the FIELD if they can reach it while remaining in the ALLIANCE AREA. This permission is in a note.",
+"basis": "note",
+"refcall": false,
+"id": "G422-7"
+},
+{
+"kind": "noviolation",
+"text": "Mid-MATCH, the DRIVE COACH walks from one end of the ALLIANCE AREA to the other to see their ROBOT better.",
+"answer": "NONE",
+"related": "G422",
+"distractors": [
+"G422",
+"G101",
+"G423"
+],
+"explain": "The G422 note says DRIVE TEAMS may be anywhere in their ALLIANCE AREA during a MATCH; only leaving it is a problem. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G422-8"
+},
+{
+"kind": "noviolation",
+"text": "During TELEOP, a teammate in the ALLIANCE AREA faints, and another DRIVE TEAM member steps out of the AREA to get help.",
+"answer": "NONE",
+"related": "G422",
+"distractors": [
+"G422",
+"G101",
+"G201"
+],
+"explain": "The G422 note grants exceptions in cases concerning safety. The exception is stated in the orange-box note.",
+"basis": "note",
+"refcall": false,
+"id": "G422-9"
+},
+{
+"kind": "violation",
+"text": "In TELEOP the DRIVER needs a break, so the DRIVE COACH picks up the gamepad and drives the ROBOT for 15 seconds.",
+"answer": "G423",
+"related": null,
+"distractors": [
+"G425",
+"G401",
+"G424"
+],
+"explain": "Once the MATCH starts, DRIVE COACHES may not handle the gamepads of the OPERATOR CONSOLE. VERBAL WARNING, or a MAJOR FOUL and YELLOW CARD per MATCH if STRATEGIC.",
+"basis": "rule",
+"refcall": false,
+"id": "G423-1"
+},
+{
+"kind": "trap",
+"text": "A DRIVER from their ALLIANCE partner's team, standing in the same ALLIANCE AREA, picks up our second gamepad to help run our ROBOT's arm.",
+"answer": "G423",
+"related": null,
+"distractors": [
+"G422",
+"G425",
+"G202"
+],
+"explain": "G423 bars members of another team from handling a team's gamepads once the MATCH starts. Being on the same ALLIANCE does not change that.",
+"basis": "rule",
+"refcall": false,
+"id": "G423-2"
+},
+{
+"kind": "trap",
+"text": "During the transition between AUTO and TELEOP, the DRIVE COACH holds the DRIVER's gamepad so the DRIVER can wipe their hands.",
+"answer": "G423",
+"related": null,
+"distractors": [
+"G401",
+"G403",
+"G424"
+],
+"explain": "The transition is part of the MATCH, and holding a gamepad is handling it, which DRIVE COACHES may not do. The coach may hold the DRIVER STATION device, but the gamepad is different.",
+"basis": "rule",
+"refcall": false,
+"id": "G423-3"
+},
+{
+"kind": "violation",
+"text": "The DRIVE COACH works the second gamepad to run the ROBOT's intake while the DRIVER steers with the first gamepad.",
+"answer": "G423",
+"related": null,
+"distractors": [
+"G425",
+"G424",
+"G422"
+],
+"explain": "Operating a gamepad during the MATCH is handling the OPERATOR CONSOLE gamepads, which G423 forbids for DRIVE COACHES.",
+"basis": "rule",
+"refcall": false,
+"id": "G423-4"
+},
+{
+"kind": "noviolation",
+"text": "During TELEOP, the DRIVE COACH holds the DRIVER STATION device so the DRIVER can keep both hands on the gamepad.",
+"answer": "NONE",
+"related": "G423",
+"distractors": [
+"G423",
+"G401",
+"G425"
+],
+"explain": "The G423 note lists holding the DRIVER STATION device as a way DRIVE COACHES may help; only the gamepads are off limits. The list is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G423-5"
+},
+{
+"kind": "noviolation",
+"text": "Mid-TELEOP the DRIVER STATION app freezes, and the DRIVE COACH troubleshoots the device while the DRIVER keeps the gamepad.",
+"answer": "NONE",
+"related": "G423",
+"distractors": [
+"G423",
+"G425",
+"G422"
+],
+"explain": "The G423 note allows DRIVE COACHES to troubleshoot the DRIVER STATION device. This permission is in the note.",
+"basis": "note",
+"refcall": false,
+"id": "G423-6"
+},
+{
+"kind": "noviolation",
+"text": "During TELEOP, the DRIVE COACH presses the stop button on the DRIVER STATION app.",
+"answer": "NONE",
+"related": "G423",
+"distractors": [
+"G423",
+"G401",
+"G413"
+],
+"explain": "Pressing the stop button on the DRIVER STATION app is one of the listed ways a DRIVE COACH may help, per the G423 note.",
+"basis": "note",
+"refcall": false,
+"id": "G423-7"
+},
+{
+"kind": "trap",
+"text": "With 50 seconds left, the DRIVE COACH hands NECTAR one at a time to the DRIVER, who drops each into the LOADING ZONE.",
+"answer": "G424",
+"related": null,
+"distractors": [
+"G427",
+"G426",
+"G425"
+],
+"explain": "DRIVE COACHES may not contact SCORING ELEMENTS except for safety purposes, and handing NECTAR over is contact. VERBAL WARNING, or a MINOR FOUL per instance if STRATEGIC.",
+"basis": "rule",
+"refcall": false,
+"id": "G424-1"
+},
+{
+"kind": "trap",
+"text": "With 40 seconds left, the DRIVE COACH tosses a NECTAR so it lands on the TILE inside their LOADING ZONE.",
+"answer": "G424",
+"related": null,
+"distractors": [
+"G427",
+"G426",
+"G425"
+],
+"explain": "The entry itself meets G426 and G427, but the DRIVE COACH touched a SCORING ELEMENT, which G424 forbids except for safety purposes.",
+"basis": "rule",
+"refcall": false,
+"id": "G424-2"
+},
+{
+"kind": "trap",
+"text": "Their own NECTAR bounces out of the FIELD into the ALLIANCE AREA, and the DRIVE COACH picks it up to give to the DRIVER.",
+"answer": "G424",
+"related": null,
+"distractors": [
+"G422",
+"G428",
+"G427"
+],
+"explain": "G424 bars DRIVE COACHES from contacting SCORING ELEMENTS at all, except for safety purposes. Another DRIVE TEAM member could retrieve it from inside the ALLIANCE AREA, but not the DRIVE COACH.",
+"basis": "rule",
+"refcall": false,
+"id": "G424-3"
+},
+{
+"kind": "trap",
+"text": "The DRIVE COACH lines up the remaining NECTAR in the ALLIANCE AREA so the REFEREES can clearly see how many are left.",
+"answer": "G424",
+"related": null,
+"distractors": [
+"G426",
+"G427",
+"G302"
+],
+"explain": "The G426 note encourages DRIVE TEAMS to keep remaining NECTAR visible, but the DRIVE COACH may not touch SCORING ELEMENTS except for safety purposes.",
+"basis": "rule",
+"refcall": false,
+"id": "G424-4"
+},
+{
+"kind": "violation",
+"text": "A POLLEN pops out of the FIELD and comes to rest at the back of the ALLIANCE AREA, away from everyone. The DRIVE COACH picks it up and sets it on a table.",
+"answer": "G424",
+"related": null,
+"distractors": [
+"G428",
+"G427",
+"G422"
+],
+"explain": "Nothing about a ball resting away from everyone is a safety purpose, so the DRIVE COACH touching it breaks G424.",
+"basis": "rule",
+"refcall": false,
+"id": "G424-5"
+},
+{
+"kind": "noviolation",
+"text": "A POLLEN flies out of the FIELD straight at the DRIVER's face, and the DRIVE COACH catches it.",
+"answer": "NONE",
+"related": "G424",
+"distractors": [
+"G424",
+"G425",
+"G428"
+],
+"explain": "G424's own rule text makes an exception: DRIVE COACHES may contact SCORING ELEMENTS for safety purposes.",
+"basis": "rule",
+"refcall": false,
+"id": "G424-6"
+},
+{
+"kind": "trap",
+"text": "Just after a DRIVER's NECTAR lands on the LOADING ZONE TILE, their own ROBOT drives in and bumps the DRIVER's hand, still over the LOADING ZONE.",
+"answer": "G425",
+"related": null,
+"distractors": [
+"G427",
+"G422",
+"G101"
+],
+"explain": "G425.A bars a DRIVE TEAM member from directly or indirectly contacting a ROBOT. Whether it still counts when the ROBOT initiates the contact rests on a note sentence that is garbled in the manual itself; its most likely reading is that the penalty goes to the DRIVE TEAM member's team regardless of who initiates contact, so this is ultimately the REFEREE's call.",
+"basis": "note",
+"refcall": true,
+"id": "G425-1"
+},
+{
+"kind": "trap",
+"text": "A DRIVER's gamepad cable hangs over the FIELD wall, and their ROBOT snags it while driving past.",
+"answer": "G425",
+"related": null,
+"distractors": [
+"G423",
+"G302",
+"G422"
+],
+"explain": "G425 covers indirect contact with a ROBOT, and the note names hanging wires and hand-held controllers as ways DRIVE TEAM members indirectly contact a ROBOT.",
+"basis": "note",
+"refcall": false,
+"id": "G425-2"
+},
+{
+"kind": "trap",
+"text": "While placing NECTAR in the LOADING ZONE, the DRIVER's hand brushes a POLLEN sitting on the TILE there.",
+"answer": "G425",
+"related": null,
+"distractors": [
+"G427",
+"G428",
+"G424"
+],
+"explain": "G425.B forbids contacting a SCORING ELEMENT that is in contact with a TILE. The G427 note warns about exactly this when introducing NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G425-3"
+},
+{
+"kind": "violation",
+"text": "A NECTAR is stuck on the front of their ROBOT's intake near the wall. The DRIVER reaches over and pushes it in.",
+"answer": "G425",
+"related": null,
+"distractors": [
+"G427",
+"G428",
+"G424"
+],
+"explain": "Pushing NECTAR on the ROBOT means contact with a ROBOT and with a SCORING ELEMENT in contact with a ROBOT, both barred by G425. VERBAL WARNING, or a MAJOR FOUL and YELLOW CARD per MATCH if STRATEGIC.",
+"basis": "rule",
+"refcall": false,
+"id": "G425-4"
+},
+{
+"kind": "violation",
+"text": "A DRIVE TEAM member deliberately shakes the perimeter wall to knock NECTAR out of the opponent's FLOWER.",
+"answer": "G425",
+"related": null,
+"distractors": [
+"G102",
+"G406",
+"G101"
+],
+"explain": "G425.C bars disrupting SCORING ELEMENT scoring, and the note gives deliberately hitting or shaking the perimeter wall to descore a FLOWER as an example. Whether it was deliberate is the REFEREE's call.",
+"basis": "note",
+"refcall": true,
+"id": "G425-5"
+},
+{
+"kind": "trap",
+"text": "A DRIVER's loose hoodie sleeve dangles over the wall, and their ROBOT brushes against it.",
+"answer": "G425",
+"related": null,
+"distractors": [
+"G422",
+"G302",
+"G101"
+],
+"explain": "The G425 note names items of clothing as a way DRIVE TEAM members indirectly contact a ROBOT, and that is a violation.",
+"basis": "note",
+"refcall": false,
+"id": "G425-6"
+},
+{
+"kind": "noviolation",
+"text": "A ROBOT's arm swings over the wall toward the DRIVER's face, and the DRIVER pushes it away.",
+"answer": "NONE",
+"related": "G425",
+"distractors": [
+"G425",
+"G101",
+"G422"
+],
+"explain": "The G425 note grants exceptions in cases concerning safety. The exception is note wording, not rule text.",
+"basis": "note",
+"refcall": false,
+"id": "G425-7"
+},
+{
+"kind": "violation",
+"text": "With 1:15 left in TELEOP and their HIVE never TIPPED, the DRIVER enters a NECTAR into the LOADING ZONE.",
+"answer": "G426",
+"related": null,
+"distractors": [
+"G427",
+"G410",
+"G428"
+],
+"explain": "Without a TIP of their ALLIANCE's HIVE, NECTAR may only be entered when 60 seconds or less remain. MINOR FOUL per NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G426-1"
+},
+{
+"kind": "violation",
+"text": "Their ALLIANCE's HIVE has been TIPPED once. With 1:30 left, the DRIVER enters two NECTAR.",
+"answer": "G426",
+"related": null,
+"distractors": [
+"G427",
+"G410",
+"G417"
+],
+"explain": "Each TIP of their HIVE allows only one additional NECTAR, so the second one is early. MINOR FOUL per NECTAR, so one MINOR FOUL here.",
+"basis": "rule",
+"refcall": false,
+"id": "G426-2"
+},
+{
+"kind": "trap",
+"text": "The blue HIVE TIPS, but the red HIVE has not. With 1:40 left, the red DRIVER enters a NECTAR.",
+"answer": "G426",
+"related": null,
+"distractors": [
+"G427",
+"G409",
+"G410"
+],
+"explain": "Only a TIP of the HIVE of their own ALLIANCE color earns an extra NECTAR entry. An opponent HIVE TIP does not count.",
+"basis": "rule",
+"refcall": false,
+"id": "G426-3"
+},
+{
+"kind": "violation",
+"text": "With 1:10 left and no HIVE TIPS, the DRIVER enters all remaining NECTAR to get a head start on the endgame.",
+"answer": "G426",
+"related": null,
+"distractors": [
+"G410",
+"G427",
+"G411"
+],
+"explain": "All remaining NECTAR may be entered only when 60 seconds or less remain. MINOR FOUL per NECTAR entered early.",
+"basis": "rule",
+"refcall": false,
+"id": "G426-4"
+},
+{
+"kind": "trap",
+"text": "Their HIVE has not been TIPPED. The DRIVER's phone stopwatch says 60 seconds remain, but the primary FIELD timer shows 1:05, and the DRIVER enters three NECTAR.",
+"answer": "G426",
+"related": null,
+"distractors": [
+"G410",
+"G427",
+"G302"
+],
+"explain": "The G426 note says the primary FIELD timer is the cue for the 60-second mark, so these three NECTAR are early. MINOR FOUL per NECTAR.",
+"basis": "note",
+"refcall": false,
+"id": "G426-5"
+},
+{
+"kind": "violation",
+"text": "Their HIVE has been TIPPED twice, and they already entered 2 extra NECTAR. With 1:20 left, the DRIVER enters a third.",
+"answer": "G426",
+"related": null,
+"distractors": [
+"G427",
+"G410",
+"G428"
+],
+"explain": "Two TIPS allow two additional NECTAR, so the third is entered too early. MINOR FOUL per NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G426-6"
+},
+{
+"kind": "noviolation",
+"text": "A red NECTAR bounces out of the FIELD with 1:40 left. The red HIVE has never TIPPED, and the red DRIVER re-enters it through the LOADING ZONE.",
+"answer": "NONE",
+"related": "G426",
+"distractors": [
+"G426",
+"G427",
+"G428"
+],
+"explain": "The G426 note says NECTAR that leaves the FIELD may be re-entered at any time as described in G427. This permission is in the note.",
+"basis": "note",
+"refcall": false,
+"id": "G426-7"
+},
+{
+"kind": "noviolation",
+"text": "With 45 seconds left, the DRIVER enters all their remaining NECTAR, each landing on the TILE in their LOADING ZONE.",
+"answer": "NONE",
+"related": "G426",
+"distractors": [
+"G426",
+"G410",
+"G427"
+],
+"explain": "G426.B lets all remaining NECTAR be entered once 60 seconds or less remain, and dropping it onto the LOADING ZONE TILE meets G427.",
+"basis": "rule",
+"refcall": false,
+"id": "G426-8"
+},
+{
+"kind": "noviolation",
+"text": "Their HIVE TIPS with 1:45 left. The DRIVER waits until 1:20 to enter the one extra NECTAR.",
+"answer": "NONE",
+"related": "G426",
+"distractors": [
+"G426",
+"G427",
+"G410"
+],
+"explain": "The G426 note says NECTAR does not have to be entered right away when a HIVE TIP occurs. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "G426-9"
+},
+{
+"kind": "noviolation",
+"text": "Their ALLIANCE's HIVE has been TIPPED once. With 1:30 left, the DRIVER enters exactly one NECTAR.",
+"answer": "NONE",
+"related": "G426",
+"distractors": [
+"G426",
+"G410",
+"G427"
+],
+"explain": "G426.A allows one additional NECTAR for each TIP of their ALLIANCE's HIVE, so one entry after one TIP is allowed by the rule text.",
+"basis": "rule",
+"refcall": false,
+"id": "G426-10"
+},
+{
+"kind": "violation",
+"text": "With 50 seconds left, the DRIVER rolls NECTAR down a cardboard tube into the LOADING ZONE.",
+"answer": "G427",
+"related": null,
+"distractors": [
+"G426",
+"G302",
+"G425"
+],
+"explain": "G427.A requires NECTAR to be introduced without the use of a tool. MINOR FOUL per NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G427-1"
+},
+{
+"kind": "violation",
+"text": "With 40 seconds left, the DRIVER drops a NECTAR into their ROBOT's intake waiting in the LOADING ZONE, and it never touches the TILE first.",
+"answer": "G427",
+"related": null,
+"distractors": [
+"G426",
+"G409",
+"G424"
+],
+"explain": "G427.C requires the NECTAR to contact the TILE within the LOADING ZONE before it contacts a ROBOT or FIELD element. MINOR FOUL per NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G427-2"
+},
+{
+"kind": "violation",
+"text": "With 50 seconds left, the DRIVER tosses a NECTAR that lands on a TILE outside the LOADING ZONE and comes to rest there, never touching the LOADING ZONE.",
+"answer": "G427",
+"related": null,
+"distractors": [
+"G426",
+"G405",
+"G428"
+],
+"explain": "G427 (headline: only enter NECTAR via the LOADING ZONE) allows NECTAR to be introduced only so that it contacts the TILE within the LOADING ZONE (G427.C). This NECTAR never touched the LOADING ZONE. MINOR FOUL per NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G427-3"
+},
+{
+"kind": "trap",
+"text": "With 30 seconds left, a blue NECTAR bounces into the red ALLIANCE AREA, and a red DRIVER helpfully puts it back in through the red LOADING ZONE.",
+"answer": "G427",
+"related": null,
+"distractors": [
+"G426",
+"G428",
+"G408"
+],
+"explain": "G427.B allows only a DRIVE TEAM member of the matching ALLIANCE color to introduce NECTAR. The note says opposing NECTAR that exits the FIELD should go to the nearest FIELD STAFF.",
+"basis": "rule",
+"refcall": false,
+"id": "G427-4"
+},
+{
+"kind": "violation",
+"text": "With 30 seconds left, a team member who is not on the DRIVE TEAM, standing behind the ALLIANCE AREA, tosses NECTAR into the LOADING ZONE.",
+"answer": "G427",
+"related": null,
+"distractors": [
+"G422",
+"G426",
+"G101"
+],
+"explain": "G427.B requires NECTAR to be introduced by a DRIVE TEAM member of the ALLIANCE of that color. Someone who is not on the DRIVE TEAM may not do it. MINOR FOUL per NECTAR.",
+"basis": "rule",
+"refcall": false,
+"id": "G427-5"
+},
+{
+"kind": "violation",
+"text": "A red NECTAR is resting on top of two POLLEN in the LOADING ZONE, touching neither a TILE nor a ROBOT. The red DRIVER lifts it out of the FIELD and keeps it in the ALLIANCE AREA.",
+"answer": "G428",
+"related": null,
+"distractors": [
+"G427",
+"G426",
+"G424"
+],
+"explain": "Per the G428 note, a SCORING ELEMENT resting on another SCORING ELEMENT is still on the FIELD, and DRIVE TEAM members may not remove SCORING ELEMENTS from the FIELD. MINOR FOUL per SCORING ELEMENT.",
+"basis": "note",
+"refcall": false,
+"id": "G428-1"
+},
+{
+"kind": "trap",
+"text": "A POLLEN sits on top of a NECTAR in the LOADING ZONE without touching the TILE. The DRIVER lifts it out of the FIELD and hands it to FIELD STAFF.",
+"answer": "G428",
+"related": null,
+"distractors": [
+"G427",
+"G426",
+"G405"
+],
+"explain": "Handing POLLEN to FIELD STAFF is only for POLLEN that has already exited the FIELD. This one was still on the FIELD (resting on a SCORING ELEMENT, per the note), so lifting it out breaks G428. MINOR FOUL per SCORING ELEMENT.",
+"basis": "note",
+"refcall": false,
+"id": "G428-2"
+},
+{
+"kind": "situation",
+"text": "Our ROBOT's battery died halfway through the MATCH. We want to ask for a replay. Which rule governs this?",
+"answer": "T201",
+"related": null,
+"distractors": [
+"T202",
+"T401",
+"T302"
+],
+"explain": "T201 limits replays to ARENA FAULTS or MATCHES stopped for anticipated damage or injury. Its note says a low ROBOT battery is not grounds for a replay.",
+"basis": "note",
+"refcall": false,
+"id": "T201-1"
+},
+{
+"kind": "situation",
+"text": "The MATCH timer display failed mid-MATCH, and the losing ALLIANCE believes it cost them the win. Which rule decides whether the MATCH is replayed?",
+"answer": "T201",
+"related": null,
+"distractors": [
+"T202",
+"T401",
+"T406"
+],
+"explain": "Failure of the MATCH timer display is a listed ARENA FAULT under T201. It is replayed if the Head REFEREE determines it affected the outcome and a team on the affected ALLIANCE wants a replay.",
+"basis": "rule",
+"refcall": true,
+"id": "T201-2"
+},
+{
+"kind": "situation",
+"text": "FIELD STAFF stopped a MATCH because they expected someone could get hurt. Which rule covers whether it can be replayed?",
+"answer": "T201",
+"related": null,
+"distractors": [
+"T202",
+"T402",
+"T401"
+],
+"explain": "T201 allows replays for MATCHES stopped because FIELD STAFF anticipated FIELD damage or personal injury.",
+"basis": "rule",
+"refcall": false,
+"id": "T201-3"
+},
+{
+"kind": "situation",
+"text": "A piece of FIELD plastic fell into the FIELD far from any ROBOT and did not change the result, but the losing team asks for a replay. Which rule applies?",
+"answer": "T201",
+"related": null,
+"distractors": [
+"T202",
+"T401",
+"T303"
+],
+"explain": "The T201 note says an ARENA FAULT that does not affect the MATCH outcome, as perceived by the Head REFEREE, does not lead to a replay, and gives this plastic example.",
+"basis": "note",
+"refcall": true,
+"id": "T201-4"
+},
+{
+"kind": "situation",
+"text": "Wireless interference knocked out several ROBOTS on both ALLIANCES at the same moment. Which rule decides if a replay is possible?",
+"answer": "T201",
+"related": null,
+"distractors": [
+"T202",
+"T402",
+"T404"
+],
+"explain": "Wide-spread wireless interference affecting multiple ROBOTS on both ALLIANCES is a listed ARENA FAULT in T201. A replay still depends on the Head REFEREE finding the outcome was affected.",
+"basis": "rule",
+"refcall": true,
+"id": "T201-5"
+},
+{
+"kind": "situation",
+"text": "Our ROBOT abused a FIELD element and broke it, which hurt our own ALLIANCE's score. We want a replay. Which rule applies?",
+"answer": "T201",
+"related": null,
+"distractors": [
+"T202",
+"G406",
+"T401"
+],
+"explain": "A note under T201 says a broken FIELD element caused by ROBOT abuse that affects the outcome for that ROBOT's own ALLIANCE is not an ARENA FAULT, so it gives no grounds for a replay.",
+"basis": "note",
+"refcall": false,
+"id": "T201-6"
+},
+{
+"kind": "situation",
+"text": "A MATCH is being replayed after an ARENA FAULT. Our partner was a no-show in the original MATCH and now wants to play in the replay. Which rule governs?",
+"answer": "T202",
+"related": null,
+"distractors": [
+"T201",
+"T703",
+"G203"
+],
+"explain": "T202.A says a ROBOT that was not present for the original MATCH is DISABLED for the replay.",
+"basis": "rule",
+"refcall": false,
+"id": "T202-1"
+},
+{
+"kind": "situation",
+"text": "For a replay, we want to start our ROBOT in a different spot than in the original MATCH. Which rule says whether that is allowed?",
+"answer": "T202",
+"related": null,
+"distractors": [
+"T201",
+"G304",
+"T401"
+],
+"explain": "T202.C says ROBOT and DRIVE TEAM starting locations and pre-loaded SCORING ELEMENTS do not need to be replicated in a replay.",
+"basis": "rule",
+"refcall": false,
+"id": "T202-2"
+},
+{
+"kind": "situation",
+"text": "The original MATCH badly damaged its FIELD. Can the replay be played on another FIELD? Which rule answers this?",
+"answer": "T202",
+"related": null,
+"distractors": [
+"T201",
+"T404",
+"T403"
+],
+"explain": "T202.B says the same FIELD is used unless the Head REFEREE deems otherwise necessary because of how severe the FIELD damage is.",
+"basis": "rule",
+"refcall": true,
+"id": "T202-3"
+},
+{
+"kind": "situation",
+"text": "The venue lighting changed between the original MATCH and its replay, and a team complains the conditions are not identical. Which rule covers this?",
+"answer": "T202",
+"related": null,
+"distractors": [
+"T201",
+"T404",
+"T401"
+],
+"explain": "T202 aims to replicate the original conditions, but its note says environmental factors such as ambient lighting may be outside the event's control.",
+"basis": "note",
+"refcall": false,
+"id": "T202-4"
+},
+{
+"kind": "situation",
+"text": "Three members of our team want to go to the Question Box together to talk to the Head REFEREE. Which rule governs this?",
+"answer": "T301",
+"related": null,
+"distractors": [
+"T302",
+"T303",
+"T701"
+],
+"explain": "T301 allows at most 2 people to address the Head REFEREE, and 1 of them must be a STUDENT. The Head REFEREE will not address extra, non-compliant team members.",
+"basis": "rule",
+"refcall": false,
+"id": "T301-1"
+},
+{
+"kind": "situation",
+"text": "Right after the MATCH results are shown, two adult mentors, with no STUDENT, go to the Question Box to discuss a call. Which rule applies?",
+"answer": "T301",
+"related": null,
+"distractors": [
+"T302",
+"T303",
+"T401"
+],
+"explain": "Under T301, 1 of the up to 2 people addressing the Head REFEREE must be a STUDENT.",
+"basis": "rule",
+"refcall": false,
+"id": "T301-2"
+},
+{
+"kind": "situation",
+"text": "Only DRIVE TEAM badges are allowed in the ARENA, and the team member who wants to go to the Question Box does not have one. Can they swap badges? Which rule covers this?",
+"answer": "T301",
+"related": null,
+"distractors": [
+"T303",
+"T704",
+"T302"
+],
+"explain": "The T301 note says team members are permitted to swap buttons within their team as needed to access the Question Box.",
+"basis": "note",
+"refcall": false,
+"id": "T301-3"
+},
+{
+"kind": "situation",
+"text": "A team wants to film their Question Box conversation with the Head REFEREE on a phone. Which rule's guidance covers this?",
+"answer": "T301",
+"related": null,
+"distractors": [
+"T303",
+"T401",
+"T302"
+],
+"explain": "The T301 note says teams should not record interactions without consent, pointing to E116.",
+"basis": "note",
+"refcall": false,
+"id": "T301-4"
+},
+{
+"kind": "situation",
+"text": "We want to dispute a call from a Qualification MATCH, but ALLIANCE selection has already begun. Which rule decides if it is too late?",
+"answer": "T302",
+"related": null,
+"distractors": [
+"T301",
+"T303",
+"T201"
+],
+"explain": "T302.A says questions about a Qualification MATCH may be asked any time before ALLIANCE selection begins.",
+"basis": "rule",
+"refcall": false,
+"id": "T302-1"
+},
+{
+"kind": "situation",
+"text": "We have a question about a Playoff MATCH, but the next Playoff round has already started. Which rule applies?",
+"answer": "T302",
+"related": null,
+"distractors": [
+"T301",
+"T303",
+"T407"
+],
+"explain": "T302.B says questions about a Playoff MATCH must be asked before the start of the next Playoff round.",
+"basis": "rule",
+"refcall": false,
+"id": "T302-2"
+},
+{
+"kind": "situation",
+"text": "At an event with no Playoff MATCHES, a team comes to the Question Box 10 minutes after the last Qualification MATCH. Which rule governs whether they will be heard?",
+"answer": "T302",
+"related": null,
+"distractors": [
+"T301",
+"T303",
+"T406"
+],
+"explain": "At events without Playoff MATCHES, T302.A allows Qualification MATCH questions within 5 minutes of the last Qualification MATCH.",
+"basis": "rule",
+"refcall": false,
+"id": "T302-3"
+},
+{
+"kind": "situation",
+"text": "After the last Playoff MATCH, a team waits 15 minutes before going to the Question Box. Which rule addresses this timing?",
+"answer": "T302",
+"related": null,
+"distractors": [
+"T301",
+"T303",
+"T401"
+],
+"explain": "T302.B says questions about the last Playoff MATCH must be asked immediately following it. The note adds that questions more than 5 minutes after it will likely not be addressed.",
+"basis": "rule",
+"refcall": false,
+"id": "T302-4"
+},
+{
+"kind": "situation",
+"text": "Before going to the Question Box, a team writes down its question and pulls up the relevant rule numbers and Q&A posts. Which rule encourages this?",
+"answer": "T303",
+"related": null,
+"distractors": [
+"T301",
+"T302",
+"T401"
+],
+"explain": "T303 asks teams to think through their requests in advance and encourages having relevant references to rules or the Q&A website available.",
+"basis": "rule",
+"refcall": false,
+"id": "T303-1"
+},
+{
+"kind": "situation",
+"text": "A team worries that using the Question Box will make REFEREES look badly on them. Which rule addresses this?",
+"answer": "T303",
+"related": null,
+"distractors": [
+"T301",
+"T401",
+"G201"
+],
+"explain": "The T303 note says there should be no negative implications for teams using the Question Box to advocate for themselves.",
+"basis": "note",
+"refcall": false,
+"id": "T303-2"
+},
+{
+"kind": "situation",
+"text": "A team heads to the Question Box with no specific question, just to say the MATCH felt unfair. Which rule sets expectations for how they should come prepared?",
+"answer": "T303",
+"related": null,
+"distractors": [
+"T301",
+"T302",
+"T201"
+],
+"explain": "T303 says teams should keep questions factual and constructive and think through their requests in advance.",
+"basis": "rule",
+"refcall": false,
+"id": "T303-3"
+},
+{
+"kind": "situation",
+"text": "A team brings a phone video of their MATCH to the Question Box and asks the Head REFEREE to watch it before ruling on a FOUL. Which rule governs?",
+"answer": "T401",
+"related": null,
+"distractors": [
+"T301",
+"T302",
+"T303"
+],
+"explain": "T401 says no event staff, including the Head REFEREE, will review video or photos of any MATCH, from any source, under any circumstances.",
+"basis": "rule",
+"refcall": false,
+"id": "T401-1"
+},
+{
+"kind": "situation",
+"text": "Unhappy with a gameplay FOUL call, a team asks the Event Director to overturn the Head REFEREE's ruling. Which rule governs?",
+"answer": "T401",
+"related": null,
+"distractors": [
+"T403",
+"T301",
+"T402"
+],
+"explain": "Under T401 the Head REFEREE has final authority over gameplay, and Event Directors and Program Delivery Partners may not overrule a Head REFEREE decision.",
+"basis": "rule",
+"refcall": false,
+"id": "T401-2"
+},
+{
+"kind": "situation",
+"text": "The Head REFEREE issues a YELLOW CARD after a MATCH. Which rule requires the Head REFEREE to record which rule was violated?",
+"answer": "T401",
+"related": null,
+"distractors": [
+"T402",
+"T405",
+"T601"
+],
+"explain": "T401 item A: when issuing a RED CARD or YELLOW CARD, the Head REFEREE must record the rule violation.",
+"basis": "rule",
+"refcall": false,
+"id": "T401-3"
+},
+{
+"kind": "situation",
+"text": "To save volunteers, an event plans for one certified Head REFEREE to watch MATCHES running at the same time on two FIELDS. Which rule governs?",
+"answer": "T401",
+"related": null,
+"distractors": [
+"T404",
+"T407",
+"T403"
+],
+"explain": "T401 item D requires every Qualification and Playoff MATCH to be observed by a certified Head REFEREE, and a Head REFEREE may watch only 1 MATCH at a time.",
+"basis": "rule",
+"refcall": false,
+"id": "T401-4"
+},
+{
+"kind": "situation",
+"text": "Before ruling on a gameplay question, the Head REFEREE talks with the FTA and the Event Director. A team asks whether that is allowed. Which rule governs?",
+"answer": "T401",
+"related": null,
+"distractors": [
+"T403",
+"T301",
+"T303"
+],
+"explain": "T401 lets the Head REFEREE receive input from other sources such as the FTA, Event Director or FIRST personnel, while the Head REFEREE's ruling stays final.",
+"basis": "rule",
+"refcall": false,
+"id": "T401-5"
+},
+{
+"kind": "situation",
+"text": "Two teams disagree about whether a ROBOT action during a MATCH should have been a MAJOR FOUL. Who has the final say, and under which rule?",
+"answer": "T401",
+"related": null,
+"distractors": [
+"T403",
+"T402",
+"T302"
+],
+"explain": "T401 gives the Head REFEREE ultimate and final authority regarding gameplay during the event; Head REFEREE rulings are final.",
+"basis": "rule",
+"refcall": false,
+"id": "T401-6"
+},
+{
+"kind": "situation",
+"text": "During a MATCH, an opposing DRIVE COACH shouts that a blue ROBOT should be DISABLED. Which rule says who can declare a ROBOT DISABLED?",
+"answer": "T402",
+"related": null,
+"distractors": [
+"T401",
+"T202",
+"T403"
+],
+"explain": "T402: only REFEREES can declare a ROBOT DISABLED.",
+"basis": "rule",
+"refcall": false,
+"id": "T402-1"
+},
+{
+"kind": "situation",
+"text": "A ROBOT's battery dies mid-MATCH and it stops moving, but no REFEREE says anything. A team asks if it now counts as DISABLED. Which rule governs?",
+"answer": "T402",
+"related": null,
+"distractors": [
+"T202",
+"T201",
+"T401"
+],
+"explain": "T402 says a ROBOT is only considered DISABLED once a REFEREE has declared it DISABLED during a MATCH; stopping on its own does not make it DISABLED.",
+"basis": "rule",
+"refcall": false,
+"id": "T402-2"
+},
+{
+"kind": "situation",
+"text": "Before DISABLING a ROBOT, a REFEREE tells its DRIVERS to first drive it to a neutral spot on the FIELD. Which rule allows this?",
+"answer": "T402",
+"related": null,
+"distractors": [
+"T401",
+"T405",
+"T202"
+],
+"explain": "T402 lets a REFEREE instruct a team to drive the ROBOT to a specific neutral position on the FIELD before DISABLING it.",
+"basis": "rule",
+"refcall": false,
+"id": "T402-3"
+},
+{
+"kind": "situation",
+"text": "A REFEREE wants to DISABLE a ROBOT that is driving slowly and erratically but has broken no rule. Which rule governs whether that is allowed?",
+"answer": "T402",
+"related": null,
+"distractors": [
+"T401",
+"T201",
+"T403"
+],
+"explain": "T402 says a ROBOT may only be DISABLED as a consequence of a rule violation.",
+"basis": "rule",
+"refcall": false,
+"id": "T402-4"
+},
+{
+"kind": "situation",
+"text": "A team complains to event staff that its pit is too small and has no power outlet. Whose decision is this, under which rule?",
+"answer": "T403",
+"related": null,
+"distractors": [
+"T401",
+"T404",
+"T704"
+],
+"explain": "Pit sizes and utility access are non-gameplay issues; T403 puts them at the discretion of the Event Director.",
+"basis": "rule",
+"refcall": false,
+"id": "T403-1"
+},
+{
+"kind": "situation",
+"text": "A team member behaves badly in the stands, far from the ARENA. Which rule makes this an Event Director matter rather than a Head REFEREE gameplay matter?",
+"answer": "T403",
+"related": null,
+"distractors": [
+"T401",
+"T301",
+"T303"
+],
+"explain": "T403 lists team conduct away from the ARENA as a non-gameplay issue at the Event Director's discretion.",
+"basis": "rule",
+"refcall": false,
+"id": "T403-2"
+},
+{
+"kind": "situation",
+"text": "A question arises about whether a team is properly registered and eligible to compete at the event. Which rule says who decides?",
+"answer": "T403",
+"related": null,
+"distractors": [
+"T401",
+"T701",
+"T801"
+],
+"explain": "T403 gives the Event Director ultimate authority over non-gameplay decisions, including team registration and competition eligibility.",
+"basis": "rule",
+"refcall": false,
+"id": "T403-3"
+},
+{
+"kind": "situation",
+"text": "A team wants to enter the venue an hour before the published opening time. Which rule governs who decides?",
+"answer": "T403",
+"related": null,
+"distractors": [
+"T401",
+"T405",
+"T407"
+],
+"explain": "Venue access as published via the public schedule is one of the non-gameplay issues T403 leaves to the Event Director.",
+"basis": "rule",
+"refcall": false,
+"id": "T403-4"
+},
+{
+"kind": "situation",
+"text": "For health and safety reasons, event staff restrict an activity in the pit area. Which rule gives the authority for that decision?",
+"answer": "T403",
+"related": null,
+"distractors": [
+"T401",
+"T402",
+"T704"
+],
+"explain": "T403 lists health and safety among the non-gameplay issues at the discretion of the Event Director.",
+"basis": "rule",
+"refcall": false,
+"id": "T403-5"
+},
+{
+"kind": "situation",
+"text": "An event with two competition FIELDS sets one up on a raised platform and the other directly on the floor. Which rule governs?",
+"answer": "T404",
+"related": null,
+"distractors": [
+"T403",
+"T405",
+"T407"
+],
+"explain": "T404 requires all competition FIELDS at an event to be consistent, and elevation of the FIELD off the floor is a listed example.",
+"basis": "rule",
+"refcall": false,
+"id": "T404-1"
+},
+{
+"kind": "situation",
+"text": "At a multi-FIELD event, only one of the competition FIELDS has a display monitor for the DRIVE TEAMS. Which rule governs?",
+"answer": "T404",
+"related": null,
+"distractors": [
+"T403",
+"T406",
+"T401"
+],
+"explain": "T404 lists FIELD display monitors as set-up that must be consistent across competition FIELDS.",
+"basis": "rule",
+"refcall": false,
+"id": "T404-2"
+},
+{
+"kind": "situation",
+"text": "One competition FIELD at an event uses a different FIELD perimeter type and different FIELD TILES than the other. Which rule governs?",
+"answer": "T404",
+"related": null,
+"distractors": [
+"T405",
+"T403",
+"T407"
+],
+"explain": "T404 names FIELD perimeter type and FIELD TILE size and type as set-up that must match across competition FIELDS.",
+"basis": "rule",
+"refcall": false,
+"id": "T404-3"
+},
+{
+"kind": "noviolation",
+"text": "An event's practice FIELD uses a different FIELD perimeter and TILE type than its two competition FIELDS. Is any rule broken?",
+"answer": "NONE",
+"related": "T404",
+"distractors": [
+"T404",
+"T405",
+"T403"
+],
+"explain": "T404's orange-box note says other FIELDS, such as practice FIELDS, do not need to be consistent with each other or with competition FIELDS. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "T404-4"
+},
+{
+"kind": "violation",
+"text": "During the FIELD calibration time before Qualification MATCHES, a team drives its ROBOT around the FIELD in TELEOP to test its drivetrain.",
+"answer": "T405",
+"related": null,
+"distractors": [
+"T404",
+"T403",
+"T406"
+],
+"explain": "T405 says ROBOTS may run OpModes during measurement time but cannot move under their own power around the FIELD. First violation is a VERBAL WARNING.",
+"basis": "rule",
+"refcall": false,
+"id": "T405-1"
+},
+{
+"kind": "violation",
+"text": "During FIELD measurement time, a team runs its AUTO routine, and the ROBOT CHASSIS drives itself across the FIELD.",
+"answer": "T405",
+"related": null,
+"distractors": [
+"T404",
+"T407",
+"T401"
+],
+"explain": "Running an OpMode is allowed, but T405 forbids the ROBOT moving under its own power around the FIELD; the note lists driving as part of AUTO or TELEOP as not allowed.",
+"basis": "rule",
+"refcall": false,
+"id": "T405-2"
+},
+{
+"kind": "violation",
+"text": "During calibration time, a ROBOT sits still but LAUNCHES POLLEN at a target over and over to tune its shooter.",
+"answer": "T405",
+"related": null,
+"distractors": [
+"T404",
+"T403",
+"T406"
+],
+"explain": "The T405 note lists LAUNCHING SCORING ELEMENTS as not allowed during calibration and measurement time.",
+"basis": "note",
+"refcall": false,
+"id": "T405-3"
+},
+{
+"kind": "violation",
+"text": "During FIELD measurement time, a team member stands in the ALLIANCE AREA placing SCORING ELEMENTS again and again to practice.",
+"answer": "T405",
+"related": null,
+"distractors": [
+"T404",
+"T406",
+"T403"
+],
+"explain": "T405 says there is no practice during calibration time; its note gives repetitive placing of SCORING ELEMENTS from the ALLIANCE AREA as an example.",
+"basis": "note",
+"refcall": false,
+"id": "T405-4"
+},
+{
+"kind": "violation",
+"text": "A team already got a VERBAL WARNING for driving its ROBOT during calibration time. Later in the event, during another measurement period, they drive it around the FIELD again.",
+"answer": "T405",
+"related": null,
+"distractors": [
+"T406",
+"T401",
+"T402"
+],
+"explain": "T405's violation is a VERBAL WARNING, then a YELLOW CARD if further violations happen during the event.",
+"basis": "rule",
+"refcall": false,
+"id": "T405-5"
+},
+{
+"kind": "noviolation",
+"text": "During calibration time, a team powers on its ROBOT and starts an OpMode that turns a turret, while the CHASSIS stays still. Is any rule broken?",
+"answer": "NONE",
+"related": "T405",
+"distractors": [
+"T405",
+"T404",
+"T403"
+],
+"explain": "T405 says ROBOTS may run OpModes during measurement time; it only forbids moving the ROBOT under its own power around the FIELD. This is rule wording.",
+"basis": "rule",
+"refcall": false,
+"id": "T405-6"
+},
+{
+"kind": "noviolation",
+"text": "During calibration time, a ROBOT reaches a MECHANISM outside its CHASSIS and picks up (CONTROLS) a SCORING ELEMENT, without driving. Is any rule broken?",
+"answer": "NONE",
+"related": "T405",
+"distractors": [
+"T405",
+"T404",
+"T406"
+],
+"explain": "The T405 note lists operating or extending MECHANISMS outside the CHASSIS and CONTROLLING SCORING ELEMENTS as allowed. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "T405-7"
+},
+{
+"kind": "noviolation",
+"text": "During measurement time, team members carry their ROBOT by hand to several spots on the FIELD to calibrate its sensors. Is any rule broken?",
+"answer": "NONE",
+"related": "T405",
+"distractors": [
+"T405",
+"T403",
+"T404"
+],
+"explain": "The T405 note allows team members on the FIELD to move the ROBOT by hand to multiple positions, as long as it is not driven under its own power. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "T405-8"
+},
+{
+"kind": "noviolation",
+"text": "During calibration time, team members measure the FIELD with a tape measure while their ROBOT, plugged into a programming laptop, takes sensor readings. Is any rule broken?",
+"answer": "NONE",
+"related": "T405",
+"distractors": [
+"T405",
+"T404",
+"T401"
+],
+"explain": "The T405 note allows measuring the FIELD with tools or sensors and connecting the ROBOT to programming laptops. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "T405-9"
+},
+{
+"kind": "situation",
+"text": "A team plays Qualification MATCH 40 and is also scheduled for MATCH 41. Which rule guarantees them a minimum break, and how long?",
+"answer": "T406",
+"related": null,
+"distractors": [
+"G301",
+"T407",
+"T704"
+],
+"explain": "T406 gives at least 5 minutes in Qualification MATCHES, measured from when the previous MATCH results are posted to the expected start of the next MATCH.",
+"basis": "rule",
+"refcall": false,
+"id": "T406-1"
+},
+{
+"kind": "situation",
+"text": "In the Playoffs, an ALLIANCE wins and is due back on the FIELD for its next MATCH right away. Which rule sets their minimum break, and how long?",
+"answer": "T406",
+"related": null,
+"distractors": [
+"G301",
+"T407",
+"T703"
+],
+"explain": "T406 gives each team at least 8 minutes in Playoff MATCHES, from when results are posted until the expected start of their next MATCH.",
+"basis": "rule",
+"refcall": false,
+"id": "T406-2"
+},
+{
+"kind": "situation",
+"text": "A team with a broken ROBOT asks the Head REFEREE for a team timeout before its next MATCH. Which rule governs?",
+"answer": "T406",
+"related": null,
+"distractors": [
+"T703",
+"T704",
+"G301"
+],
+"explain": "T406 says there are no team timeouts; teams get only the minimum breaks between back-to-back MATCHES.",
+"basis": "rule",
+"refcall": false,
+"id": "T406-3"
+},
+{
+"kind": "situation",
+"text": "A MATCH is replayed immediately, so its results are never posted. The teams ask how long they get to reset. Which rule governs?",
+"answer": "T406",
+"related": null,
+"distractors": [
+"T201",
+"T202",
+"T407"
+],
+"explain": "T406's note says that if results will not be posted, such as for an immediate replay, teams get a reasonable time to reset at the Head REFEREE's discretion.",
+"basis": "note",
+"refcall": true,
+"id": "T406-4"
+},
+{
+"kind": "situation",
+"text": "A team's previous Qualification MATCH results were posted late. They ask when their minimum break before the next MATCH starts counting. Which rule governs?",
+"answer": "T406",
+"related": null,
+"distractors": [
+"G301",
+"T407",
+"T302"
+],
+"explain": "T406 measures the minimum break from when MATCH results are posted, not from when the MATCH ended, to the expected start of the next MATCH.",
+"basis": "rule",
+"refcall": false,
+"id": "T406-5"
+},
+{
+"kind": "situation",
+"text": "A team has an urgent emergency, so the Head REFEREE and Event Director agree to play Qualification MATCH 25 before MATCH 24. Which rule governs?",
+"answer": "T407",
+"related": null,
+"distractors": [
+"T406",
+"T403",
+"T201"
+],
+"explain": "T407 says MATCHES are played in numerical order except for extenuating circumstances, at the Head REFEREE's discretion in consultation with the Event Director.",
+"basis": "rule",
+"refcall": true,
+"id": "T407-1"
+},
+{
+"kind": "situation",
+"text": "Running late, an event wants to start ALLIANCE selection while two Qualification MATCHES still have to be played. Which rule governs?",
+"answer": "T407",
+"related": null,
+"distractors": [
+"T701",
+"T403",
+"T406"
+],
+"explain": "T407 requires all Qualification MATCHES to be played before ALLIANCE selection starts.",
+"basis": "rule",
+"refcall": false,
+"id": "T407-2"
+},
+{
+"kind": "situation",
+"text": "An event wants to start the next Playoff round before one MATCH from the current round has been played. Which rule governs?",
+"answer": "T407",
+"related": null,
+"distractors": [
+"T705",
+"T406",
+"T703"
+],
+"explain": "T407 says all Playoff MATCHES for the current round must be played before the next round starts.",
+"basis": "rule",
+"refcall": false,
+"id": "T407-3"
+},
+{
+"kind": "situation",
+"text": "One competition FIELD needs a long repair, so MATCHES carry on, out of order, on the other FIELD. Which rule governs?",
+"answer": "T407",
+"related": null,
+"distractors": [
+"T404",
+"T201",
+"T403"
+],
+"explain": "The T407 note lists a lengthy repair on one competition FIELD as an extenuating circumstance that may lead to MATCHES being played out of order.",
+"basis": "note",
+"refcall": true,
+"id": "T407-4"
+},
+{
+"kind": "situation",
+"text": "A replayed MATCH is moved to the end of the day. A team asks how they will find out when it is. Which rule governs?",
+"answer": "T407",
+"related": null,
+"distractors": [
+"T201",
+"T202",
+"T406"
+],
+"explain": "T407 says FIELD STAFF or event personnel will tell the teams involved when out-of-order or replayed MATCHES will be played.",
+"basis": "rule",
+"refcall": false,
+"id": "T407-5"
+},
+{
+"kind": "situation",
+"text": "In a Qualification MATCH, one red team gets a RED CARD. Its ALLIANCE partner asks whether it also loses its MATCH points. Which rule governs?",
+"answer": "T601",
+"related": null,
+"distractors": [
+"T705",
+"T401",
+"T703"
+],
+"explain": "T601 says that during Qualification MATCHES, a team's DISQUALIFICATION has no effect on its ALLIANCE partner.",
+"basis": "rule",
+"refcall": false,
+"id": "T601-1"
+},
+{
+"kind": "situation",
+"text": "Blue wins a Qualification MATCH, but one blue team is DISQUALIFIED. The other blue team asks if it still gets its RANKING POINTS. Which rule governs?",
+"answer": "T601",
+"related": null,
+"distractors": [
+"T705",
+"T201",
+"T401"
+],
+"explain": "Under T601, DISQUALIFICATION in Qualifications applies only to the DISQUALIFIED team, so the partner keeps its result.",
+"basis": "rule",
+"refcall": false,
+"id": "T601-2"
+},
+{
+"kind": "situation",
+"text": "A team learns that its Qualification partner was DISQUALIFIED for a MATCH and worries about its own ranking. Which rule says the partner's DISQUALIFICATION does not carry over to them?",
+"answer": "T601",
+"related": null,
+"distractors": [
+"T705",
+"T702",
+"T402"
+],
+"explain": "T601: in Qualification MATCHES, a team DISQUALIFICATION has no effect on the ALLIANCE partner.",
+"basis": "rule",
+"refcall": false,
+"id": "T601-3"
+},
+{
+"kind": "violation",
+"text": "When ALLIANCE selection starts, a team in the rankings sends nobody to the ARENA.",
+"answer": "T701",
+"related": null,
+"distractors": [
+"T702",
+"T703",
+"T301"
+],
+"explain": "T701 requires each team to send at least one STUDENT representative to ALLIANCE selection; teams that send none are not eligible for the playoff tournament.",
+"basis": "rule",
+"refcall": false,
+"id": "T701-1"
+},
+{
+"kind": "violation",
+"text": "A team sends three STUDENTS to the ARENA to represent it at ALLIANCE selection.",
+"answer": "T701",
+"related": null,
+"distractors": [
+"T301",
+"T702",
+"T704"
+],
+"explain": "T701 allows at least one and at most two STUDENT representatives at ALLIANCE selection; three is over the limit.",
+"basis": "rule",
+"refcall": false,
+"id": "T701-2"
+},
+{
+"kind": "violation",
+"text": "A team sends only its adult mentor to the ARENA to represent it at ALLIANCE selection.",
+"answer": "T701",
+"related": null,
+"distractors": [
+"T301",
+"T702",
+"T403"
+],
+"explain": "T701 requires the team's representatives at ALLIANCE selection to be STUDENTS, at least one and at most two.",
+"basis": "rule",
+"refcall": false,
+"id": "T701-3"
+},
+{
+"kind": "situation",
+"text": "The 2nd-ranked team sends no one to ALLIANCE selection. The event moves the 3rd, 4th and lower ALLIANCE leads up one spot. Which rule governs?",
+"answer": "T701",
+"related": null,
+"distractors": [
+"T702",
+"T407",
+"T801"
+],
+"explain": "The T701 note says that if an absent team would have been an ALLIANCE lead, all lower-ranked ALLIANCE leads move up 1 spot.",
+"basis": "note",
+"refcall": false,
+"id": "T701-4"
+},
+{
+"kind": "situation",
+"text": "A team knows it will leave early and not play in the playoffs. Which rule's guidance says to tell the Event Director and Head REFEREE as soon as possible?",
+"answer": "T701",
+"related": null,
+"distractors": [
+"T703",
+"T403",
+"T702"
+],
+"explain": "The T701 note says a team planning not to take part in the playoff tournament should tell the Event Director and Head REFEREE early.",
+"basis": "note",
+"refcall": false,
+"id": "T701-5"
+},
+{
+"kind": "violation",
+"text": "During ALLIANCE selection, Team X declines ALLIANCE 1's invitation. ALLIANCE 3's captain then invites Team X.",
+"answer": "T702",
+"related": null,
+"distractors": [
+"T701",
+"T703",
+"T705"
+],
+"explain": "T702 says an ALLIANCE CAPTAIN may not invite a team that declined another ALLIANCE's invitation; the captain must make another selection.",
+"basis": "rule",
+"refcall": false,
+"id": "T702-1"
+},
+{
+"kind": "violation",
+"text": "An ALLIANCE lead declines an invitation from a higher seed, then later accepts an invitation to join a different ALLIANCE.",
+"answer": "T702",
+"related": null,
+"distractors": [
+"T701",
+"T703",
+"T704"
+],
+"explain": "A team that declined another ALLIANCE's invitation cannot be invited under T702; the note says a declining ALLIANCE lead may not be invited to join another ALLIANCE.",
+"basis": "rule",
+"refcall": false,
+"id": "T702-2"
+},
+{
+"kind": "situation",
+"text": "An ALLIANCE CAPTAIN invites a team that already declined another ALLIANCE. The Head REFEREE tells the captain to choose again. Which rule governs?",
+"answer": "T702",
+"related": null,
+"distractors": [
+"T701",
+"T401",
+"T703"
+],
+"explain": "T702's violation: the ALLIANCE CAPTAIN must make another selection when inviting a team that already declined.",
+"basis": "rule",
+"refcall": false,
+"id": "T702-3"
+},
+{
+"kind": "noviolation",
+"text": "An ALLIANCE lead declines another ALLIANCE's invitation, then, as its own ALLIANCE's captain, invites a team to join it. Is any rule broken?",
+"answer": "NONE",
+"related": "T702",
+"distractors": [
+"T702",
+"T701",
+"T703"
+],
+"explain": "The T702 note says an ALLIANCE lead that declines another ALLIANCE's invitation can still invite teams to join its own ALLIANCE. This is note wording.",
+"basis": "note",
+"refcall": false,
+"id": "T702-4"
+},
+{
+"kind": "situation",
+"text": "In the Playoffs, an ALLIANCE's ROBOT breaks badly, and they ask to bring in an unpicked team as a backup. Which rule governs?",
+"answer": "T703",
+"related": null,
+"distractors": [
+"T704",
+"T406",
+"T201"
+],
+"explain": "T703 says there are no backup teams in Playoff MATCHES; an ALLIANCE may not ask for one.",
+"basis": "rule",
+"refcall": false,
+"id": "T703-1"
+},
+{
+"kind": "situation",
+"text": "Before a Playoff MATCH, an ALLIANCE asks to swap one of its teams for a stronger team that was not picked. Which rule governs?",
+"answer": "T703",
+"related": null,
+"distractors": [
+"T702",
+"T701",
+"T704"
+],
+"explain": "Under T703 an ALLIANCE may not request a backup team in a Playoff MATCH.",
+"basis": "rule",
+"refcall": false,
+"id": "T703-2"
+},
+{
+"kind": "situation",
+"text": "A team on a Playoff ALLIANCE has to leave the event, and its partners ask the Head REFEREE for a replacement team. Which rule governs?",
+"answer": "T703",
+"related": null,
+"distractors": [
+"T701",
+"T704",
+"T407"
+],
+"explain": "T703 does not allow backup teams in Playoff MATCHES; its note reminds teams that every team on an ALLIANCE must play in each playoff round.",
+"basis": "rule",
+"refcall": false,
+"id": "T703-3"
+},
+{
+"kind": "situation",
+"text": "During the Playoffs, the Event Director lets each team bring extra pit crew into the ARENA to help repair ROBOTS between MATCHES. Which rule governs?",
+"answer": "T704",
+"related": null,
+"distractors": [
+"T703",
+"T701",
+"T301"
+],
+"explain": "T704 lets teams have up to 3 extra pit crew members in Playoff MATCHES, at the Event Director's direction, with the same ARENA access as the DRIVE TEAM.",
+"basis": "rule",
+"refcall": false,
+"id": "T704-1"
+},
+{
+"kind": "situation",
+"text": "For the Playoffs, a team asks for 5 extra pit crew members to help with repairs. Which rule sets the limit?",
+"answer": "T704",
+"related": null,
+"distractors": [
+"T703",
+"T403",
+"T701"
+],
+"explain": "T704 allows up to 3 additional pit crew members per team during Playoff MATCHES.",
+"basis": "rule",
+"refcall": false,
+"id": "T704-2"
+},
+{
+"kind": "situation",
+"text": "In the Playoffs, one of a team's extra pit crew members wants to stand in the ALLIANCE AREA as a DRIVER for the next MATCH. Which rule governs?",
+"answer": "T704",
+"related": null,
+"distractors": [
+"T703",
+"T701",
+"T301"
+],
+"explain": "T704 says the additional Playoff pit crew members get DRIVE TEAM-level ARENA access but may not take part in any MATCH play.",
+"basis": "rule",
+"refcall": false,
+"id": "T704-3"
+},
+{
+"kind": "situation",
+"text": "A venue does not allow any extra pit crew during the Playoffs, and a team says they are owed three. Which rule governs?",
+"answer": "T704",
+"related": null,
+"distractors": [
+"T701",
+"T703",
+"T401"
+],
+"explain": "The T704 note says the extra pit crew allowance depends on the venue and is at the Event Director's discretion.",
+"basis": "note",
+"refcall": false,
+"id": "T704-4"
+},
+{
+"kind": "situation",
+"text": "In a Playoff MATCH, the red ALLIANCE scores more points but is DISQUALIFIED. Which rule decides the result?",
+"answer": "T705",
+"related": null,
+"distractors": [
+"T601",
+"T401",
+"T703"
+],
+"explain": "T705 item A: in Playoff MATCHES, a DISQUALIFIED ALLIANCE loses.",
+"basis": "rule",
+"refcall": false,
+"id": "T705-1"
+},
+{
+"kind": "situation",
+"text": "In a Playoff MATCH, both ALLIANCES are DISQUALIFIED: red early in TELEOP, blue later. Which rule decides who loses?",
+"answer": "T705",
+"related": null,
+"distractors": [
+"T601",
+"T401",
+"T201"
+],
+"explain": "T705 item B: if both ALLIANCES are DISQUALIFIED, the one DISQUALIFIED first loses. Here that is red.",
+"basis": "rule",
+"refcall": false,
+"id": "T705-2"
+},
+{
+"kind": "situation",
+"text": "The Head REFEREE sees both Playoff ALLIANCES commit RED CARD offenses at the same instant. Which rule decides the result?",
+"answer": "T705",
+"related": null,
+"distractors": [
+"T601",
+"T201",
+"T402"
+],
+"explain": "T705 item C: if, as perceived by the Head REFEREE, both ALLIANCES are DISQUALIFIED at the same time, the MATCH is a tie.",
+"basis": "rule",
+"refcall": true,
+"id": "T705-3"
+},
+{
+"kind": "situation",
+"text": "In a Playoff MATCH, a blue team picks up its ALLIANCE's second YELLOW CARD, and blue is DISQUALIFIED. Which rule decides the MATCH outcome?",
+"answer": "T705",
+"related": null,
+"distractors": [
+"T601",
+"T405",
+"T401"
+],
+"explain": "Once the ALLIANCE is DISQUALIFIED, T705 item A decides the Playoff MATCH: the DISQUALIFIED ALLIANCE loses.",
+"basis": "rule",
+"refcall": false,
+"id": "T705-4"
+},
+{
+"kind": "situation",
+"text": "At a Dual Division event, one division has 28 playoff-eligible teams and the other has 24. Which rule says which division sets the number of playoff ALLIANCES?",
+"answer": "T801",
+"related": null,
+"distractors": [
+"T802",
+"T803",
+"T701"
+],
+"explain": "T801 sets the number of playoff ALLIANCES from the playoff-eligible team count of the smaller division, using Table 13-2, so both divisions use the same bracket size.",
+"basis": "rule",
+"refcall": false,
+"id": "T801-1"
+},
+{
+"kind": "situation",
+"text": "At a Dual Division event, organizers want a bigger playoff bracket in the larger division than in the smaller one. Which rule governs?",
+"answer": "T801",
+"related": null,
+"distractors": [
+"T803",
+"T802",
+"T407"
+],
+"explain": "T801 says divisions use the same size playoff brackets, based on the smaller division's number of playoff-eligible teams.",
+"basis": "rule",
+"refcall": false,
+"id": "T801-2"
+},
+{
+"kind": "situation",
+"text": "At a Dual Division event, judges plan to hand out a separate winner of the same award in each division. Which rule governs?",
+"answer": "T802",
+"related": null,
+"distractors": [
+"T803",
+"T801",
+"T403"
+],
+"explain": "T802 says all awards at a Dual Division event are judged and awarded at the tournament level, not the division level.",
+"basis": "rule",
+"refcall": false,
+"id": "T802-1"
+},
+{
+"kind": "situation",
+"text": "A team at a Dual Division event asks whether it competes for awards only against teams in its own division. Which rule governs?",
+"answer": "T802",
+"related": null,
+"distractors": [
+"T801",
+"T803",
+"T701"
+],
+"explain": "Under T802, awards are judged at the event (tournament) level, so judging is not split by division.",
+"basis": "rule",
+"refcall": false,
+"id": "T802-2"
+},
+{
+"kind": "situation",
+"text": "An organizer of a Dual Division event works out how many awards to give using only one division's team count. Which rule governs?",
+"answer": "T803",
+"related": null,
+"distractors": [
+"T802",
+"T801",
+"T403"
+],
+"explain": "T803 says the number of awards at a Dual Division event is based on total teams, using Table 6-1.",
+"basis": "rule",
+"refcall": false,
+"id": "T803-1"
+},
+{
+"kind": "situation",
+"text": "At a Dual Division event, which rule says the number of awards given is set with Table 6-1, based on all teams at the event?",
+"answer": "T803",
+"related": null,
+"distractors": [
+"T802",
+"T801",
+"T704"
+],
+"explain": "T803: Dual Division award counts are based on total teams, determined using Table 6-1.",
+"basis": "rule",
+"refcall": false,
+"id": "T803-2"
+},
+{
+"kind": "qbox",
+"text": "Who may go to talk to the Head REFEREE about a call?",
+"opts": [
+"Only the team's lead mentor",
+"Up to 3 people, if one is a mentor",
+"Up to 2 people, at least 1 a STUDENT",
+"The whole DRIVE TEAM"
+],
+"correct": 2,
+"rules": [
+"T301"
+],
+"explain": "T301 limits a team to a maximum of 2 people addressing the Head REFEREE, and 1 of them must be a STUDENT.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-1"
+},
+{
+"kind": "qbox",
+"text": "A third teammate joins the Question Box conversation. What happens?",
+"opts": [
+"The team gets a VERBAL WARNING",
+"The team gets a MINOR FOUL",
+"The question is moved to the Event Director",
+"The Head REFEREE will not address the extra member"
+],
+"correct": 3,
+"rules": [
+"T301"
+],
+"explain": "The T301 violation line says the Head REFEREE will not address additional, non-compliant team members or peripheral conversations.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-2"
+},
+{
+"kind": "qbox",
+"text": "At an event with Playoffs, what is the deadline to dispute a Qualification MATCH?",
+"opts": [
+"Within 3 MATCHES",
+"Before ALLIANCE selection begins",
+"Before the end of the day",
+"Within 5 minutes of that MATCH"
+],
+"correct": 1,
+"rules": [
+"T302"
+],
+"explain": "T302.A allows Qualification MATCH questions any time before ALLIANCE selection begins. The 3-MATCH figure is only the note's advice on when it is best to ask.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-3"
+},
+{
+"kind": "qbox",
+"text": "When must a question about a Playoff MATCH (not the last one) be asked?",
+"opts": [
+"Any time before awards",
+"Within 8 minutes of the MATCH",
+"Before the next Playoff round starts",
+"Before ALLIANCE selection"
+],
+"correct": 2,
+"rules": [
+"T302"
+],
+"explain": "T302.B requires Playoff MATCH questions to be asked before the start of the next Playoff round.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-4"
+},
+{
+"kind": "qbox",
+"text": "When must a question about the last Playoff MATCH be asked?",
+"opts": [
+"Before awards",
+"Immediately following the MATCH",
+"Within 3 MATCHES",
+"Within 24 hours by email"
+],
+"correct": 1,
+"rules": [
+"T302"
+],
+"explain": "T302.B says questions about the last Playoff MATCH must be asked immediately after it. The note adds that questions more than 5 minutes later will likely not be addressed.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-5"
+},
+{
+"kind": "qbox",
+"text": "How should a team prepare before going to the Question Box?",
+"opts": [
+"Bring video of the MATCH",
+"Wait until the event is over",
+"Think it through and bring rule or Q&A references",
+"Bring as many team members as possible"
+],
+"correct": 2,
+"rules": [
+"T303"
+],
+"explain": "T303 asks teams to think through their requests in advance and encourages having relevant references to rules or the Q&A website. Questions should be factual and constructive.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-6"
+},
+{
+"kind": "qbox",
+"text": "We filmed the MATCH and the video shows the call was wrong. Will the Head REFEREE look at it?",
+"opts": [
+"Yes, if it is shown within 5 minutes",
+"Only the FTA can review it",
+"Yes, but only official ARENA video",
+"No, no event staff review video under any circumstances"
+],
+"correct": 3,
+"rules": [
+"T401"
+],
+"explain": "T401 says no event staff, including the Head REFEREE, will review video, photos, artistic renderings, etc. of any MATCH, from any source, under any circumstances.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-7"
+},
+{
+"kind": "qbox",
+"text": "We disagree with the Head REFEREE's gameplay ruling. Can the Event Director overrule it?",
+"opts": [
+"Yes, after a formal written appeal",
+"No, Head REFEREE rulings are final",
+"Yes, if the Program Delivery Partner agrees",
+"Yes, the Event Director has final authority"
+],
+"correct": 1,
+"rules": [
+"T401"
+],
+"explain": "T401 gives the Head REFEREE ultimate and final authority on gameplay, and T401.B says Event Directors and Program Delivery Partners may not overrule a Head REFEREE decision.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-8"
+},
+{
+"kind": "qbox",
+"text": "When will a MATCH be replayed because of an ARENA FAULT?",
+"opts": [
+"Whenever any team asks for one",
+"Only if both ALLIANCES agree",
+"When the Head REFEREE finds it affected the outcome and an affected team wants one",
+"Whenever any FIELD element breaks"
+],
+"correct": 2,
+"rules": [
+"T201"
+],
+"explain": "Under T201, if the Head REFEREE determines an ARENA FAULT affected the MATCH outcome and any team on the affected ALLIANCE wants a replay, the MATCH is replayed. An ARENA FAULT that does not affect the outcome does not lead to a replay.",
+"basis": "rule",
+"refcall": true,
+"id": "QB-9"
+},
+{
+"kind": "qbox",
+"text": "Our ROBOT lost power because of a low battery. Can we get a replay?",
+"opts": [
+"Yes, if it happened in AUTO",
+"Only in Playoff MATCHES",
+"Yes, once per event",
+"No, team-caused problems are not grounds"
+],
+"correct": 3,
+"rules": [
+"T201"
+],
+"explain": "The T201 note says unexpected ROBOT behavior that is the team's fault, such as a low battery, programming issues or mechanical problems, is not grounds for a replay.",
+"basis": "note",
+"refcall": false,
+"id": "QB-10"
+},
+{
+"kind": "qbox",
+"text": "Our partner was a no-show in the original MATCH. If that MATCH is replayed, can they play?",
+"opts": [
+"Only if the opponents agree",
+"No, they are DISABLED for the replay",
+"Yes, a replay starts fresh",
+"Yes, but only in TELEOP"
+],
+"correct": 1,
+"rules": [
+"T202"
+],
+"explain": "T202.A says a ROBOT that was not present for the original MATCH, or was DISABLED before it started, is DISABLED for the replay.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-11"
+},
+{
+"kind": "qbox",
+"text": "During Qualification MATCHES, a team already carrying a YELLOW CARD earns another YELLOW CARD. What happens?",
+"opts": [
+"Both cards are cleared",
+"Nothing more until a third YELLOW CARD",
+"They get a MAJOR FOUL instead",
+"It becomes a RED CARD, and the team is DISQUALIFIED for that MATCH"
+],
+"correct": 3,
+"rules": [
+"10.6.1"
+],
+"explain": "Section 10.6.1 says YELLOW CARDS are additive: a second YELLOW CARD is automatically converted to a RED CARD, which means MATCH DISQUALIFICATION.",
+"basis": "rule",
+"refcall": false,
+"id": "QB-12"
+}
+]

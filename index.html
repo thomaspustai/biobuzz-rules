@@ -159,7 +159,6 @@ button:active:not(:disabled){transform:scale(.98)}
 <button class="mode" id="goQuick">Quick 5 <small>about a minute</small></button>
 <button class="mode" id="goMist">Mistakes <small id="mistTxt">none</small></button>
 <button class="mode" id="goWeak">Weak spots <small id="weakTxt">rules you miss most</small></button>
-<button class="mode" id="goCall">What's the call? <small>name the rule, then its penalty</small></button>
 <button class="mode" id="goQbox">Question Box prep <small>after a call you disagree with</small></button>
 <button class="mode" id="goRules">All rules <small>by section, with manual pages</small></button>
 </div>
@@ -420,11 +419,12 @@ sess.cur={it,q,fmt,answered:false,t0:0,guess:false};
 render()}
 function clearTimers(){clearInterval(tmr);tmr=null}
 const stepName={mc:"Recognise",two:"Tell the twins apart",type:"Recall",yn:"Speed",meaning:"Number → meaning",qbox:"Question Box prep",pen:"What's the call?"};
+function penOpts(a){const v=RM[a].v,sec=RM[a].s,seen=new Set([v]),o=[];
+for(const r of shuf(AR().filter(r=>r.s===sec)).concat(shuf(AR()))){if(r.v&&!seen.has(r.v)){seen.add(r.v);o.push(r.v)}if(o.length>=3)break}
+return shuf([v,...o])}
 function optionsFor(c){const{q,fmt,it}=c;
 if(fmt==="qbox")return q.opts.map((o,i)=>({v:String(i),label:o}));
-if(fmt==="pen"){const a=q.answer,v=RM[a].v,sec=RM[a].s,seen=new Set([v]),o=[];
-for(const r of shuf(AR().filter(r=>r.s===sec)).concat(shuf(AR()))){if(r.v&&!seen.has(r.v)){seen.add(r.v);o.push(r.v)}if(o.length>=3)break}
-return shuf([v,...o]).map(x=>({v:x,label:x}))}
+if(fmt==="pen")return penOpts(q.answer).map(x=>({v:x,label:x}));
 if(fmt==="meaning"){const id=keyOf(q),sec=RM[id].s;let others=shuf(AR().filter(r=>r.id!==id&&r.s===sec)).concat(shuf(AR().filter(r=>r.id!==id&&r.s!==sec))).slice(0,3);return shuf([RM[id],...others]).map(r=>({v:r.id,label:r.h}))}
 if(fmt==="two"){if(it.group)return shuf(it.group).map(id=>({v:id,label:id}));
 const a=q.answer==="NONE"?q.related:q.answer,tw=(TWA().find(g=>g.includes(a))||[]).filter(x=>x!==a);
@@ -508,12 +508,19 @@ else{big=q.answer==="NONE"?"No violation":esc(q.answer);sub=q.answer==="NONE"?`L
 const tags=[];if(fmt==="pen")tags.push(`<span class="tag">Rule text</span>`);else if(q.basis==="note")tags.push(`<span class="tag note">Manual's note · guidance, not rule</span>`);else if(fmt!=="meaning")tags.push(`<span class="tag">Rule text</span>`);
 if(q.refcall&&fmt!=="pen")tags.push(`<span class="tag ref">Referee's call</span>`);
 if(firstTime&&fmt!=="meaning"&&fmt!=="pen")tags.push(`<span class="tag new">New to you · flag it if anything looks off</span>`);
+const callable=fmt!=="qbox"&&fmt!=="meaning"&&fmt!=="pen"&&q.answer&&q.answer!=="NONE"&&!!RM[q.answer]?.v;
 const expl=fmt==="meaning"?esc(ru.m):fmt==="pen"?`<b>${esc(ru.v)}</b><br><span class="soft small">Which level applies in a real MATCH depends on the situation and the REFEREE, for example whether the action is STRATEGIC or REPEATED.</span>`:esc(q.explain);
 $("fbArea").innerHTML=`<div class="fb ${ok?"ok":"no"}" role="status"><div class="big">${ok?"✓ ":"✕ "}${big}</div><p style="font-weight:700">${sub}</p>${timeout?`<p class="soft small">Time's up.</p>`:""}<p>${expl}</p><div class="tags">${tags.join("")}</div>
-<div class="fbact">${id&&RM[id]?`<button class="small" id="fbRule">Rule page ${esc(id)}</button>`:""}<button class="small ghost" id="fbFlag">⚑ I think this is wrong</button></div></div>
+<div class="fbact">${callable?`<button class="small" id="fbCall">What's the call?</button>`:""}${id&&RM[id]?`<button class="small" id="fbRule">Rule page ${esc(id)}</button>`:""}<button class="small ghost" id="fbFlag">⚑ I think this is wrong</button></div></div>
 <button class="pri next" id="nextBtn">Next</button>`;
 $("fbRule")?.addEventListener("click",()=>{returnTo="play";go("rule-"+id.toLowerCase())});
 $("fbFlag").addEventListener("click",()=>openFlag(q,fmt));
+$("fbCall")?.addEventListener("click",()=>{const a=q.answer,box=document.createElement("div");$("fbCall").remove();
+box.className="fb";box.innerHTML=`<div class="qlabel">What does ${esc(a)}'s Violation line say?</div><div class="opts text" id="callOpts">${penOpts(a).map(x=>`<button data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div><div id="callFb"></div>`;
+$("nextBtn").before(box);box.scrollIntoView({block:"nearest"});
+$("callOpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const right=RM[a].v,ok=b.dataset.v===right;
+$("callOpts").querySelectorAll("button").forEach(x=>{if(x.dataset.v===right)x.classList.add("right");else if(x===b)x.classList.add("wrong");x.disabled=true});
+$("callFb").innerHTML=`<p style="font-weight:800;margin:10px 0 0;color:${ok?"var(--ok)":"var(--bad)"}">${ok?"✓ Correct":"✕ Not quite"}</p><p class="small soft" style="margin:4px 0 0">Which level applies in a real MATCH depends on the situation and the REFEREE, for example whether the action is STRATEGIC or REPEATED. This doesn't count toward your rule progress.</p>`;$("nextBtn").focus({preventScroll:true})})});
 $("nextBtn").addEventListener("click",()=>{sess.i++;next()});
 $("nextBtn").focus({preventScroll:true});$("fbArea").scrollIntoView({block:"nearest"})}
 let returnTo=null;
@@ -552,7 +559,6 @@ $("goTwins").addEventListener("click",()=>start("twins"));
 $("goQuick").addEventListener("click",()=>start("quick"));
 $("goMist").addEventListener("click",()=>{if(!AR().some(r=>S.rules[r.id]?.mk)){$("mistTxt").textContent="none yet: wrong answers land here";return}start("mist")});
 $("goQbox").addEventListener("click",()=>start("qbox"));
-$("goCall").addEventListener("click",()=>start("call"));
 $("goWeak").addEventListener("click",()=>go("weak"));
 const weakIds=()=>AR().filter(r=>(S.rules[r.id]?.wrong||0)>0).sort((a,b)=>(S.rules[b.id].wrong-S.rules[a.id].wrong)||a.id.localeCompare(b.id));
 function drawWeak(){const w=weakIds();

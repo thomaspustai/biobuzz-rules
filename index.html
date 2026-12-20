@@ -46,16 +46,16 @@ main{max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16
 #hive polygon{cursor:pointer}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:700}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--honeyT)}
-.mode{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;min-height:56px;font-size:17px}
-.mode small{font-weight:600;color:var(--soft);font-size:14px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;width:100%;min-height:58px;padding:9px 16px;font-size:17px;line-height:1.25}
+.mode small{font-weight:600;color:var(--soft);font-size:13.5px;line-height:1.3}
 .mode.pri small{color:inherit;opacity:.8}
 .seg{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.seg button{flex:1;border:0;border-radius:0;min-height:44px;background:transparent;padding:6px 4px;font-size:15px}
+.seg button{flex:1;border:0;border-radius:0;min-height:44px;background:transparent;padding:6px 4px;font-size:14px;line-height:1.15;white-space:normal}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 12px}
 .prog s{display:block;height:100%;background:var(--honey);text-decoration:none}
 .qlabel{font-weight:800;color:var(--soft);font-size:14px;margin-bottom:6px}
-.sit{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;font-size:18px;font-weight:700;line-height:1.4;margin-bottom:12px}
+.sit{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 15px;font-size:clamp(16px,4.4vw,18px);overflow-wrap:break-word;font-weight:700;line-height:1.4;margin-bottom:12px}
 .timer{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:-4px 0 12px}
 .timer s{display:block;height:100%;width:100%;background:var(--ok);text-decoration:none;transform-origin:left}
 .timer.read s{background:var(--blue)}
@@ -63,7 +63,7 @@ main{max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16
 .opts button{min-height:58px;font-family:"Baloo 2",Nunito,sans-serif;font-size:22px}
 .opts button.wide{grid-column:1/-1;font-family:Nunito;font-size:16px;min-height:48px}
 .opts.text{grid-template-columns:minmax(0,1fr)}
-.opts.text button{font-family:Nunito;font-size:16px;text-align:left;line-height:1.3;min-height:52px}
+.opts.text button{font-family:Nunito;font-size:15px;text-align:left;line-height:1.3;min-height:52px}
 .opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
 .opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
 .guess{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-weight:700;color:var(--soft);font-size:15px}
@@ -78,7 +78,7 @@ main{max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16
 .pad .lt[aria-pressed=true]{background:var(--honey);color:var(--honeyT);border-color:var(--honey)}
 .pad .nv{font-family:Nunito;font-size:14px}
 .fb{border-radius:18px;padding:14px 16px;margin-top:12px;border:2px solid var(--line);background:var(--card)}
-.fb .big{font-family:"Baloo 2";font-size:28px;font-weight:800;line-height:1.1}
+.fb .big{font-family:"Baloo 2";font-size:24px;font-weight:800;line-height:1.1}
 .fb.ok .big{color:var(--ok)}.fb.no .big{color:var(--bad)}
 .fb p{margin:8px 0 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -92,7 +92,10 @@ main{max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16
 .pass{display:block;width:max-content;margin:8px auto 0;border-radius:10px;padding:4px 14px;font-weight:800}
 .pass.y{background:var(--ok);color:#fff}.pass.n{background:var(--bad);color:#fff}
 .bars{display:grid;gap:8px}
-.br{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.br{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.8em;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.weak{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.weak b{font-family:"Baloo 2";font-size:22px}.weak .h{font-weight:700;font-size:15px;line-height:1.3}
+.status{display:flex;align-items:center;gap:8px;font-weight:700}.dot{width:10px;height:10px;border-radius:50%;background:var(--soft);flex:none}.dot.ok{background:var(--ok)}
 .br i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .br i s{display:block;height:100%;background:var(--honey);text-decoration:none}
 .list{display:grid;gap:8px}
@@ -155,6 +158,8 @@ button:active:not(:disabled){transform:scale(.98)}
 <button class="mode" id="goTwins">Twins <small>rules that look alike</small></button>
 <button class="mode" id="goQuick">Quick 5 <small>about a minute</small></button>
 <button class="mode" id="goMist">Mistakes <small id="mistTxt">none</small></button>
+<button class="mode" id="goWeak">Weak spots <small id="weakTxt">rules you miss most</small></button>
+<button class="mode" id="goCall">What's the call? <small>name the rule, then its penalty</small></button>
 <button class="mode" id="goQbox">Question Box prep <small>after a call you disagree with</small></button>
 <button class="mode" id="goRules">All rules <small>by section, with manual pages</small></button>
 </div>
@@ -200,9 +205,20 @@ button:active:not(:disabled){transform:scale(.98)}
 <div id="rpBox"></div>
 </section>
 
+<!-- WEAK -->
+<section class="view" id="v-weak">
+<div class="bar"><button class="ghost" data-home>← Home</button><h3>Weak spots</h3><span></span></div>
+<p class="small soft" style="margin-top:0">Rules ranked by how often you've missed them. Practise one, or tap it for its rule page.</p>
+<div id="weakList" class="list"></div>
+</section>
+
 <!-- PREFS -->
 <section class="view" id="v-prefs">
 <div class="bar"><button class="ghost" data-home>← Home</button><h3>Settings</h3><span></span></div>
+<div class="card"><h3>Offline and updates</h3>
+<div class="status" style="margin-top:6px"><span class="dot" id="offDot"></span><span id="offTxt">Checking…</span></div>
+<p class="small soft" id="offSub"></p>
+<button id="checkUpd" style="margin-top:6px">Check for update</button></div>
 <div class="card"><h3>Manual on this device</h3><p class="soft small" id="manTxt"></p>
 <div class="row" style="margin-top:10px"><label class="pri" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer">Load manual PDF<input type="file" id="manFile" accept="application/pdf,.pdf" hidden></label><button id="manDel">Remove</button></div>
 <p class="small soft">Download the manual from <a href="https://ftc-resources.firstinspires.org/ftc/game/manual?fid=691db5cc-fbdd-4e50-8599-84d04d980fd8">the official link</a> into Files, then load it here once. It stays on this device only and is used for "Show in manual".</p></div>
@@ -232,7 +248,7 @@ const pick=a=>a[Math.random()*a.length|0];
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const DAY=864e5,MANUAL="https://ftc-resources.firstinspires.org/ftc/game/manual?fid=691db5cc-fbdd-4e50-8599-84d04d980fd8";
 const PACE={off:0,relaxed:1.5,normal:1,match:.75};
-const ANS={mc:5,two:4,type:7,yn:3,meaning:5,qbox:8};
+const ANS={mc:5,two:4,type:7,yn:3,meaning:5,qbox:8,pen:9};
 
 let R=[],RM={},SEC=[],TW=[],Q=[],QB=[];
 const on=id=>!S.meta.gonly||String(id).startsWith("G");
@@ -287,7 +303,7 @@ S.meta.streak=S.meta.last===ys?S.meta.streak+1:1;S.meta.last=t;touch("meta")}
 function record(q,fmt,ok,sure,fast){
 const id=keyOf(q),r=rs(id);r.seen=true;
 if(!S.meta.seen.includes(q.id)){S.meta.seen.push(q.id);touch("meta")}
-if(fmt==="meaning"||fmt==="qbox"){touch(id);return}
+if(fmt==="meaning"||fmt==="qbox"||fmt==="pen"){touch(id);return}
 const stepOfFmt={mc:1,two:2,type:3,yn:4}[fmt]||1;
 if(ok){
 if(r.mk&&sure){r.miss=Math.max(0,r.miss-1);if(!r.miss)r.mk=false}
@@ -325,9 +341,9 @@ if(fmt==="twins")pool=pool.filter(q=>q.answer!=="NONE");
 const unseen=pool.filter(q=>!sess.used.has(q.id));const p=unseen.length?unseen:pool;return p.length?pick(p):null}
 
 /* ---------- views ---------- */
-const views=["home","play","results","rules","rule","prefs"];
+const views=["home","play","results","rules","rule","prefs","weak"];
 const cur=v=>$("v-"+v).classList.contains("on");
-const DEPTH={home:0,rules:1,prefs:1,play:1,results:2,rule:2};let curView=null;
+const DEPTH={home:0,rules:1,prefs:1,weak:1,play:1,results:2,rule:2};let curView=null;
 function show(v){const el=$("v-"+v),dir=curView&&curView!==v?(DEPTH[v]>=DEPTH[curView]?"fwd":"back"):"";
 views.forEach(x=>{const e=$("v-"+x);e.classList.toggle("on",x===v);e.classList.remove("fwd","back")});
 if(dir){void el.offsetWidth;el.classList.add(dir)}curView=v;scrollTo(0,0)}
@@ -337,6 +353,7 @@ if(h==="results"&&lastRes){show("results");return}
 if(h.startsWith("rule-")){const id=h.slice(5).toUpperCase();if(RM[id]){drawRule(id);show("rule");return}}
 if(h==="rules"){drawRules();show("rules");return}
 if(h==="prefs"){drawPrefs();show("prefs");return}
+if(h==="weak"){drawWeak();show("weak");return}
 drawHome();show("home")}
 addEventListener("hashchange",route);
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
@@ -356,7 +373,8 @@ const c={new:0,learning:0,drilled:0,ready:0};AR().forEach(r=>c[status(r.id)]++);
 $("cD").textContent=c.drilled+c.ready;$("cL").textContent=c.learning;$("cN").textContent=c.new;$("cM").textContent=c.ready?`⚡ ${c.ready} match-ready`:"";
 const due=AR().filter(r=>S.rules[r.id]?.dr&&S.rules[r.id].due<=Date.now()).length;
 $("dueTxt").textContent=due?`${due} due for review`:(c.learning?`${c.learning} learning`:`${Math.min(8,c.new)} new rules`);
-const mk=AR().filter(r=>S.rules[r.id]?.mk).length;$("mistTxt").textContent=mk?`${mk} to clear`:"none";$("goMist").disabled=false;
+const mk=AR().filter(r=>S.rules[r.id]?.mk).length;$("mistTxt").textContent=mk?`${mk} to clear`:"none";
+const wk=weakIds().length;$("weakTxt").textContent=wk?`${wk} rules, most-missed first`:"rules you miss most";$("goMist").disabled=false;
 $("streak").textContent=S.meta.streak?`${S.meta.streak}-day streak`:"";
 document.querySelectorAll("#pace button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===S.meta.pace));
 document.querySelectorAll("#scope button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g==="1"===!!S.meta.gonly)));
@@ -380,6 +398,9 @@ else if(mode==="quick"){const seen=AR().filter(r=>status(r.id)!=="new").map(r=>r
 else if(mode==="mist"){const ids=AR().filter(r=>S.rules[r.id]?.mk).map(r=>r.id);if(!ids.length)return;
 for(let k=0;k<3;k++)for(const id of shuf(ids))items.push({rule:id,fmt:k===0?"mc":"type"});items=spread(items).slice(0,24)}
 else if(mode==="qbox"){items=shuf(QB).map(q=>({qb:q,fmt:"qbox"}))}
+else if(mode==="call"){const pool=shuf(Q.filter(q=>q.answer!=="NONE"&&on(q.answer)&&RM[q.answer]?.v&&(q.kind==="violation"||q.kind==="trap")));
+const picked=[],used=new Set();for(const q of pool){if(used.has(q.answer))continue;used.add(q.answer);picked.push(q);if(picked.length>=8)break}
+for(const q of picked)items.push({rule:q.answer,fmt:"mc",q},{rule:q.answer,fmt:"pen",q})}
 else if(mode==="section"){const ids=AR().filter(r=>r.s===opts.sec).map(r=>r.id);for(let k=0;k<2;k++)for(const id of shuf(ids))items.push({rule:id});items=spread(items).slice(0,16)}
 else if(mode==="rule"){items=[{rule:opts.id,fmt:"mc"},{rule:opts.id,fmt:"yn"},{rule:opts.id,fmt:"type"},{rule:opts.id,fmt:"yn"}]}
 else if(mode==="list"){items=shuf(opts.ids.flatMap(id=>[{rule:id,fmt:"mc"},{rule:id,fmt:"type"}]))}
@@ -392,15 +413,18 @@ if(!sess)return;
 if(sess.i>=sess.items.length){finish();return}
 const it=sess.items[sess.i];
 const fmt=it.fmt||(sess.mode==="drill"||sess.mode==="section"?fmtForStep(rs(it.rule).st):"mc");
-let q=it.qb||chooseQ(it.rule,it.fmt==="two"&&it.group?"twins":fmt);
+let q=it.qb||it.q||chooseQ(it.rule,it.fmt==="two"&&it.group?"twins":fmt);
 if(!q){sess.i++;next();return}
 sess.used.add(q.id);
 sess.cur={it,q,fmt,answered:false,t0:0,guess:false};
 render()}
 function clearTimers(){clearInterval(tmr);tmr=null}
-const stepName={mc:"Recognise",two:"Tell the twins apart",type:"Recall",yn:"Speed",meaning:"Number → meaning",qbox:"Question Box prep"};
+const stepName={mc:"Recognise",two:"Tell the twins apart",type:"Recall",yn:"Speed",meaning:"Number → meaning",qbox:"Question Box prep",pen:"What's the call?"};
 function optionsFor(c){const{q,fmt,it}=c;
 if(fmt==="qbox")return q.opts.map((o,i)=>({v:String(i),label:o}));
+if(fmt==="pen"){const a=q.answer,v=RM[a].v,sec=RM[a].s,seen=new Set([v]),o=[];
+for(const r of shuf(AR().filter(r=>r.s===sec)).concat(shuf(AR()))){if(r.v&&!seen.has(r.v)){seen.add(r.v);o.push(r.v)}if(o.length>=3)break}
+return shuf([v,...o]).map(x=>({v:x,label:x}))}
 if(fmt==="meaning"){const id=keyOf(q),sec=RM[id].s;let others=shuf(AR().filter(r=>r.id!==id&&r.s===sec)).concat(shuf(AR().filter(r=>r.id!==id&&r.s!==sec))).slice(0,3);return shuf([RM[id],...others]).map(r=>({v:r.id,label:r.h}))}
 if(fmt==="two"){if(it.group)return shuf(it.group).map(id=>({v:id,label:id}));
 const a=q.answer==="NONE"?q.related:q.answer,tw=(TWA().find(g=>g.includes(a))||[]).filter(x=>x!==a);
@@ -418,6 +442,7 @@ if(fmt==="meaning"){head=`<div class="qlabel">What does this rule cover?</div><d
 else if(fmt==="qbox"){head=`<div class="qlabel">Question Box prep</div><div class="sit">${esc(q.text)}</div>`}
 else if(fmt==="yn"){c.ynRule=q.answer==="NONE"?q.related:(Math.random()<.5?q.answer:pick(dist(q)));
 head=`<div class="qlabel">Is this a violation of <b style="color:var(--ink)">${esc(c.ynRule)}</b>?</div><div class="sit">${esc(q.text)}</div>`}
+else if(fmt==="pen"){head=`<div class="qlabel">That's <b style="color:var(--ink)">${esc(q.answer)}</b>. What does its Violation line say?</div><div class="sit" style="font-size:15px;font-weight:600">${esc(q.text)}</div>`}
 else head=`<div class="qlabel">${fmt==="type"?"Type the rule number":q.kind==="situation"?"Which rule governs this?":"Which rule applies?"}</div><div class="sit">${esc(q.text)}</div>`;
 const pace=PACE[S.meta.pace];
 const timed=pace&&sess.mode!=="mock";
@@ -425,9 +450,9 @@ c.timed=timed;
 if(fmt==="type")body=`<div class="typed" id="typed"></div><div class="pad" id="pad">
 <button class="lt" data-k="G" aria-pressed="false">G</button><button class="lt" data-k="T" aria-pressed="false">T</button><button class="nv" data-k="NONE">No violation</button>
 ${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-k="${d}">${d}</button>`).join("")}<button data-k="del" aria-label="Delete">⌫</button><button data-k="0">0</button><button class="pri" data-k="ok">Check</button></div>`;
-else{const o=optionsFor(c);c.opts=o;const text=fmt==="meaning"||fmt==="qbox";
+else{const o=optionsFor(c);c.opts=o;const text=fmt==="meaning"||fmt==="qbox"||fmt==="pen";
 body=`<div class="opts${text?" text":""}" id="opts">${o.map((x,i)=>`<button data-v="${esc(x.v)}" class="${x.wide?"wide":""}">${esc(x.label)}</button>`).join("")}</div>`}
-const guess=sess.mode==="mock"||fmt==="meaning"||fmt==="qbox"?"":`<label class="guess"><input type="checkbox" id="guess"> I'm guessing</label>`;
+const guess=sess.mode==="mock"||fmt==="meaning"||fmt==="qbox"||fmt==="pen"?"":`<label class="guess"><input type="checkbox" id="guess"> I'm guessing</label>`;
 const timer=timed?`<div class="timer read" id="timer"><s></s></div>`:(sess.deadline?`<p class="small soft" id="mockClock"></p>`:"");
 $("qBox").innerHTML=head+timer+`<div id="ansArea">${body}${guess}</div><div id="fbArea"></div>`;
 c.typed="";c.letter="";
@@ -459,11 +484,13 @@ function answer(v,timeout=false){const c=sess.cur;if(!c||c.answered)return;c.ans
 const{q,fmt}=c;let ok,right;
 if(fmt==="qbox"){right=String(q.correct);ok=v===right}
 else if(fmt==="meaning"){right=keyOf(q);ok=v===right}
+else if(fmt==="pen"){right=RM[q.answer].v;ok=v===right}
 else if(fmt==="yn"){const isV=q.answer!=="NONE"&&q.answer===c.ynRule;right=isV?"yes":"no";ok=v===right}
 else{right=q.answer;ok=v===right}
 const first=!S.meta.seen.includes(q.id),sure=!($("guess")?.checked),fast=c.timed&&!timeout;
 sess.res.push({q,fmt,ok,v,timeout,rule:it2rule(c)});
 if(sess.mode!=="mock"&&fmt!=="qbox")record(q,fmt,ok,sure,fast);
+if(sess.mode==="call"&&fmt==="mc"&&!ok){sess.res[sess.res.length-1].callMiss=true}
 if(sess.mode==="mock"&&!ok){const r=rs(keyOf(q));r.mk=true;r.miss=3;touch(keyOf(q))}
 if(!ok&&(sess.mode==="drill"||sess.mode==="section")&&sess.items.length<30){const pos=Math.min(sess.items.length,sess.i+3+(Math.random()*3|0));sess.items.splice(pos,0,{rule:c.it.rule})}
 if(sess.mode==="mock"){sess.i++;next();return}
@@ -475,12 +502,13 @@ function feedback(c,ok,v,right,timeout,firstTime){const{q,fmt}=c;const id=fmt===
 let big,sub="";
 if(fmt==="qbox"){big=ok?"Correct":"Not quite";sub=`Answer: ${esc(q.opts[q.correct])}`}
 else if(fmt==="meaning"){big=ok?"Correct":"Not quite";sub=`${esc(id)} · ${esc(ru.h)}`}
+else if(fmt==="pen"){big=ok?"Correct":"Not quite";sub=`${esc(id)} · Violation line`}
 else if(fmt==="yn"){big=ok?"Correct":"Not quite";sub=q.answer==="NONE"?`No violation. It looks like ${esc(q.related)}, but the manual says it isn't.`:(right==="yes"?`Yes: ${esc(q.answer)}`:`No: this is ${esc(q.answer)}, not ${esc(c.ynRule)}`)}
 else{big=q.answer==="NONE"?"No violation":esc(q.answer);sub=q.answer==="NONE"?`Looks like ${esc(q.related)} · ${esc(RM[q.related]?.h)}`:esc(ru?.h);if(!ok)sub+=` <span class="soft">· you said ${timeout?"nothing (time's up)":v==="NONE"?"No violation":esc(v)}</span>`}
-const tags=[];if(q.basis==="note")tags.push(`<span class="tag note">Manual's note · guidance, not rule</span>`);else if(fmt!=="meaning")tags.push(`<span class="tag">Rule text</span>`);
-if(q.refcall)tags.push(`<span class="tag ref">Referee's call</span>`);
-if(firstTime&&fmt!=="meaning")tags.push(`<span class="tag new">New to you · flag it if anything looks off</span>`);
-const expl=fmt==="meaning"?esc(ru.m):esc(q.explain);
+const tags=[];if(fmt==="pen")tags.push(`<span class="tag">Rule text</span>`);else if(q.basis==="note")tags.push(`<span class="tag note">Manual's note · guidance, not rule</span>`);else if(fmt!=="meaning")tags.push(`<span class="tag">Rule text</span>`);
+if(q.refcall&&fmt!=="pen")tags.push(`<span class="tag ref">Referee's call</span>`);
+if(firstTime&&fmt!=="meaning"&&fmt!=="pen")tags.push(`<span class="tag new">New to you · flag it if anything looks off</span>`);
+const expl=fmt==="meaning"?esc(ru.m):fmt==="pen"?`<b>${esc(ru.v)}</b><br><span class="soft small">Which level applies in a real MATCH depends on the situation and the REFEREE, for example whether the action is STRATEGIC or REPEATED.</span>`:esc(q.explain);
 $("fbArea").innerHTML=`<div class="fb ${ok?"ok":"no"}" role="status"><div class="big">${ok?"✓ ":"✕ "}${big}</div><p style="font-weight:700">${sub}</p>${timeout?`<p class="soft small">Time's up.</p>`:""}<p>${expl}</p><div class="tags">${tags.join("")}</div>
 <div class="fbact">${id&&RM[id]?`<button class="small" id="fbRule">Rule page ${esc(id)}</button>`:""}<button class="small ghost" id="fbFlag">⚑ I think this is wrong</button></div></div>
 <button class="pri next" id="nextBtn">Next</button>`;
@@ -504,13 +532,13 @@ ${n<total?`<p class="soft small" style="text-align:center">${total-n} unanswered
 else html=`<div class="big-score">${ok} / ${n}</div><p class="soft" style="text-align:center">${s.mode==="qbox"?"Question Box prep":"correct this session"}</p>`;
 const wrong=s.res.filter(r=>!r.ok);
 if(wrong.length){html+=`<h3 style="margin:18px 0 8px">Your mistakes</h3><div class="list">${wrong.map(r=>{const q=r.q,id=r.fmt==="qbox"?"":keyOf(q);
-return `<div class="mist"><b>${r.fmt==="qbox"?esc(q.opts[q.correct]):q.answer==="NONE"?"No violation ("+esc(q.related)+")":esc(q.answer)+" · "+esc(RM[q.answer]?.h)}</b><p class="small">${esc(q.text)}</p><p class="small soft">${esc(q.explain)}</p></div>`}).join("")}</div>`;
+return `<div class="mist"><b>${r.fmt==="pen"?"Penalty for "+esc(q.answer)+": "+esc(RM[q.answer]?.v):r.fmt==="qbox"?esc(q.opts[q.correct]):q.answer==="NONE"?"No violation ("+esc(q.related)+")":esc(q.answer)+" · "+esc(RM[q.answer]?.h)}</b><p class="small">${esc(q.text)}</p><p class="small soft">${esc(q.explain)}</p></div>`}).join("")}</div>`;
 const ids=[...new Set(wrong.filter(r=>r.fmt!=="qbox").map(r=>keyOf(r.q)))];
 if(ids.length)html+=`<button class="pri next" id="practWrong">Practise these ${ids.length}</button>`;
 lastRes={html,ids}}else lastRes={html,ids:[]};
 if(!wrong.length)html+=`<p style="text-align:center;font-weight:800">No mistakes.</p>`;
 lastRes.html=html;
-$("resTitle").textContent={drill:"Today's drill",mock:"Mock exam",twins:"Twins",quick:"Quick 5",mist:"Mistakes",qbox:"Question Box prep",section:"Section drill",rule:"Rule practice",list:"Practice"}[s.mode];
+$("resTitle").textContent={drill:"Today's drill",mock:"Mock exam",twins:"Twins",quick:"Quick 5",mist:"Mistakes",call:"What's the call?",qbox:"Question Box prep",section:"Section drill",rule:"Rule practice",list:"Practice"}[s.mode];
 $("resBox").innerHTML=html+`<button class="next" id="resHome2">Back to home</button>`;
 $("practWrong")?.addEventListener("click",()=>start("list",{ids:lastRes.ids}));
 countUp(document.querySelector("#resBox .big-score"));
@@ -524,6 +552,12 @@ $("goTwins").addEventListener("click",()=>start("twins"));
 $("goQuick").addEventListener("click",()=>start("quick"));
 $("goMist").addEventListener("click",()=>{if(!AR().some(r=>S.rules[r.id]?.mk)){$("mistTxt").textContent="none yet: wrong answers land here";return}start("mist")});
 $("goQbox").addEventListener("click",()=>start("qbox"));
+$("goCall").addEventListener("click",()=>start("call"));
+$("goWeak").addEventListener("click",()=>go("weak"));
+const weakIds=()=>AR().filter(r=>(S.rules[r.id]?.wrong||0)>0).sort((a,b)=>(S.rules[b.id].wrong-S.rules[a.id].wrong)||a.id.localeCompare(b.id));
+function drawWeak(){const w=weakIds();
+$("weakList").innerHTML=w.length?w.map(r=>{const st=status(r.id);return `<div class="weak"><b>${r.id}</b><button class="ghost" data-rule="${r.id}" style="text-align:left;padding:0;min-height:44px;font-weight:600"><span class="h">${esc(r.h)}</span><br><span class="small soft">missed ${S.rules[r.id].wrong}× · ${stLabel[st]}</span></button><button class="small" data-pr="${r.id}">Practise</button></div>`}).join(""):`<div class="card"><h3>No weak spots yet</h3><p class="small soft">Rules you answer wrong show up here, most-missed first.</p></div>`}
+$("weakList").addEventListener("click",e=>{const p=e.target.closest("[data-pr]");if(p){start("rule",{id:p.dataset.pr});return}const r=e.target.closest("[data-rule]");if(r){returnTo="weak";go("rule-"+r.dataset.rule.toLowerCase())}});
 $("goRules").addEventListener("click",()=>go("rules"));
 $("goPrefs").addEventListener("click",()=>go("prefs"));
 
@@ -542,7 +576,7 @@ $("search").addEventListener("input",drawRules);
 $("ruleList").addEventListener("click",e=>{const s=e.target.closest("[data-sec]");if(s){start("section",{sec:s.dataset.sec});return}const b=e.target.closest("[data-id]");if(b){returnTo="rules";go("rule-"+b.dataset.id.toLowerCase())}});
 function drawRule(id){const r=RM[id],s=SEC.find(x=>x.k===r.s),st=S.rules[id],stt=status(id);
 $("rpSec").textContent=s.t;
-$("rpBack").textContent=returnTo==="play"&&sess?"← Back to question":returnTo==="home"?"← Home":"← Rules";
+$("rpBack").textContent=returnTo==="play"&&sess?"← Back to question":returnTo==="home"?"← Home":returnTo==="weak"?"← Weak spots":"← Rules";
 const nq=qsFor(id).length;
 $("rpBox").innerHTML=`<div class="rp-num">${id}</div><h2 style="margin-top:4px">${esc(r.h)}</h2>
 <div class="row small" style="margin-top:8px"><span class="st ${stt==="drilled"||stt==="ready"?"d":""}">${stLabel[stt]}</span><span class="soft">Manual page ${r.p} · ${nq} practice questions${st?.wrong?` · missed ${st.wrong}×`:""}</span></div>
@@ -599,7 +633,25 @@ const pp=document.createElement("p");pp.className="small soft";pp.textContent=`F
 catch(e){wrap.innerHTML=`<p class="small soft">Couldn't draw this page. Open the manual PDF and go to page ${RM[id].p}.</p>`}}
 
 /* ---------- prefs ---------- */
-async function drawPrefs(){const has=await idbGet("manual").catch(()=>null);
+async function offlineStatus(){const dot=$("offDot"),t=$("offTxt"),sub=$("offSub"),btn=$("checkUpd");
+if(window.claude?.use){dot.className="dot";t.textContent="Offline mode isn't available inside Claude";sub.textContent="The GitHub Pages version installs on your Home Screen and works without internet.";btn.hidden=true;return}
+if(!("serviceWorker" in navigator)){dot.className="dot";t.textContent="This browser can't save the app for offline use";sub.textContent="";btn.hidden=true;return}
+const reg=await navigator.serviceWorker.getRegistration().catch(()=>null),keys=await caches.keys().catch(()=>[]),v=keys.find(k=>k.startsWith("biobuzz-"));
+const ver=v?v.replace("biobuzz-",""):"?";
+if(reg?.active&&v){dot.className="dot ok";t.textContent=`Ready offline · version ${ver}`;sub.textContent="The app and all questions are saved on this device. Your loaded manual is saved separately below."}
+else{dot.className="dot";t.textContent="Not saved for offline use yet";sub.textContent="Open the app once with internet and wait a few seconds."}
+return{reg,ver}}
+$("checkUpd").addEventListener("click",async()=>{const b=$("checkUpd"),sub=$("offSub");
+if(!navigator.onLine){sub.textContent="You're offline. Connect to the internet and try again.";return}
+b.disabled=true;b.textContent="Checking…";
+try{const reg=await navigator.serviceWorker.getRegistration();if(!reg){location.reload();return}
+const before=(await caches.keys()).find(k=>k.startsWith("biobuzz-"));await reg.update();
+const nw=reg.installing||reg.waiting;
+if(nw){sub.textContent="Downloading the new version…";nw.addEventListener("statechange",()=>{if(nw.state==="activated")location.reload()});setTimeout(()=>location.reload(),8000);return}
+sub.textContent=`You have the newest version (${(before||"").replace("biobuzz-","")}). Questions and pages always load fresh when you're online.`}
+catch(e){sub.textContent="Couldn't check right now. Try again in a moment."}
+b.disabled=false;b.textContent="Check for update"});
+async function drawPrefs(){offlineStatus();const has=await idbGet("manual").catch(()=>null);
 $("manTxt").textContent=has?`Loaded (${(has.byteLength/1048576).toFixed(1)} MB). "Show in manual" works on rule pages.`:"Not loaded on this device yet.";
 $("flagList").innerHTML=S.flags.length?S.flags.map(f=>`<div class="flag"><b>${esc(f.ans)}</b> · ${esc(f.d)}<p>${esc(f.text)}</p><p class="soft">Your note: ${esc(f.note||"(none)")}</p><button class="small ghost" data-del="${esc(f.id)}">Delete</button></div>`).join(""):`<p class="small soft">No flags yet. Use "I think this is wrong" on any answer.</p>`}
 $("manFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;$("manTxt").textContent="Saving…";

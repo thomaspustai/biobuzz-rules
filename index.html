@@ -114,6 +114,24 @@ textarea{width:100%;min-height:100px;border-radius:12px;border:2px solid var(--l
 .flag{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
 .flag p{margin:4px 0 0}
 .ld{padding:60px 0;text-align:center;color:var(--soft);font-weight:700}
+/* motion: light, transforms and opacity only */
+@keyframes inR{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.view.fwd{animation:inR .24s ease-out}.view.back{animation:inL .24s ease-out}
+.sit{animation:rise .22s ease-out}#ansArea{animation:rise .26s ease-out}
+.fb{animation:rise .25s ease-out}
+button{transition:transform .1s ease-out,background-color .15s,border-color .15s,color .15s}
+button:active:not(:disabled){transform:scale(.98)}
+.opts button.right{animation:pop .28s ease-out}.opts button.wrong{animation:shake .28s ease-out}
+#hive polygon.pulse{transform-box:fill-box;transform-origin:center;animation:pulse .3s ease-out .15s both}
+#hive text.boltin{animation:fadein .3s ease-out .3s both}
+.br i s{transform-origin:left;animation:grow .5s ease-out both}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -309,7 +327,10 @@ const unseen=pool.filter(q=>!sess.used.has(q.id));const p=unseen.length?unseen:p
 /* ---------- views ---------- */
 const views=["home","play","results","rules","rule","prefs"];
 const cur=v=>$("v-"+v).classList.contains("on");
-function show(v){views.forEach(x=>$("v-"+x).classList.toggle("on",x===v));scrollTo(0,0)}
+const DEPTH={home:0,rules:1,prefs:1,play:1,results:2,rule:2};let curView=null;
+function show(v){const el=$("v-"+v),dir=curView&&curView!==v?(DEPTH[v]>=DEPTH[curView]?"fwd":"back"):"";
+views.forEach(x=>{const e=$("v-"+x);e.classList.toggle("on",x===v);e.classList.remove("fwd","back")});
+if(dir){void el.offsetWidth;el.classList.add(dir)}curView=v;scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);
 if(h==="play"&&sess){show("play");return}
 if(h==="results"&&lastRes){show("results");return}
@@ -323,12 +344,13 @@ document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",(
 
 /* ---------- home ---------- */
 function drawHive(){const svg=$("hive"),W=svg.clientWidth||340,RR=AR(),n=RR.length,cols=W<360?9:11,r=W/(cols*Math.sqrt(3)+Math.sqrt(3)/2)/1.0,w=r*Math.sqrt(3),rows=Math.ceil(n/cols),H=rows*r*1.5+r*.6;
-svg.setAttribute("viewBox",`0 0 ${W} ${H}`);let o="";
+svg.setAttribute("viewBox",`0 0 ${W} ${H}`);let o="";const prev=hiveSeen,now={};
 RR.forEach((ru,i)=>{const row=i/cols|0,c=i%cols,cx=w/2+c*w+(row%2?w/2:0),cy=r+row*r*1.5;let p="";
 for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);p+=(cx+r*.9*Math.cos(a)).toFixed(1)+","+(cy+r*.9*Math.sin(a)).toFixed(1)+" "}
-const s=status(ru.id),fill=s==="new"?"none":s==="learning"?"#fff3c4":"#2a1a06";
-o+=`<g data-id="${ru.id}"><title>${ru.id} · ${esc(ru.h)}</title><polygon points="${p}" fill="${fill}" stroke="#2a1a06" stroke-width="1.5" stroke-opacity="${s==="new"?.45:1}"/>${s==="ready"?`<text x="${cx}" y="${cy+r*.35}" text-anchor="middle" font-size="${r}" fill="#ffc627">⚡</text>`:""}</g>`});
-svg.innerHTML=o}
+const s=status(ru.id),fill=s==="new"?"none":s==="learning"?"#fff3c4":"#2a1a06";now[ru.id]=s;const fresh=prev&&prev[ru.id]!==s&&(s==="drilled"||s==="ready")&&prev[ru.id]!=="ready",bolt=prev&&s==="ready"&&prev[ru.id]!=="ready";
+o+=`<g data-id="${ru.id}"><title>${ru.id} · ${esc(ru.h)}</title><polygon class="${fresh?"pulse":""}" points="${p}" fill="${fill}" stroke="#2a1a06" stroke-width="1.5" stroke-opacity="${s==="new"?.45:1}"/>${s==="ready"?`<text x="${cx}" y="${cy+r*.35}" text-anchor="middle" font-size="${r}" fill="#ffc627" class="${bolt?"boltin":""}">⚡</text>`:""}</g>`});
+svg.innerHTML=o;hiveSeen=now}
+let hiveSeen=null;
 function drawHome(){
 const c={new:0,learning:0,drilled:0,ready:0};AR().forEach(r=>c[status(r.id)]++);
 $("cD").textContent=c.drilled+c.ready;$("cL").textContent=c.learning;$("cN").textContent=c.new;$("cM").textContent=c.ready?`⚡ ${c.ready} match-ready`:"";
@@ -467,6 +489,9 @@ $("fbFlag").addEventListener("click",()=>openFlag(q,fmt));
 $("nextBtn").addEventListener("click",()=>{sess.i++;next()});
 $("nextBtn").focus({preventScroll:true});$("fbArea").scrollIntoView({block:"nearest"})}
 let returnTo=null;
+function countUp(el){if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const m=el.textContent.match(/^(\d+) \/ (\d+)$/);if(!m)return;
+const end=+m[1],tot=m[2],t0=performance.now(),dur=Math.min(700,200+end*25);el.textContent=`0 / ${tot}`;
+const f=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(end*(1-(1-k)**3));el.textContent=`${v} / ${tot}`;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function finish(){clearTimers();const s=sess;sess=null;
 const ok=s.res.filter(r=>r.ok).length,n=s.res.length;
 let html="";
@@ -488,6 +513,7 @@ lastRes.html=html;
 $("resTitle").textContent={drill:"Today's drill",mock:"Mock exam",twins:"Twins",quick:"Quick 5",mist:"Mistakes",qbox:"Question Box prep",section:"Section drill",rule:"Rule practice",list:"Practice"}[s.mode];
 $("resBox").innerHTML=html+`<button class="next" id="resHome2">Back to home</button>`;
 $("practWrong")?.addEventListener("click",()=>start("list",{ids:lastRes.ids}));
+countUp(document.querySelector("#resBox .big-score"));
 $("resHome2").addEventListener("click",()=>go("home"));
 go("results")}
 $("quit").addEventListener("click",()=>{clearTimers();if(sess&&sess.res.length&&sess.mode!=="mock")finish();else{sess=null;go("home")}});

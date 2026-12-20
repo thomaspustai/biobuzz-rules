@@ -46,7 +46,7 @@
 },
 {
 "kind": "trap",
-"text": "During the 8-second transition between AUTO and TELEOP, a team member who is not on the DRIVE TEAM steps into the FIELD to grab a ROBOT SIGN that fell off.",
+"text": "During the 8-second transition between AUTO and TELEOP, a team member who is not on the DRIVE TEAM steps into the FIELD to take a close-up photo of their ROBOT.",
 "answer": "G101",
 "related": null,
 "distractors": [
@@ -144,7 +144,7 @@
 "G304",
 "G425"
 ],
-"explain": "The G102 orange box says moving the FIELD perimeter out of position counts as a G102.C violation, since the wall does not return to its original shape without human help.",
+"explain": "The G102 orange box says moving the FIELD perimeter out of position is considered a violation of G102.C (manipulating an ARENA element so it does not return to its original shape without human help).",
 "basis": "note",
 "refcall": false,
 "id": "G102-3"
@@ -189,7 +189,7 @@
 "G425",
 "G101"
 ],
-"explain": "The G102 orange box says DRIVE TEAM members 'may brace the FIELD perimeter at any point during the MATCH'. Only moving it out of position is a violation. This is note wording. Caveat: G425.D bars DRIVE TEAM members from contacting a FIELD element after the start, and the manual doesn't say whether the perimeter counts as one; the bracing allowance is a note, so this is ultimately the referee's call.",
+"explain": "The G102 orange box says DRIVE TEAM members 'may brace the FIELD perimeter at any point during the MATCH'; only moving it out of position is a violation. This is note wording. Caution: G425.D bars DRIVE TEAM members from contacting a FIELD element, and the manual does not say whether the perimeter counts as one, so the final word is the REFEREE's.",
 "basis": "note",
 "refcall": true,
 "id": "G102-6"
@@ -360,21 +360,6 @@
 "id": "G202-6"
 },
 {
-"kind": "noviolation",
-"text": "An ALLIANCE agrees that one ROBOT will play only defense all MATCH and never score, because they think that gives them the best chance to win.",
-"answer": "NONE",
-"related": "G202",
-"distractors": [
-"G202",
-"G204",
-"G411"
-],
-"explain": "The G202 orange box says the rules are not meant to stop an ALLIANCE that intends to play and follow the rules from using 'specific and potentially unconventional roles'. This is note wording. The manual frames this as intent ('not intended to prevent'), so treat it as the referee's call, not a guarantee.",
-"basis": "note",
-"refcall": true,
-"id": "G202-7"
-},
-{
 "kind": "violation",
 "text": "A team whose ROBOT passed inspection sends nobody to the ARENA for its Qualification MATCH 12.",
 "answer": "G203",
@@ -526,7 +511,7 @@
 },
 {
 "kind": "violation",
-"text": "Before any HIVE TIP, a DRIVE TEAM enters all its NECTAR at 1:30 left, judging the points worth a MINOR FOUL per NECTAR. Besides G426, which rule makes this egregious?",
+"text": "Before any HIVE TIP, with 1:30 left, a DRIVE TEAM enters all its NECTAR at once, deciding the points are worth more than the MINOR FOUL per NECTAR. Besides G426, which rule makes this egregious?",
 "answer": "G205",
 "related": null,
 "distractors": [
@@ -534,7 +519,7 @@
 "G201",
 "G427"
 ],
-"explain": "G205 says deliberately breaking a rule because the benefit outweighs the penalty is egregious, especially repeated violations with no escalation path. The Head REFEREE may give a YELLOW or RED CARD.",
+"explain": "G205 says deliberately breaking a rule because the benefit outweighs the penalty is egregious, for example multiple violations with no escalation path. The Head REFEREE may give a YELLOW or RED CARD.",
 "basis": "rule",
 "refcall": true,
 "id": "G205-1"
@@ -781,7 +766,7 @@
 },
 {
 "kind": "violation",
-"text": "For most of the MATCH, a DRIVE COACH holds up a team flag on a pole reaching about 7 ft above the TILES.",
+"text": "For most of the MATCH, a DRIVE COACH holds up a team flag on a pole reaching about 213 cm (7 ft) above the TILES.",
 "answer": "G302",
 "related": null,
 "distractors": [
@@ -789,7 +774,7 @@
 "G422",
 "G423"
 ],
-"explain": "G302.B says equipment brought for a MATCH may not extend more than 6 ft. 6 in. above the TILES. Only MOMENTARY extensions are excepted.",
+"explain": "G302.B says equipment brought for a MATCH may not extend more than about 198 cm (6 ft 6 in) above the TILES. Only MOMENTARY extensions are excepted.",
 "basis": "rule",
 "refcall": false,
 "id": "G302-1"
@@ -901,7 +886,7 @@
 },
 {
 "kind": "noviolation",
-"text": "A very tall DRIVER wears an ordinary baseball cap whose top is more than 6 ft. 6 in. above the TILES.",
+"text": "A very tall DRIVER wears an ordinary baseball cap whose top is more than about 198 cm (6 ft 6 in) above the TILES.",
 "answer": "NONE",
 "related": "G302",
 "distractors": [
@@ -909,14 +894,14 @@
 "G422",
 "G414"
 ],
-"explain": "G302's rule text exempts people wearing reasonable decorative apparel 'such as hats, headbands' from the 6 ft. 6 in. limit.",
+"explain": "G302's rule text exempts people wearing reasonable decorative apparel 'such as hats, headbands' from the about 198 cm (6 ft 6 in) height limit.",
 "basis": "rule",
 "refcall": false,
 "id": "G302-9"
 },
 {
 "kind": "noviolation",
-"text": "To celebrate, a DRIVE COACH thrusts a small sign above 6 ft. 6 in. for about a second, then lowers it.",
+"text": "To celebrate, a DRIVE COACH raises a small sign higher than about 198 cm (6 ft 6 in) above the TILES for about a second, then lowers it.",
 "answer": "NONE",
 "related": "G302",
 "distractors": [
@@ -924,7 +909,7 @@
 "G202",
 "G422"
 ],
-"explain": "G302's rule text exempts MOMENTARY extensions above 6 ft. 6 in. from G302.B.",
+"explain": "G302's rule text exempts MOMENTARY extensions above about 198 cm (6 ft 6 in) from the G302.B height limit.",
 "basis": "rule",
 "refcall": false,
 "id": "G302-10"
@@ -1516,7 +1501,7 @@
 },
 {
 "kind": "violation",
-"text": "In the gap between AUTO and TELEOP, a DRIVER taps the gamepad and the ROBOT creeps forward a few inches.",
+"text": "In the gap between AUTO and TELEOP, a DRIVER taps the gamepad and the ROBOT creeps forward about 5 cm (2 in).",
 "answer": "G403",
 "related": null,
 "distractors": [
@@ -1576,7 +1561,7 @@
 },
 {
 "kind": "noviolation",
-"text": "AUTO ends while a ROBOT is driving, and it coasts a few inches to a stop at the start of the transition period.",
+"text": "AUTO ends while a ROBOT is driving, and it coasts about 10 cm (4 in) to a stop at the start of the transition period.",
 "answer": "NONE",
 "related": "G403",
 "distractors": [
@@ -1989,7 +1974,7 @@
 "G411",
 "G409"
 ],
-"explain": "For that moment the ROBOT CONTROLLED 5, which is more than 4. The note says a quick reversal like this is likely not STRATEGIC, so it would likely be a VERBAL WARNING rather than a MAJOR FOUL.",
+"explain": "For that moment the ROBOT CONTROLLED 5, which is more than 4. The note says a quick reversal like this is likely not STRATEGIC, so it would likely be a VERBAL WARNING rather than a MAJOR FOUL and YELLOW CARD.",
 "basis": "rule",
 "refcall": true,
 "id": "G407-6"
@@ -2424,7 +2409,7 @@
 "G405",
 "G102"
 ],
-"explain": "G412.A forbids a ROBOT from contacting a human who is outside the FIELD. The penalty is DISABLED and a VERBAL WARNING (YELLOW CARD for later violations at the event).",
+"explain": "G412.A forbids a ROBOT from contacting a human who is outside the FIELD. The penalty is DISABLED and VERBAL WARNING (DISABLED and YELLOW CARD per MATCH if there are later violations during the event).",
 "basis": "rule",
 "refcall": false,
 "id": "G412-1"
@@ -2446,7 +2431,7 @@
 },
 {
 "kind": "trap",
-"text": "Touching a DRIVER STATION stand is fine, but this time the ROBOT's extended lift hits the stand so hard that it topples over.",
+"text": "A ROBOT's extended lift reaches outside the FIELD and hits a DRIVER STATION stand so hard that the stand topples over.",
 "answer": "G412",
 "related": null,
 "distractors": [
@@ -2454,7 +2439,7 @@
 "G425",
 "G102"
 ],
-"explain": "Contact with a DRIVER STATION stand is allowed, but the G412 orange box names knocking a DRIVER STATION stand over as an example violation.",
+"explain": "Simply touching a DRIVER STATION stand is not a G412 violation, but the G412 orange box names knocking over a DRIVER STATION stand as an example violation.",
 "basis": "note",
 "refcall": false,
 "id": "G412-3"
@@ -2484,7 +2469,7 @@
 "G406",
 "G415"
 ],
-"explain": "\"Wildly flailing outside the FIELD\" is an example violation in the G412 orange box. How wild counts as wild is up to the REFEREE.",
+"explain": "\"Wildly flailing outside the FIELD\" is an example violation in the G412 orange box. Whether the motion is wild enough is the REFEREE's judgement.",
 "basis": "note",
 "refcall": true,
 "id": "G412-5"
@@ -2521,7 +2506,7 @@
 },
 {
 "kind": "noviolation",
-"text": "A ROBOT's extension leans on the top of the FIELD wall perimeter on its outside face, touching nothing else.",
+"text": "A ROBOT's extension reaches over the FIELD wall and rests against the outside face of the wall, touching nothing else.",
 "answer": "NONE",
 "related": "G412",
 "distractors": [
@@ -2791,7 +2776,7 @@
 },
 {
 "kind": "violation",
-"text": "To reach high during TELEOP, a ROBOT's lift raises its frame well past the R105 expansion height limit.",
+"text": "To reach high during TELEOP, a ROBOT's lift raises its frame well past the R105 height limit of 73.65 cm (29 in) above the FIELD surface.",
 "answer": "G416",
 "related": null,
 "distractors": [
@@ -2889,8 +2874,8 @@
 "G418",
 "G415"
 ],
-"explain": "Contact with the HIVE that causes or could cause a TIP is a violation. The G417 note lists high-speed ramming of the frame as likely STRATEGIC (MAJOR FOUL and YELLOW CARD).",
-"basis": "note",
+"explain": "Setting the HIVE rocking manipulates its motion, which G417 allows only by LAUNCHING SCORING ELEMENTS into an upward-facing CELL. The note lists high-speed ramming of the HIVE frame as likely STRATEGIC (MAJOR FOUL and YELLOW CARD per MATCH).",
+"basis": "rule",
 "refcall": true,
 "id": "G417-2"
 },
@@ -2949,7 +2934,7 @@
 "G409",
 "G407"
 ],
-"explain": "G417 allows HIVE motion only by LAUNCHING into an upward-facing CELL, and setting a held POLLEN in place is not LAUNCHING. The ROBOT also touches the HIVE through a CONTROLLED SCORING ELEMENT, which the G417 note specifically flags.",
+"explain": "G417 allows HIVE motion only by LAUNCHING into an upward-facing CELL, and setting a held POLLEN in place is not LAUNCHING. The G417 note also lists contacting a HIVE through a CONTROLLED SCORING ELEMENT as likely STRATEGIC.",
 "basis": "rule",
 "refcall": false,
 "id": "G417-6"
@@ -2964,7 +2949,7 @@
 "G415",
 "G410"
 ],
-"explain": "POLLEN may only be removed from the bottom of a FLOWER (G418.B). VERBAL WARNING, or a MAJOR FOUL and YELLOW CARD if STRATEGIC.",
+"explain": "POLLEN may only be removed from the bottom of a FLOWER (G418.B). VERBAL WARNING, or a MAJOR FOUL and YELLOW CARD per MATCH if STRATEGIC.",
 "basis": "rule",
 "refcall": false,
 "id": "G418-1"
@@ -3114,7 +3099,7 @@
 "G421",
 "G406"
 ],
-"explain": "Damaging an opponent ROBOT breaks G419. The note lists high-speed ramming or REPEATED smashing that causes damage as likely STRATEGIC (MAJOR FOUL and YELLOW CARD).",
+"explain": "Damaging an opponent ROBOT breaks G419. The note lists high-speed ramming or REPEATED smashing that causes damage as likely STRATEGIC (MAJOR FOUL and YELLOW CARD per instance).",
 "basis": "rule",
 "refcall": true,
 "id": "G419-1"
@@ -3196,7 +3181,7 @@
 },
 {
 "kind": "violation",
-"text": "Red's arm gets caught inside Blue's CHASSIS frame, and the two ROBOTS stay locked together for about 12 seconds without damage.",
+"text": "Red's arm gets caught inside Blue's CHASSIS frame, and the two ROBOTS stay locked together, dragging each other around, for about 12 seconds without damage.",
 "answer": "G420",
 "related": null,
 "distractors": [
@@ -3204,7 +3189,7 @@
 "G415",
 "G417"
 ],
-"explain": "Entangling an opponent breaks G420. If STRATEGIC and CONTINUOUS (more than about 10 seconds), the penalty is a MAJOR FOUL and RED CARD. Because the ROBOTS are entangled rather than one holding the other in place, G420 is the rule; G419 and G420 are mutually exclusive for one interaction.",
+"explain": "Entangling an opponent ROBOT breaks G420. If it is STRATEGIC and CONTINUOUS (more than about 10 seconds), the penalty rises to a MAJOR FOUL and RED CARD per instance.",
 "basis": "rule",
 "refcall": false,
 "id": "G420-2"
@@ -3249,7 +3234,7 @@
 "G421",
 "G204"
 ],
-"explain": "Tipping an opponent falls under G420. The note says a single hit like this, as perceived by the REFEREE, is not a STRATEGIC violation, which only removes the STRATEGIC penalty tier.",
+"explain": "Tipping an opponent falls under G420. The note says a single hit like this, as perceived by the REFEREE, is not a STRATEGIC violation; that removes only the STRATEGIC penalty tiers, so the basic VERBAL WARNING can still apply.",
 "basis": "rule",
 "refcall": true,
 "id": "G420-5"
@@ -3301,7 +3286,7 @@
 },
 {
 "kind": "trap",
-"text": "Red PINS Blue for 2 seconds, backs off about 1 ft. for a moment, then PINS Blue again for 2 more seconds.",
+"text": "Red PINS Blue for 2 seconds, backs off about 30 cm (1 ft) for a moment, then PINS Blue again for 2 more seconds.",
 "answer": "G421",
 "related": null,
 "distractors": [
@@ -3309,14 +3294,14 @@
 "G419",
 "G411"
 ],
-"explain": "The count ends only after the ROBOTS are 2 ft. apart for more than 3 seconds. At 1 ft. the count never paused, so 4 seconds of PIN break G421.",
+"explain": "The count ends only after the ROBOTS are 61 cm (2 ft) apart for more than 3 seconds, and it pauses only once they are 61 cm (2 ft) apart. At 30 cm (1 ft) the count never paused, so it kept running and passed 3 seconds, which breaks G421.",
 "basis": "rule",
 "refcall": false,
 "id": "G421-3"
 },
 {
 "kind": "trap",
-"text": "Red PINS Blue for 2 seconds, backs 3 ft. away for 2 seconds, then returns and PINS Blue for another 2 seconds.",
+"text": "Red PINS Blue for 2 seconds, backs about 91 cm (3 ft) away for 2 seconds, then returns and PINS Blue for another 2 seconds.",
 "answer": "G421",
 "related": null,
 "distractors": [
@@ -3324,14 +3309,14 @@
 "G411",
 "G419"
 ],
-"explain": "At 2 ft. apart the count only pauses. It ends after more than 3 seconds apart, so it resumes when Red returns. The PIN reaches 4 seconds, which breaks G421.",
+"explain": "At 61 cm (2 ft) apart the count only pauses. It ends after more than 3 seconds apart, so it resumes when Red returns. The PIN reaches 4 seconds, which breaks G421.",
 "basis": "rule",
 "refcall": false,
 "id": "G421-4"
 },
 {
 "kind": "trap",
-"text": "While PINNING Blue against the wall, Red slides Blue about 1 ft. along it, keeping Blue trapped for 5 seconds.",
+"text": "While PINNING Blue against the wall, Red slides Blue about 30 cm (1 ft) along it, keeping Blue trapped for 5 seconds.",
 "answer": "G421",
 "related": null,
 "distractors": [
@@ -3339,14 +3324,14 @@
 "G419",
 "G415"
 ],
-"explain": "Criterion B needs a ROBOT to move 2 ft. from where the PIN started. A 1 ft. slide does not stop the count, so the 5-second PIN breaks G421.",
+"explain": "Criterion B needs a ROBOT to move 61 cm (2 ft) from where the PIN started. A 30 cm (1 ft) slide does not stop the count, so the 5-second PIN breaks G421.",
 "basis": "rule",
 "refcall": false,
 "id": "G421-5"
 },
 {
 "kind": "noviolation",
-"text": "Red PINS Blue for 2 seconds, drives away and stays over 2 ft. clear for 5 seconds, then PINS Blue again for 2 seconds.",
+"text": "Red PINS Blue for 1 second, then drives off, getting more than 61 cm (2 ft) away within another second and staying clear for 5 seconds. Later it PINS Blue again for 1 second and drives off the same way.",
 "answer": "NONE",
 "related": "G421",
 "distractors": [
@@ -3354,7 +3339,7 @@
 "G420",
 "G411"
 ],
-"explain": "G421.A in the rule text ends a PIN count once the ROBOTS are at least 2 ft. apart for more than 3 seconds. Each PIN here lasts 2 seconds, and the rule bans only more than 3 seconds.",
+"explain": "G421.A in the rule text pauses the count once the ROBOTS are 61 cm (2 ft) apart and ends it after more than 3 seconds apart. Each count here reaches only about 2 seconds, and the rule bans PINS of more than 3 seconds.",
 "basis": "rule",
 "refcall": false,
 "id": "G421-6"
@@ -3744,7 +3729,7 @@
 "G428",
 "G424"
 ],
-"explain": "Pushing NECTAR on the ROBOT means contact with a ROBOT and with a SCORING ELEMENT in contact with a ROBOT, both barred by G425. VERBAL WARNING, or a MAJOR FOUL and YELLOW CARD per MATCH if STRATEGIC.",
+"explain": "Pushing the NECTAR means touching a SCORING ELEMENT that is in contact with a ROBOT (G425.B), and through it indirectly contacting the ROBOT (G425.A). VERBAL WARNING, or a MAJOR FOUL and YELLOW CARD per MATCH if STRATEGIC.",
 "basis": "rule",
 "refcall": false,
 "id": "G425-4"
@@ -3781,7 +3766,7 @@
 },
 {
 "kind": "noviolation",
-"text": "A ROBOT's arm swings over the wall toward the DRIVER's face, and the DRIVER pushes it away.",
+"text": "A ROBOT's arm swings over the wall toward the DRIVER's face, and the DRIVER pushes it away. Does the DRIVER's push break a rule?",
 "answer": "NONE",
 "related": "G425",
 "distractors": [
@@ -3789,7 +3774,7 @@
 "G101",
 "G422"
 ],
-"explain": "The G425 note grants exceptions in cases concerning safety. The exception is note wording, not rule text.",
+"explain": "The G425 note says exceptions are granted in cases concerning safety, so pushing the arm away from a face is not a G425 violation. The exception is note wording, not rule text. (This asks only about the DRIVER's push, not about the ROBOT's own action.)",
 "basis": "note",
 "refcall": false,
 "id": "G425-7"
@@ -3864,7 +3849,7 @@
 "G427",
 "G302"
 ],
-"explain": "The G426 note says the primary FIELD timer is the cue for the 60-second mark, so these three NECTAR are early. MINOR FOUL per NECTAR.",
+"explain": "The G426 note says the primary FIELD timer is the cue for the 60-second mark, so these three NECTAR are early. MINOR FOUL per NECTAR, so 3 MINOR FOULS.",
 "basis": "note",
 "refcall": false,
 "id": "G426-5"
@@ -3886,7 +3871,7 @@
 },
 {
 "kind": "noviolation",
-"text": "A red NECTAR bounces out of the FIELD with 1:40 left. The red HIVE has never TIPPED, and the red DRIVER re-enters it through the LOADING ZONE.",
+"text": "With 1:40 left, a red NECTAR bounces out of the FIELD into the red ALLIANCE AREA. The red HIVE has never TIPPED. Without leaving the ALLIANCE AREA, the red DRIVER picks it up and drops it onto the TILE in the red LOADING ZONE.",
 "answer": "NONE",
 "related": "G426",
 "distractors": [
@@ -3894,7 +3879,7 @@
 "G427",
 "G428"
 ],
-"explain": "The G426 note says NECTAR that leaves the FIELD may be re-entered at any time as described in G427. This permission is in the note.",
+"explain": "The G426 note says NECTAR that leaves the FIELD may be re-entered at any time as described in G427, and this entry meets G427. This permission is in the note.",
 "basis": "note",
 "refcall": false,
 "id": "G426-7"
@@ -3984,7 +3969,7 @@
 "G405",
 "G428"
 ],
-"explain": "G427 (headline: only enter NECTAR via the LOADING ZONE) allows NECTAR to be introduced only so that it contacts the TILE within the LOADING ZONE (G427.C). This NECTAR never touched the LOADING ZONE. MINOR FOUL per NECTAR.",
+"explain": "G427.C only allows NECTAR to be introduced so that it touches the TILE inside the LOADING ZONE before anything else. This NECTAR landed outside the LOADING ZONE and never touched it. MINOR FOUL per NECTAR.",
 "basis": "rule",
 "refcall": false,
 "id": "G427-3"
@@ -4029,9 +4014,9 @@
 "G426",
 "G424"
 ],
-"explain": "Per the G428 note, a SCORING ELEMENT resting on another SCORING ELEMENT is still on the FIELD, and DRIVE TEAM members may not remove SCORING ELEMENTS from the FIELD. MINOR FOUL per SCORING ELEMENT.",
+"explain": "Per the G428 note, a SCORING ELEMENT resting on another SCORING ELEMENT is still on the FIELD, and DRIVE TEAM members may not remove SCORING ELEMENTS from the FIELD. MINOR FOUL per SCORING ELEMENT. A REFEREE could also see lifting it as indirectly touching a ball that rests on the TILE (G425.B); the manual doesn't settle this.",
 "basis": "note",
-"refcall": false,
+"refcall": true,
 "id": "G428-1"
 },
 {
@@ -4044,9 +4029,9 @@
 "G426",
 "G405"
 ],
-"explain": "Handing POLLEN to FIELD STAFF is only for POLLEN that has already exited the FIELD. This one was still on the FIELD (resting on a SCORING ELEMENT, per the note), so lifting it out breaks G428. MINOR FOUL per SCORING ELEMENT.",
+"explain": "The G427 note about passing POLLEN to FIELD STAFF is for POLLEN that has already exited the FIELD. This POLLEN was still on the FIELD (resting on a SCORING ELEMENT counts, per the G428 note), so lifting it out breaks G428. MINOR FOUL per SCORING ELEMENT. A REFEREE could also see lifting it as indirectly touching a ball that rests on the TILE (G425.B); the manual doesn't settle this.",
 "basis": "note",
-"refcall": false,
+"refcall": true,
 "id": "G428-2"
 },
 {
@@ -4501,7 +4486,7 @@
 },
 {
 "kind": "situation",
-"text": "A REFEREE wants to DISABLE a ROBOT that is driving slowly and erratically but has broken no rule. Which rule governs whether that is allowed?",
+"text": "A REFEREE thinks a slow, struggling ROBOT is holding up its ALLIANCE and wants to DISABLE it, even though it has broken no rule. Which rule governs whether that is allowed?",
 "answer": "T402",
 "related": null,
 "distractors": [
@@ -4734,7 +4719,7 @@
 "T404",
 "T403"
 ],
-"explain": "T405 says ROBOTS may run OpModes during measurement time; it only forbids moving the ROBOT under its own power around the FIELD. This is rule wording.",
+"explain": "T405 says ROBOTS may run OpModes during measurement time and only forbids moving the ROBOT under its own power around the FIELD. Its note also lists operating MECHANISMS as allowed. The main permission is rule wording.",
 "basis": "rule",
 "refcall": false,
 "id": "T405-6"
@@ -5026,7 +5011,7 @@
 },
 {
 "kind": "situation",
-"text": "The 2nd-ranked team sends no one to ALLIANCE selection. The event moves the 3rd, 4th and lower ALLIANCE leads up one spot. Which rule governs?",
+"text": "The 2nd-ranked team, which would have been an ALLIANCE lead, sends no one to ALLIANCE selection. Every lower-ranked ALLIANCE lead moves up one spot. Which rule governs?",
 "answer": "T701",
 "related": null,
 "distractors": [
@@ -5086,7 +5071,7 @@
 },
 {
 "kind": "situation",
-"text": "An ALLIANCE CAPTAIN invites a team that already declined another ALLIANCE. The Head REFEREE tells the captain to choose again. Which rule governs?",
+"text": "An ALLIANCE CAPTAIN invites a team that already declined another ALLIANCE. The captain is told to choose a different team. Which rule governs?",
 "answer": "T702",
 "related": null,
 "distractors": [

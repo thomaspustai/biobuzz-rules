@@ -23,6 +23,7 @@
 --ok:light-dark(#17784c,#5fd39c);--bad:light-dark(#c8232c,#ff7378);--blue:light-dark(#1d5bd6,#8fb4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;font-weight:800}
@@ -139,6 +140,11 @@ textarea{width:100%;min-height:100px;border-radius:12px;border:2px solid var(--l
 <button class="mode" id="goQbox">Question Box prep <small>after a call you disagree with</small></button>
 <button class="mode" id="goRules">All rules <small>by section, with manual pages</small></button>
 </div>
+<h3 style="margin:22px 0 8px">Rules</h3>
+<div class="seg" id="scope" role="group" aria-label="Which rules to practise">
+<button data-g="0">G and T rules</button><button data-g="1">G rules only</button>
+</div>
+<p class="small soft" id="scopeTxt"></p>
 <h3 style="margin:22px 0 8px">Timer</h3>
 <div class="seg" id="pace" role="group" aria-label="Timer pace">
 <button data-p="off">Off</button><button data-p="relaxed">Relaxed</button><button data-p="normal">Normal</button><button data-p="match">Match</button>
@@ -211,6 +217,11 @@ const PACE={off:0,relaxed:1.5,normal:1,match:.75};
 const ANS={mc:5,two:4,type:7,yn:3,meaning:5,qbox:8};
 
 let R=[],RM={},SEC=[],TW=[],Q=[],QB=[];
+const on=id=>!S.meta.gonly||String(id).startsWith("G");
+const AR=()=>R.filter(r=>on(r.id));
+const TWA=()=>TW.map(g=>g.filter(on)).filter(g=>g.length>1);
+function dist(q){const a=q.answer==="NONE"?q.related:q.answer;let d=q.distractors.filter(on);
+if(d.length<3){const sec=RM[a]?.s;const pool=shuf(AR().filter(r=>r.id!==a&&!d.includes(r.id)&&r.s===sec)).concat(shuf(AR().filter(r=>r.id!==a&&!d.includes(r.id)&&r.s!==sec)));d=d.concat(pool.slice(0,3-d.length).map(r=>r.id))}return d}
 
 /* ---------- state ---------- */
 const blank=()=>({rules:{},meta:{t:0,streak:0,last:"",seen:[],mocks:[],pace:"off",nd:"",nn:0},flags:[]});
@@ -277,7 +288,7 @@ const status=id=>{const r=S.rules[id];if(!r||!r.seen)return"new";return r.dr?(r.
 /* ---------- session building ---------- */
 function newRulesLeft(){if(S.meta.nd!==today()){S.meta.nd=today();S.meta.nn=0}return Math.max(0,8-S.meta.nn)}
 function buildDrill(){
-const now=Date.now(),ids=R.map(r=>r.id);
+const now=Date.now(),ids=AR().map(r=>r.id);
 const review=shuf(ids.filter(id=>status(id)!=="new"&&S.rules[id].dr&&S.rules[id].due<=now));
 const learning=shuf(ids.filter(id=>status(id)==="learning")).sort((a,b)=>S.rules[a].due-S.rules[b].due);
 const fresh=shuf(ids.filter(id=>status(id)==="new")).slice(0,newRulesLeft());
@@ -311,24 +322,28 @@ const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",()=>go("home")));
 
 /* ---------- home ---------- */
-function drawHive(){const svg=$("hive"),W=svg.clientWidth||340,n=R.length,cols=W<360?9:11,r=W/(cols*Math.sqrt(3)+Math.sqrt(3)/2)/1.0,w=r*Math.sqrt(3),rows=Math.ceil(n/cols),H=rows*r*1.5+r*.6;
+function drawHive(){const svg=$("hive"),W=svg.clientWidth||340,RR=AR(),n=RR.length,cols=W<360?9:11,r=W/(cols*Math.sqrt(3)+Math.sqrt(3)/2)/1.0,w=r*Math.sqrt(3),rows=Math.ceil(n/cols),H=rows*r*1.5+r*.6;
 svg.setAttribute("viewBox",`0 0 ${W} ${H}`);let o="";
-R.forEach((ru,i)=>{const row=i/cols|0,c=i%cols,cx=w/2+c*w+(row%2?w/2:0),cy=r+row*r*1.5;let p="";
+RR.forEach((ru,i)=>{const row=i/cols|0,c=i%cols,cx=w/2+c*w+(row%2?w/2:0),cy=r+row*r*1.5;let p="";
 for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);p+=(cx+r*.9*Math.cos(a)).toFixed(1)+","+(cy+r*.9*Math.sin(a)).toFixed(1)+" "}
 const s=status(ru.id),fill=s==="new"?"none":s==="learning"?"#fff3c4":"#2a1a06";
 o+=`<g data-id="${ru.id}"><title>${ru.id} · ${esc(ru.h)}</title><polygon points="${p}" fill="${fill}" stroke="#2a1a06" stroke-width="1.5" stroke-opacity="${s==="new"?.45:1}"/>${s==="ready"?`<text x="${cx}" y="${cy+r*.35}" text-anchor="middle" font-size="${r}" fill="#ffc627">⚡</text>`:""}</g>`});
 svg.innerHTML=o}
 function drawHome(){
-const c={new:0,learning:0,drilled:0,ready:0};R.forEach(r=>c[status(r.id)]++);
+const c={new:0,learning:0,drilled:0,ready:0};AR().forEach(r=>c[status(r.id)]++);
 $("cD").textContent=c.drilled+c.ready;$("cL").textContent=c.learning;$("cN").textContent=c.new;$("cM").textContent=c.ready?`⚡ ${c.ready} match-ready`:"";
-const due=R.filter(r=>S.rules[r.id]?.dr&&S.rules[r.id].due<=Date.now()).length;
+const due=AR().filter(r=>S.rules[r.id]?.dr&&S.rules[r.id].due<=Date.now()).length;
 $("dueTxt").textContent=due?`${due} due for review`:(c.learning?`${c.learning} learning`:`${Math.min(8,c.new)} new rules`);
-const mk=R.filter(r=>S.rules[r.id]?.mk).length;$("mistTxt").textContent=mk?`${mk} to clear`:"none";$("goMist").disabled=false;
+const mk=AR().filter(r=>S.rules[r.id]?.mk).length;$("mistTxt").textContent=mk?`${mk} to clear`:"none";$("goMist").disabled=false;
 $("streak").textContent=S.meta.streak?`${S.meta.streak}-day streak`:"";
 document.querySelectorAll("#pace button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===S.meta.pace));
+document.querySelectorAll("#scope button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g==="1"===!!S.meta.gonly)));
+$("scopeTxt").textContent=S.meta.gonly?"Only the 40 G (game) rules. T rules, their progress and Question Box prep are hidden, not deleted.":"All 61 rules: 40 G (game) and 21 T (tournament).";
+$("goQbox").hidden=!!S.meta.gonly;
 $("paceTxt").textContent={off:"No clock. Take as long as you need; right answers still count.",relaxed:"1.5× time: reading time, then a countdown to answer.",normal:"Reading time from the question's length, then 5 s to pick (7 s to type). Counts toward ⚡ match-ready.",match:"0.75× time, close to spotting a foul during play. Counts toward ⚡ match-ready."}[S.meta.pace];
 drawHive()}
 $("hive").addEventListener("click",e=>{const g=e.target.closest("g[data-id]");if(g){returnTo="home";go("rule-"+g.dataset.id.toLowerCase())}});
+$("scope").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.meta.gonly=b.dataset.g==="1";touch("meta");drawHome()});
 $("pace").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.meta.pace=b.dataset.p;touch("meta");drawHome()});
 const hiveRO=new ResizeObserver(()=>{if(cur("home"))drawHive()});hiveRO.observe($("hive"));
 
@@ -337,13 +352,13 @@ let sess=null,lastRes=null,tmr=null;
 function start(mode,opts={}){
 let items=[];
 if(mode==="drill"){items=buildDrill()}
-else if(mode==="mock"){items=shuf(R.filter(r=>qsFor(r.id).length)).slice(0,25).map((r,i)=>({rule:r.id,fmt:i%3===2?"type":"mc"}));items=shuf(items)}
-else if(mode==="twins"){const groups=shuf(TW).slice(0,3);for(const g of groups){const ids=g.filter(id=>qsFor(id).some(q=>q.answer!=="NONE"));for(let k=0;k<4;k++)items.push({rule:ids[k%ids.length],fmt:"two",group:ids})}items=spread(items)}
-else if(mode==="quick"){const seen=R.filter(r=>status(r.id)!=="new").map(r=>r.id);const pool=seen.length>=5?seen:R.map(r=>r.id);items=shuf(pool).slice(0,5).map((id,i)=>({rule:id,fmt:i<3?"yn":"mc"}))}
-else if(mode==="mist"){const ids=R.filter(r=>S.rules[r.id]?.mk).map(r=>r.id);if(!ids.length)return;
+else if(mode==="mock"){items=shuf(AR().filter(r=>qsFor(r.id).length)).slice(0,25).map((r,i)=>({rule:r.id,fmt:i%3===2?"type":"mc"}));items=shuf(items)}
+else if(mode==="twins"){const groups=shuf(TWA()).slice(0,3);for(const g of groups){const ids=g.filter(id=>qsFor(id).some(q=>q.answer!=="NONE"));for(let k=0;k<4;k++)items.push({rule:ids[k%ids.length],fmt:"two",group:ids})}items=spread(items)}
+else if(mode==="quick"){const seen=AR().filter(r=>status(r.id)!=="new").map(r=>r.id);const pool=seen.length>=5?seen:AR().map(r=>r.id);items=shuf(pool).slice(0,5).map((id,i)=>({rule:id,fmt:i<3?"yn":"mc"}))}
+else if(mode==="mist"){const ids=AR().filter(r=>S.rules[r.id]?.mk).map(r=>r.id);if(!ids.length)return;
 for(let k=0;k<3;k++)for(const id of shuf(ids))items.push({rule:id,fmt:k===0?"mc":"type"});items=spread(items).slice(0,24)}
 else if(mode==="qbox"){items=shuf(QB).map(q=>({qb:q,fmt:"qbox"}))}
-else if(mode==="section"){const ids=R.filter(r=>r.s===opts.sec).map(r=>r.id);for(let k=0;k<2;k++)for(const id of shuf(ids))items.push({rule:id});items=spread(items).slice(0,16)}
+else if(mode==="section"){const ids=AR().filter(r=>r.s===opts.sec).map(r=>r.id);for(let k=0;k<2;k++)for(const id of shuf(ids))items.push({rule:id});items=spread(items).slice(0,16)}
 else if(mode==="rule"){items=[{rule:opts.id,fmt:"mc"},{rule:opts.id,fmt:"yn"},{rule:opts.id,fmt:"type"},{rule:opts.id,fmt:"yn"}]}
 else if(mode==="list"){items=shuf(opts.ids.flatMap(id=>[{rule:id,fmt:"mc"},{rule:id,fmt:"type"}]))}
 if(!items.length)return;
@@ -364,13 +379,13 @@ function clearTimers(){clearInterval(tmr);tmr=null}
 const stepName={mc:"Recognise",two:"Tell the twins apart",type:"Recall",yn:"Speed",meaning:"Number → meaning",qbox:"Question Box prep"};
 function optionsFor(c){const{q,fmt,it}=c;
 if(fmt==="qbox")return q.opts.map((o,i)=>({v:String(i),label:o}));
-if(fmt==="meaning"){const id=keyOf(q),sec=RM[id].s;let others=shuf(R.filter(r=>r.id!==id&&r.s===sec)).concat(shuf(R.filter(r=>r.id!==id&&r.s!==sec))).slice(0,3);return shuf([RM[id],...others]).map(r=>({v:r.id,label:r.h}))}
+if(fmt==="meaning"){const id=keyOf(q),sec=RM[id].s;let others=shuf(AR().filter(r=>r.id!==id&&r.s===sec)).concat(shuf(AR().filter(r=>r.id!==id&&r.s!==sec))).slice(0,3);return shuf([RM[id],...others]).map(r=>({v:r.id,label:r.h}))}
 if(fmt==="two"){if(it.group)return shuf(it.group).map(id=>({v:id,label:id}));
-const a=q.answer==="NONE"?q.related:q.answer,tw=(TW.find(g=>g.includes(a))||[]).filter(x=>x!==a);
+const a=q.answer==="NONE"?q.related:q.answer,tw=(TWA().find(g=>g.includes(a))||[]).filter(x=>x!==a);
 if(q.answer==="NONE")return shuf([{v:"NONE",label:"No violation"},{v:q.related,label:q.related}]);
-const other=tw.length?pick(tw):q.distractors[0];return shuf([{v:a,label:a},{v:other,label:other}])}
+const other=tw.length?pick(tw):dist(q)[0];return shuf([{v:a,label:a},{v:other,label:other}])}
 if(fmt==="yn")return[{v:"yes",label:"Yes"},{v:"no",label:"No"}];
-const set=shuf([q.answer==="NONE"?q.related:q.answer,...q.distractors.filter(d=>d!==q.related||q.answer!=="NONE")].filter((v,i,a)=>a.indexOf(v)===i)).slice(0,4);
+const set=shuf([q.answer==="NONE"?q.related:q.answer,...dist(q).filter(d=>d!==q.related||q.answer!=="NONE")].filter((v,i,a)=>a.indexOf(v)===i)).slice(0,4);
 if(q.answer!=="NONE"&&!set.includes(q.answer))set[0]=q.answer;
 const opts=shuf(set).map(v=>({v,label:v}));return q.kind==="situation"?opts:[...opts,{v:"NONE",label:"No violation",wide:true}]}
 function render(){const c=sess.cur,{q,fmt}=c,n=sess.items.length;
@@ -379,7 +394,7 @@ $("pCount").textContent=`${sess.i+1}/${n}`;$("pProg").style.width=(sess.i/n*100)
 let head="",body="";
 if(fmt==="meaning"){head=`<div class="qlabel">What does this rule cover?</div><div class="sit" style="text-align:center"><span style="font-family:'Baloo 2';font-size:52px">${esc(keyOf(q))}</span></div>`}
 else if(fmt==="qbox"){head=`<div class="qlabel">Question Box prep</div><div class="sit">${esc(q.text)}</div>`}
-else if(fmt==="yn"){c.ynRule=q.answer==="NONE"?q.related:(Math.random()<.5?q.answer:pick(q.distractors));
+else if(fmt==="yn"){c.ynRule=q.answer==="NONE"?q.related:(Math.random()<.5?q.answer:pick(dist(q)));
 head=`<div class="qlabel">Is this a violation of <b style="color:var(--ink)">${esc(c.ynRule)}</b>?</div><div class="sit">${esc(q.text)}</div>`}
 else head=`<div class="qlabel">${fmt==="type"?"Type the rule number":q.kind==="situation"?"Which rule governs this?":"Which rule applies?"}</div><div class="sit">${esc(q.text)}</div>`;
 const pace=PACE[S.meta.pace];
@@ -481,7 +496,7 @@ $("goDrill").addEventListener("click",()=>start("drill"));
 $("goMock").addEventListener("click",()=>start("mock"));
 $("goTwins").addEventListener("click",()=>start("twins"));
 $("goQuick").addEventListener("click",()=>start("quick"));
-$("goMist").addEventListener("click",()=>{if(!R.some(r=>S.rules[r.id]?.mk)){$("mistTxt").textContent="none yet: wrong answers land here";return}start("mist")});
+$("goMist").addEventListener("click",()=>{if(!AR().some(r=>S.rules[r.id]?.mk)){$("mistTxt").textContent="none yet: wrong answers land here";return}start("mist")});
 $("goQbox").addEventListener("click",()=>start("qbox"));
 $("goRules").addEventListener("click",()=>go("rules"));
 $("goPrefs").addEventListener("click",()=>go("prefs"));
@@ -495,7 +510,7 @@ if(c.fmt==="yn"){if(e.key.toLowerCase()==="y")btns[0]?.click();if(e.key.toLowerC
 /* ---------- rules list & rule page ---------- */
 const stLabel={new:"new",learning:"learning",drilled:"drilled",ready:"⚡ ready"};
 function drawRules(){const q=$("search").value.trim().toLowerCase();
-$("ruleList").innerHTML=SEC.map(s=>{const rr=R.filter(r=>r.s===s.k&&(!q||(r.id+" "+r.h+" "+r.m).toLowerCase().includes(q)));if(!rr.length)return"";
+$("ruleList").innerHTML=SEC.map(s=>{const rr=AR().filter(r=>r.s===s.k&&(!q||(r.id+" "+r.h+" "+r.m).toLowerCase().includes(q)));if(!rr.length)return"";
 return `<div class="sec"><h3>${esc(s.t)}</h3>${q?"":`<button class="small" data-sec="${s.k}">Drill section</button>`}</div><div class="list">${rr.map(r=>{const st=status(r.id);return `<button class="ri" data-id="${r.id}"><b>${r.id}</b><span>${esc(r.h)}</span><span class="st ${st==="drilled"||st==="ready"?"d":""}">${stLabel[st]}</span></button>`}).join("")}</div>`}).join("")||`<p class="soft">No rules match.</p>`}
 $("search").addEventListener("input",drawRules);
 $("ruleList").addEventListener("click",e=>{const s=e.target.closest("[data-sec]");if(s){start("section",{sec:s.dataset.sec});return}const b=e.target.closest("[data-id]");if(b){returnTo="rules";go("rule-"+b.dataset.id.toLowerCase())}});

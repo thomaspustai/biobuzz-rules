@@ -25,3 +25,5 @@
 by team [B-Robo #19115](https://www.instagram.com/b.roboteam), also on [FTC Scout](https://ftcscout.org/teams/19115)
 
 This is not an official FIRST app. The rules are summarized in plain words from manual version TU14, and the [Competition Manual](https://ftc-resources.firstinspires.org/ftc/game/manual) always has the final word.
+
+© 2026 B-Robo #19115. All rights reserved. Use BuzzRef as much as you like, but please don't copy it or publish your own version. The PDF reader (Mozilla pdf.js) and the Poppins font have their own licenses.

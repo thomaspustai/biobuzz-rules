@@ -1,7 +1,7 @@
 {
   "name": "BuzzRef by B-Robo",
   "short_name": "BuzzRef",
-  "description": "Drill the FTC BIOBUZZ G and T rules: see a situation, name the rule number.",
+  "description": "Learn the FTC BIOBUZZ G and T rules: see a situation, name the rule number.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

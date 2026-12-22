@@ -1,25 +1,28 @@
 // BIOBUZZ rules: offline support.
 // Bump VERSION whenever you upload changed files.
-const VERSION = "biobuzz-v9";
+const VERSION = "biobuzz-v10";
 const SHELL = [
   "./",
   "index.html",
-  "rules.json",
-  "questions.json",
   "manifest.json",
-  "icon-180.png",
-  "icon-192.png",
-  "icon-512.png",
-  "b-robo.webp",
-  "poppins-500.woff2",
-  "poppins-600.woff2",
-  "poppins-700.woff2",
-  "pdf.min.js",
-  "pdf.worker.min.js"
+  "data/rules.json",
+  "data/questions.json",
+  "images/b-robo.webp",
+  "images/icons/icon-180.png",
+  "images/icons/icon-192.png",
+  "images/icons/icon-512.png",
+  "fonts/poppins-500.woff2",
+  "fonts/poppins-600.woff2",
+  "fonts/poppins-700.woff2",
+  "libraries/pdfjs/pdf.min.js",
+  "libraries/pdfjs/pdf.worker.min.js"
 ];
 // Files that change when the app is updated: always try the network first.
-const FRESH = ["", "index.html", "rules.json", "questions.json", "manifest.json"];
-const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
+const FRESH = ["", "index.html", "data/rules.json", "data/questions.json", "manifest.json"];
+// Up to v9 every file was in the root. A page that is still open from then asks for the old address.
+const MOVED = Object.fromEntries(SHELL.filter(u => u.lastIndexOf("/") > 1).map(u => [u.split("/").pop(), u]));
+// On bad event WiFi, stop waiting for the network after this long and open the saved copy.
+const PATIENCE = 4000;
 
 self.addEventListener("install", e => {
   // cache: "reload" skips the browser's own HTTP cache, so an old copy is never saved.
@@ -33,7 +36,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith("biobuzz-") && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -48,22 +51,29 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  const sameOrigin = url.origin === self.location.origin;
-  const font = FONT_HOSTS.includes(url.hostname);
-  if (!sameOrigin && !font) return;
-  const rel = sameOrigin ? relPath(url) : null;
+  if (url.origin !== self.location.origin) return;
+  const rel = relPath(url);
+  if (Object.hasOwn(MOVED, rel)) {
+    e.respondWith(caches.open(VERSION).then(c => c.match(MOVED[rel])).then(r => r || fetch(MOVED[rel])));
+    return;
+  }
 
-  // App pages and question files: network first, saved copy only when offline.
+  // App pages and question files: network first, saved copy when offline, too slow, or the server has a problem.
   if (req.mode === "navigate" || (rel !== null && FRESH.includes(rel))) {
     const key = req.mode === "navigate" || rel === "" ? "index.html" : rel;
+    const fresh = (async () => {
+      const res = await fetch(new Request(key, { cache: "no-cache" }));
+      if (res.ok) { const copy = res.clone(); await caches.open(VERSION).then(c => c.put(key, copy)).catch(() => {}); }
+      return res;
+    })();
+    e.waitUntil(fresh.catch(() => {}));
     e.respondWith((async () => {
-      const cache = await caches.open(VERSION);
+      const cached = await (await caches.open(VERSION)).match(key);
+      const slow = new Promise((ok, no) => { if (cached) setTimeout(no, PATIENCE); });
       try {
-        const res = await fetch(new Request(key, { cache: "no-cache" }));
-        if (res.ok) cache.put(key, res.clone());
-        return res;
+        const res = await Promise.race([fresh, slow]);
+        return res.ok || !cached ? res : cached;
       } catch (err) {
-        const cached = await cache.match(key);
         return cached || new Response("You're offline and the app isn't saved yet. Open it once with internet.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
     })());
@@ -73,11 +83,11 @@ self.addEventListener("fetch", e => {
   // Big files that rarely change (PDF viewer, icons, fonts): cache first.
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
-    const cached = await cache.match(req, { ignoreSearch: sameOrigin });
+    const cached = await cache.match(req, { ignoreSearch: true });
     if (cached) return cached;
     try {
       const res = await fetch(req);
-      if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
+      if (res.ok) cache.put(req, res.clone());
       return res;
     } catch (err) {
       return new Response("", { status: 503 });

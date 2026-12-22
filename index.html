@@ -6,20 +6,20 @@
 <title>BuzzRef</title>
 <meta name="claude:search" content="BuzzRef, a phone-first study app for the FTC BIOBUZZ G and T rules. You read match situations and answer with the rule number, and a honeycomb fills with honey as each rule is learned. Has a daily drill, mock exam, look-alike rules, weak spots, a searchable rule list and settings. Cream and honey yellow with a cartoon referee bee, like a flashcard or driving theory trainer.">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="images/icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png">
 <meta name="theme-color" content="#fff8e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BuzzRef">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preload" href="poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="poppins-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(poppins-500.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(poppins-600.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(poppins-700.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-700.woff2) format("woff2")}
 :root{color-scheme:light;--bg:#fff8e6;--ink:#2a1a06;--soft:#6b5530;--honey:#ffc627;--amber:#e89a00;--shine:#fff3c4;--line:#efd9a4;--comb:#8a5a00;--card:#fff;
 --okb:#e3f4d8;--ok:#3d7a22;--badb:#fde3df;--bad:#b3362a;--blue:#1d5bd6;--nav:calc(4.125rem + max(0.75rem,env(safe-area-inset-bottom)))}
 *{box-sizing:border-box;min-width:0}
@@ -35,7 +35,7 @@ button:active:not(:disabled){transform:scale(.98)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 a{color:#7a4c00;font-weight:600}
 svg{display:block;flex:none}
-html{font-size:clamp(12.500px,min(4.100vw,2.250vh),22px)}
+html{font-size:clamp(12.500px,calc(var(--z,1)*min(4.100vw,2.250vh)),22px)}
 .view{display:none;flex-direction:column;min-height:100vh;min-height:100dvh;padding:calc(1.125rem + env(safe-area-inset-top)) 1rem calc(var(--nav) + 1.125rem)}
 .view.on{display:flex}
 .small{font-size:0.875rem}.soft{color:var(--soft)}
@@ -98,6 +98,21 @@ body.focus .view{padding-bottom:1.5rem}
 .sq{width:3rem;height:3rem;border-radius:0.875rem;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}
 .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;padding:0.875rem 0 1.375rem;text-align:center}
 .hero .streak{font-size:1.5rem;line-height:1.1;font-weight:700}
+.sj{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 0.625rem;vertical-align:top}
+#jars{all:unset;cursor:pointer;padding:0.625rem 0.375rem;margin:-0.625rem -0.375rem;-webkit-tap-highlight-color:transparent}#jars[hidden]{display:none}#jars:focus-visible{outline:3px solid var(--ink);border-radius:0.625rem}#jars svg{display:block;height:1.2em;width:auto;aspect-ratio:300/94}#streak.msg{font-size:.84em;line-height:1.31;white-space:nowrap}
+#week .froz path{fill:#d9eef8;stroke:#3c86ad;stroke-dasharray:none}#week .froz .tk{fill:none;stroke-width:2.200;stroke-linecap:round}
+.smash{overflow:visible}.smash g{transform-box:view-box;transform-origin:50% 90%}.smash .jf,.smash .jy{opacity:0}
+.smash .jf{animation:jShake 1.05s .35s both}.smash .jc{animation:jCrack 1.05s .35s both}
+.smash .jb{animation:jSpill .5s 1.4s cubic-bezier(.2,1.3,.4,1) both}.smash .jy{transform-origin:50% 50%;animation:jFly .85s 1.4s linear both}
+@keyframes jShake{0%,30%,60%{opacity:1;transform:none}8%,24%,68%,84%{opacity:1;transform:rotate(-5deg)}16%,76%,92%{opacity:1;transform:rotate(5deg)}99%{opacity:1;transform:scale(1.06,.94)}to{opacity:0}}
+@keyframes jCrack{0%,59%{opacity:0}60%,to{opacity:1}}
+@keyframes jSpill{from{opacity:0;transform:scale(.6,.8)}1%{opacity:1}to{opacity:1;transform:none}}
+@keyframes jFly{0%{opacity:0;transform:none;animation-timing-function:cubic-bezier(.1,.6,.4,1)}1%{opacity:1}45%{opacity:1;transform:translate(var(--x),var(--y)) rotate(calc(var(--r)*.6));animation-timing-function:cubic-bezier(.5,0,.9,.6)}99%{opacity:1}to{opacity:0;transform:translate(calc(var(--x)*1.4),35%) rotate(var(--r))}}
+#week{display:block;width:14.25rem;height:3.5rem;margin:0.5625rem auto 0}
+#week path{fill:#fff;stroke:var(--comb);stroke-width:3;stroke-linejoin:round}#week text{font-family:Poppins,sans-serif;font-weight:600;fill:var(--soft)}
+#week .next path{stroke:#dcc48a}#week .now path{stroke-dasharray:5 4}#week .now text{font-weight:700;fill:var(--ink)}
+#week .full path{fill:var(--amber);stroke-dasharray:none}#week .full .tk{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+#week .pop{transform-box:fill-box;transform-origin:50% 35%;animation:dayPop .5s .25s ease-out both}@keyframes dayPop{from{transform:scale(.4)}60%{transform:scale(1.18)}to{transform:none}}
 #hive{display:block;margin-top:2px;max-width:100%}
 #hive g{cursor:pointer}
 #hiveTxt{font-weight:700;min-height:2.8em;margin-top:0.25rem}
@@ -150,10 +165,14 @@ body.focus .view{padding-bottom:1.5rem}
 .dr>div:first-child{flex:1}.dr small{display:block;font-size:0.875rem;line-height:1.35}
 .flag{background:#fff;border:2px solid var(--line);border-radius:0.875rem;padding:0.625rem 0.75rem;margin-top:0.5rem;font-size:0.875rem}
 
+.pill input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.pill:focus-within:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+
 /* team card */
 .team{display:flex;align-items:center;gap:1.125rem;margin-top:1.25rem;padding:1.125rem 1.25rem;border-radius:1.375rem;background:var(--ink);color:var(--bg);box-shadow:0 0.25rem 0 var(--honey)}
-.team img{width:46%;height:auto;flex:none}
-.team .love{font-size:1.25rem;line-height:1.3;font-weight:700}.team .love svg{display:inline-block;vertical-align:-0.3125rem;animation:beat 1.6s ease-in-out infinite}
+.team img{width:42%;height:auto;flex:none}
+.pfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:1rem}.pfoot a{display:inline-flex;align-items:center;gap:0.375rem;min-height:2.75rem;color:var(--ink);text-decoration:none}.pfoot a span{text-decoration:underline;text-underline-offset:3px}
+.team .tn{font-weight:500;font-size:.64em;color:var(--honey);white-space:nowrap}
+.team .love{margin-bottom:0.75rem;font-size:1.25rem;line-height:1.3;font-weight:700}.team .love svg{display:inline-block;vertical-align:-0.3125rem;animation:beat 1.6s ease-in-out infinite}
 .team .small{opacity:.85;margin:2px 0 0.75rem}
 .team a{color:var(--ink);text-decoration:none;padding:0 0.875rem;font-size:0.875rem}
 @keyframes beat{0%,30%,100%{transform:scale(1)}12%{transform:scale(1.2)}20%{transform:scale(.96)}}
@@ -304,11 +323,11 @@ h1{font-size:2rem}h2{font-size:1.375rem}
 
 /* ---------- tall and roomy: half-screen windows, tablets upright, fridge doors ---------- */
 @media (min-width:520px) and (max-aspect-ratio:1099/1000){
-html{font-size:clamp(14px,min(2.35vw,1.8vh),46px)}
+html{font-size:clamp(14px,calc(var(--z,1)*min(2.35vw,1.8vh)),46px)}
 #v-home.on{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:1.75rem;align-content:start;padding-bottom:1.75rem}
 #v-home>.dk.t{display:none}
 #homeBee{grid-area:1/1/4/2;align-self:center}#homeBee svg{width:11rem;height:11rem}
-.hero .streak{grid-area:1/2;font-size:1.875rem;align-self:end;text-align:left;margin:0.375rem 0 0.75rem}
+.hero .streak{grid-area:1/2;font-size:1.875rem;align-self:end;text-align:left;margin:0.375rem 0 0.75rem}#week{margin:0.625rem 0 0}
 #goDrill{grid-area:2/2;min-height:5.25rem}#goDrill b{font-size:1.375rem}
 #more{grid-area:3/2;margin-top:0.875rem}
 #hive{grid-area:4/1/5/3;justify-self:center;align-self:center;margin:1.375rem 0 0}
@@ -323,7 +342,7 @@ html{font-size:clamp(14px,min(2.35vw,1.8vh),46px)}
 
 /* ---------- wide: PCs, laptops, TVs, tablets and phones on their side ---------- */
 @media (min-width:520px) and (min-aspect-ratio:11/10){
-html{font-size:clamp(13.500px,min(1.18vw,2.1vh),48px)}
+html{font-size:clamp(13.500px,calc(var(--z,1)*min(1.18vw,2.1vh)),48px)}
 #spDrip svg{width:33.900%}#spDrip .d2{left:33.050%}#spDrip .d3{display:block;left:66.100%}
 .drip>svg{width:33.900%}.drip>svg.d2{left:33.050%}.drip>svg.d3{display:block;left:66.100%}
 /* home */
@@ -332,7 +351,7 @@ html{font-size:clamp(13.500px,min(1.18vw,2.1vh),48px)}
 #hive{grid-area:2/1/8/2;align-self:center;justify-self:start}
 #hiveTxt{grid-area:8/1;text-align:left}
 #homeBee{grid-area:4/2;justify-self:center}#homeBee svg{width:11.25rem;height:11.25rem}
-.hero .streak{grid-area:5/2;font-size:1.75rem;text-align:center;margin:0.25rem 0 1.25rem}
+.hero .streak{grid-area:5/2;font-size:1.5rem;text-align:center;margin:0.25rem 0 1.25rem}
 #side{display:contents}
 #goDrill{grid-area:6/2;min-height:5.25rem;align-self:start}#goDrill b{font-size:1.3125rem}
 #more{grid-area:7/2;margin-top:1rem;align-self:start}
@@ -370,7 +389,8 @@ html{font-size:clamp(13.500px,min(1.18vw,2.1vh),48px)}
 /* two columns but narrow: stack the team card */
 @media (min-width:520px) and (max-width:860px) and (min-aspect-ratio:11/10){.team{flex-direction:column;text-align:center;gap:0.625rem;padding:1.125rem}.team img{width:60%}}
 /* small window, still two columns of tabs and logo */
-@media (min-width:520px) and (max-width:599px){#tabs button{padding:0 0.6875rem}#tabs .logo span,#tabs .logo small{display:none}}
+@media (min-width:520px) and (max-width:599px){
+.hero .streak{font-size:1.625rem}#tabs button{padding:0 0.6875rem}#tabs .logo span,#tabs .logo small{display:none}}
 /* very wide screens */
 @media (min-aspect-ratio:21/10) and (min-width:1100px){
 :root{--max:92.5rem}
@@ -383,7 +403,7 @@ html{font-size:clamp(13.500px,min(1.18vw,2.1vh),48px)}
 .view{padding-top:calc(var(--bar) + 1rem);padding-bottom:1.125rem}
 #v-home>.dk.t,#more{display:none}
 #v-home.on{padding-top:calc(var(--bar) + 0.625rem);padding-bottom:0.5rem;column-gap:1.875rem}
-#homeBee svg{width:6.5rem;height:6.5rem}.hero .streak{font-size:1.25rem;margin:2px 0 0.625rem}#goDrill{min-height:4rem}#goDrill b{font-size:1.125rem}
+#homeBee svg{width:5.75rem;height:5.75rem}.hero .streak{font-size:1.1875rem;margin:2px 0 0.625rem}#week{width:11.5rem;height:2.8125rem;margin-top:0.375rem}#goDrill{min-height:4rem}#goDrill b{font-size:1.125rem}
 #hiveTxt{margin-top:0.25rem;font-size:0.8125rem}#hive{justify-self:center}
 .phead{margin-bottom:0.625rem}.phead h1{font-size:1.625rem}#pracBee svg{width:4.75rem;height:4.75rem}
 .tiles button{padding:0.75rem 0.5rem;gap:0.25rem;font-size:1rem}#v-practice .tiles svg{width:4.625rem}#v-practice .tiles{flex:none}
@@ -403,7 +423,16 @@ html{font-size:clamp(13.500px,min(1.18vw,2.1vh),48px)}
 }
 @media (hover:none){.keys{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:519.98px) and (min-aspect-ratio:53/100){.hero{gap:0.25rem;padding:0.25rem 0 0.625rem}#homeBee svg{width:5.5rem;height:5.5rem}.hero .streak{font-size:1.3125rem}#week{width:12.25rem;height:3rem;margin-top:0.3125rem}#hiveTxt{min-height:1.5em;margin-top:0}}
 @media (max-width:300px), (min-width:520px) and (max-width:640px) and (min-aspect-ratio:11/10){#saveBee{display:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.pk{margin-top:0.5rem}.small.pk{margin-top:0.25rem;font-weight:600}
+h1:focus,.sit:focus,.verdict:focus{outline:none}
+.st{display:block}.st+.st{margin-top:0.375rem;padding-top:0.375rem;border-top:1px solid var(--line)}.opts .st{font-weight:500}.opts .st b{font-weight:700}.opts .st.lb{font-weight:700}
+.vh3{margin-top:0.75rem}.steps{margin-top:0.25rem}
+.guess{margin:0 0 0.5rem}.guess small{font-weight:500;color:var(--soft);font-size:0.8125rem}
+@media (max-width:519px){#fbArea .verdict{display:grid;grid-template-columns:auto 1fr;column-gap:0.75rem;text-align:left;align-items:center;padding:0.75rem 0 0.625rem}#fbArea .verdict svg{width:4.25rem;height:4.25rem;grid-row:1/3}#fbArea .verdict .big{align-self:end}#fbArea .verdict p:last-child{align-self:start}}
+@media (min-width:520px){#prBack{display:none}}
+.bigtext .team{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -421,12 +450,12 @@ html{font-size:clamp(13.500px,min(1.18vw,2.1vh),48px)}
 <div id="spDrip"><svg viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="d2" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="d3" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg></div>
 </div>
 <script>
-/* Opening animation. Plays once when the app is opened: never on tab switches, page changes, refreshes or auto-updates. */
-(()=>{const s=document.getElementById("splash");let seen=true;
-try{seen=!!sessionStorage.getItem("bz-open");sessionStorage.setItem("bz-open","1")}catch(e){}
+/* Opening animation. Plays every time the page loads. Not after the app reloads itself for an update, so it never runs twice in a row. */
+(()=>{const s=document.getElementById("splash");let skip=false;
+try{skip=!!sessionStorage.getItem("bz-upd");sessionStorage.removeItem("bz-upd")}catch(e){}
 const nav=performance.getEntriesByType?.("navigation")[0]?.type,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const force=location.search.includes("splash");
-if(!force&&(seen||nav==="reload"||nav==="back_forward"||still||document.hidden||!s.animate)){s.remove();return}
+if(!force&&(skip||nav==="back_forward"||still||document.hidden||!s.animate)){s.remove();return}
 const tc=document.querySelector("meta[name=theme-color]");tc.content="#ffc627";document.documentElement.classList.add("opening");
 const $=i=>document.getElementById(i),pop="cubic-bezier(.34,1.56,.64,1)",ease="cubic-bezier(.3,0,.2,1)",A=[];
 const an=(el,k,o)=>{const a=el.animate(k,{fill:"both",...o});A.push(a);return a};
@@ -452,29 +481,33 @@ $("spName").innerHTML=[..."BuzzRef"].map(c=>`<span>${c}</span>`).join("");
 an($("spBy"),[{clipPath:"inset(0 50% 0 50% round 20px)"},{clipPath:"inset(0 0 0 0 round 20px)"}],{duration:380,delay:1720,easing:ease});
 /* the whole screen lifts off like honey pouring upwards */
 const T=2480,out=an(s,[{transform:"none"},{transform:"translateY(-6px)",offset:.12},{transform:"translateY(calc(-100% - 12rem))"}],{duration:680,delay:T,easing:"cubic-bezier(.6,0,.25,1)"});
-let done=false;const end=()=>{if(done)return;done=true;s.remove();document.documentElement.classList.remove("opening");tc.content=document.body.dataset.tc||"#fff8e6"};
-out.onfinish=end;let safe=setTimeout(end,T+2000);
+let done=false,held=false;const end=()=>{if(done)return;done=true;s.remove();document.documentElement.classList.remove("opening");dispatchEvent(new Event("opened"));tc.content=document.body.dataset.tc||"#fff8e6"};
+out.onfinish=()=>{if(!tapped&&last&&performance.now()-last>250&&shown<T+2000)A.forEach(a=>a.currentTime=at);else end()};
+/* counted in frames that were really shown. After a freeze (or a hidden tab) it goes on where it was instead of skipping ahead. If it ever hangs, the app still opens */
+let last=0,at=0,shown=0,tapped=false,stop=false;const watch=n=>{if(done||stop)return;const d=last?n-last:0,c=out.currentTime||0;last=n;shown+=Math.min(d,100);
+if(d>250&&held&&!tapped&&c>at+100)A.forEach(a=>a.currentTime=at);else at=c;
+if(shown>T+2000)end();else requestAnimationFrame(watch)};requestAnimationFrame(watch);
 /* hold the first frame until Poppins is ready, so no letter ever shows in another font */
-A.forEach(a=>a.pause());let held=false;const play=()=>{if(!held&&!done){held=true;A.forEach(a=>a.play())}};
+A.forEach(a=>a.pause());const play=()=>{if(!held&&!done){held=true;A.forEach(a=>a.play())}};
 Promise.race([document.fonts.load("700 48px Poppins","BuzzRef19115"),new Promise(r=>setTimeout(r,600))]).then(play,play);
-s.addEventListener("pointerdown",()=>{if(out.currentTime<T)out.currentTime=T});
-s._a=A;s._stop=()=>{held=true;clearTimeout(safe);A.forEach(a=>a.pause())};
+s.addEventListener("pointerdown",()=>{if(out.currentTime<T){tapped=true;out.currentTime=T}});
+s._a=A;s._stop=()=>{held=stop=true;A.forEach(a=>a.pause())};
 })();
 </script>
-<div id="app">
+<main id="app">
 <div id="loading" class="ld"><p>Loading the rules…</p></div>
 
 <section class="view" id="v-home">
 <div class="checks" aria-hidden="true"></div>
-<header class="top"><img src="icon-192.png" alt="" width="64" height="64"><div style="flex:1"><h1>BuzzRef</h1><b>by B-Robo #19115</b></div><button class="sq" id="goPrefs" aria-label="Settings"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M9 4v6M15 14v6" stroke="#2a1a06" stroke-width="2.5"></path></svg></button></header>
+<header class="top"><img src="images/icons/icon-192.png" alt="" width="64" height="64"><div style="flex:1"><h1>BuzzRef</h1><b>by B-Robo #19115</b></div><button class="sq" id="goPrefs" aria-label="Settings"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M9 4v6M15 14v6" stroke="#2a1a06" stroke-width="2.5"></path></svg></button></header>
 <h1 class="dk t">Your hive</h1>
-<div class="hero"><div id="homeBee"></div><p class="streak" id="streak"></p><svg id="hive" role="img" aria-label="Hive: each cell fills with honey as you learn a rule"></svg><p id="hiveTxt"></p></div>
-<button class="rowbtn dark" id="goDrill"><span class="hx"><svg width="1.875rem" height="1.875rem" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l10 6v12l-10 6-10-6V9z" fill="none" stroke="#2a1a06" stroke-width="2.5" stroke-linejoin="round"></path></svg></span><span><b>Today’s drill</b><small id="dueTxt"></small></span></button>
+<div class="hero"><div id="homeBee"></div><div class="streak"><div class="sj"><p id="streak"></p><button id="jars" hidden></button></div><svg id="week" viewBox="0 0 228 56" role="img"></svg></div><svg id="hive" role="group" aria-label="Hive: each cell fills with honey as you learn a rule"></svg><p id="hiveTxt"></p></div>
+<button class="rowbtn dark" id="goDrill"><span class="hx"><svg width="1.875rem" height="1.875rem" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l10 6v12l-10 6-10-6V9z" fill="none" stroke="#2a1a06" stroke-width="2.5" stroke-linejoin="round"></path></svg></span><span><b id="drillTxt">Today’s drill</b><small id="dueTxt"></small></span></button>
 <div class="dk" id="more"><button class="pill line" id="moreQuick">Quick 5</button><button class="pill line" id="moreMist">Mistakes</button></div>
 </section>
 
 <section class="view" id="v-practice">
-<div class="brand"><img src="icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div>
+<div class="brand"><img src="images/icons/icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div>
 <div class="phead"><h1>What do you want to practice?</h1><div id="pracBee"></div></div>
 <div class="tiles"><button id="goQuick"><svg width="5.25rem" height="5.25rem" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ay" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="ad" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="aw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="ah" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="50" cy="92" rx="32" ry="5.76" fill="#000" opacity=".16"></ellipse><rect x="42" y="4" width="16" height="16" rx="5" fill="url(#ad)"></rect><circle cx="50" cy="55" r="36" fill="#a96a00"></circle><circle cx="50" cy="51" r="36" fill="url(#ay)"></circle><circle cx="50" cy="51" r="26" fill="url(#aw)"></circle><path d="M50 51V31M50 51l14 9" stroke="#3a2506" stroke-width="6" stroke-linecap="round"></path></svg>Quick 5</button><button id="goMock"><svg width="5.25rem" height="5.25rem" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="by" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="bd" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="bw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="bh" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="50" cy="93" rx="32" ry="5.76" fill="#000" opacity=".16"></ellipse><rect x="21" y="17" width="62" height="74" rx="10" fill="#a96a00"></rect><rect x="18" y="12" width="62" height="74" rx="10" fill="url(#by)"></rect><rect x="26" y="22" width="46" height="56" rx="5" fill="url(#bw)"></rect><rect x="35" y="5" width="28" height="16" rx="6" fill="url(#bd)"></rect><path d="M35 51l10 10 18-21" stroke="#e89a00" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Mock exam</button><button id="goTwins"><svg width="5.25rem" height="5.25rem" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cy" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="cd" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="cw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="ch" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="50" cy="92" rx="40" ry="7.2" fill="#000" opacity=".16"></ellipse><polygon points="4.0,52.0 19.0,35.8 49.0,35.8 64.0,52.0 49.0,68.2 19.0,68.2" fill="#a96a00"></polygon><polygon points="4.0,51.0 19.0,34.8 49.0,34.8 64.0,51.0 49.0,67.2 19.0,67.2" fill="#a96a00"></polygon><polygon points="4.0,50.0 19.0,33.8 49.0,33.8 64.0,50.0 49.0,66.2 19.0,66.2" fill="#a96a00"></polygon><polygon points="4.0,49.0 19.0,32.8 49.0,32.8 64.0,49.0 49.0,65.2 19.0,65.2" fill="#a96a00"></polygon><polygon points="4.0,48.0 19.0,31.8 49.0,31.8 64.0,48.0 49.0,64.2 19.0,64.2" fill="#a96a00"></polygon><polygon points="4.0,47.0 19.0,30.8 49.0,30.8 64.0,47.0 49.0,63.2 19.0,63.2" fill="#a96a00"></polygon><polygon points="4.0,46.0 19.0,29.8 49.0,29.8 64.0,46.0 49.0,62.2 19.0,62.2" fill="#a96a00"></polygon><polygon points="4.0,45.0 19.0,28.8 49.0,28.8 64.0,45.0 49.0,61.2 19.0,61.2" fill="#a96a00"></polygon><polygon points="4.0,44.0 19.0,27.8 49.0,27.8 64.0,44.0 49.0,60.2 19.0,60.2" fill="#a96a00"></polygon><polygon points="4.0,43.0 19.0,26.8 49.0,26.8 64.0,43.0 49.0,59.2 19.0,59.2" fill="#a96a00"></polygon><polygon points="4.0,42.0 19.0,25.8 49.0,25.8 64.0,42.0 49.0,58.2 19.0,58.2" fill="#a96a00"></polygon><polygon points="4.0,41.0 19.0,24.8 49.0,24.8 64.0,41.0 49.0,57.2 19.0,57.2" fill="#a96a00"></polygon><polygon points="4.0,40.0 19.0,23.8 49.0,23.8 64.0,40.0 49.0,56.2 19.0,56.2" fill="url(#cy)"></polygon><polygon points="13.6,40.0 23.8,29.0 44.2,29.0 54.4,40.0 44.2,51.0 23.8,51.0" fill="url(#ch)"></polygon><path d="M22.0 34.6q6.0 -4.2 13.5 -3.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path><polygon points="34.0,74.0 49.0,57.8 79.0,57.8 94.0,74.0 79.0,90.2 49.0,90.2" fill="#a96a00"></polygon><polygon points="34.0,73.0 49.0,56.8 79.0,56.8 94.0,73.0 79.0,89.2 49.0,89.2" fill="#a96a00"></polygon><polygon points="34.0,72.0 49.0,55.8 79.0,55.8 94.0,72.0 79.0,88.2 49.0,88.2" fill="#a96a00"></polygon><polygon points="34.0,71.0 49.0,54.8 79.0,54.8 94.0,71.0 79.0,87.2 49.0,87.2" fill="#a96a00"></polygon><polygon points="34.0,70.0 49.0,53.8 79.0,53.8 94.0,70.0 79.0,86.2 49.0,86.2" fill="#a96a00"></polygon><polygon points="34.0,69.0 49.0,52.8 79.0,52.8 94.0,69.0 79.0,85.2 49.0,85.2" fill="#a96a00"></polygon><polygon points="34.0,68.0 49.0,51.8 79.0,51.8 94.0,68.0 79.0,84.2 49.0,84.2" fill="#a96a00"></polygon><polygon points="34.0,67.0 49.0,50.8 79.0,50.8 94.0,67.0 79.0,83.2 49.0,83.2" fill="#a96a00"></polygon><polygon points="34.0,66.0 49.0,49.8 79.0,49.8 94.0,66.0 79.0,82.2 49.0,82.2" fill="#a96a00"></polygon><polygon points="34.0,65.0 49.0,48.8 79.0,48.8 94.0,65.0 79.0,81.2 49.0,81.2" fill="#a96a00"></polygon><polygon points="34.0,64.0 49.0,47.8 79.0,47.8 94.0,64.0 79.0,80.2 49.0,80.2" fill="#a96a00"></polygon><polygon points="34.0,63.0 49.0,46.8 79.0,46.8 94.0,63.0 79.0,79.2 49.0,79.2" fill="#a96a00"></polygon><polygon points="34.0,62.0 49.0,45.8 79.0,45.8 94.0,62.0 79.0,78.2 49.0,78.2" fill="url(#cy)"></polygon><polygon points="43.6,62.0 53.8,51.0 74.2,51.0 84.4,62.0 74.2,73.0 53.8,73.0" fill="url(#cd)"></polygon><path d="M52.0 56.6q6.0 -4.2 13.5 -3.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path></svg>Twins</button></div>
 <h2 style="margin:1.375rem 0 0.625rem">Fix your weak spots</h2>
@@ -486,7 +519,7 @@ s._a=A;s._stop=()=>{held=true;clearTimeout(safe);A.forEach(a=>a.pause())};
 </section>
 
 <section class="view" id="v-rules">
-<header class="drip"><svg viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="dk d2" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="dk d3" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><div class="brand"><img src="icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div><h1>Rules</h1><p>Manual TU14</p></header>
+<header class="drip"><svg viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="dk d2" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="dk d3" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><div class="brand"><img src="images/icons/icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div><h1>Rules</h1><p>Manual TU14</p></header>
 <input id="search" type="search" aria-label="Search rules" placeholder="Search: pin, NECTAR, G42" autocomplete="off">
 <svg id="combs" role="group" aria-label="Rule sections, filled by progress"></svg>
 <div id="found" class="list"></div>
@@ -497,26 +530,26 @@ s._a=A;s._stop=()=>{held=true;clearTimeout(safe);A.forEach(a=>a.pause())};
 <section class="view" id="v-weak"><button class="back" data-go="practice"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Practice</button><h1>Weak spots</h1><p style="margin:2px 0 0.875rem">The rules you miss most, worst first.</p><div id="weakList" class="list"></div></section>
 
 <section class="view" id="v-prefs">
-<div class="brand"><img src="icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div>
+<button class="back" id="prBack"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
 <h1 style="margin-top:0.875rem">Settings</h1>
 <button class="save" id="expBtn"><span><b>Save your hive</b><span id="expLbl">Export backup</span></span><span id="saveBee" style="margin-left:auto"></span><svg width="7.5rem" height="7.1875rem" viewBox="0 0 145 140" aria-hidden="true"><defs><radialGradient id="jy" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="jd" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="jw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="jh" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="65" cy="122" rx="46" ry="8.28" fill="#000" opacity=".16"></ellipse><rect x="20" y="30" width="90" height="90" rx="30" fill="url(#jh)"></rect><rect x="32" y="14" width="66" height="24" rx="9" fill="url(#jd)"></rect><rect x="34" y="62" width="62" height="34" rx="12" fill="url(#jw)"></rect><path d="M32 56q2-14 14-16" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"></path><polygon points="52.0,83.0 58.5,76.0 71.5,76.0 78.0,83.0 71.5,90.0 58.5,90.0" fill="#a96a00"></polygon><polygon points="52.0,82.0 58.5,75.0 71.5,75.0 78.0,82.0 71.5,89.0 58.5,89.0" fill="#a96a00"></polygon><polygon points="52.0,81.0 58.5,74.0 71.5,74.0 78.0,81.0 71.5,88.0 58.5,88.0" fill="#a96a00"></polygon><polygon points="52.0,80.0 58.5,73.0 71.5,73.0 78.0,80.0 71.5,87.0 58.5,87.0" fill="#a96a00"></polygon><polygon points="52.0,79.0 58.5,72.0 71.5,72.0 78.0,79.0 71.5,86.0 58.5,86.0" fill="url(#jy)"></polygon><polygon points="56.2,79.0 60.6,74.2 69.4,74.2 73.8,79.0 69.4,83.8 60.6,83.8" fill="url(#jh)"></polygon><path d="M59.8 76.7q2.6 -1.8 5.9 -1.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path><g transform="translate(116 34) scale(0.55)"><ellipse cx="-12" cy="-30" rx="15" ry="22" transform="rotate(-30 -12 -30)" fill="url(#jw)"></ellipse><ellipse cx="14" cy="-32" rx="15" ry="22" transform="rotate(20 14 -32)" fill="url(#jw)"></ellipse><ellipse rx="36" ry="28" fill="url(#jy)"></ellipse><path d="M-12-26Q-22 0-12 26L0 28Q-10 0 0-28zM14-26Q4 0 14 26L24 21Q16 0 24-21z" fill="url(#jd)"></path><circle cx="-24" cy="-4" r="6" fill="url(#jd)"></circle><circle cx="-26" cy="-6" r="2" fill="#fff"></circle></g></svg></button>
 <p class="small" id="bakMsg" style="margin-top:0.375rem" role="status"></p>
 <section class="set"><h2>What to practice</h2><div class="seg" id="scope" role="group" aria-label="Which rules to practice"><button data-g="0"><b>G + T</b>Game and tournament</button><button data-g="1"><b>G only</b>Game rules</button></div></section>
 <section class="set"><h2>Timer</h2><div class="seg" id="pace" role="group" aria-label="Timer speed"><button data-p="off"><svg width="2.5rem" height="3rem" viewBox="0 0 40 48" aria-hidden="true"><path d="M16 5h8M20 5v7" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path><circle cx="20" cy="28" r="16" fill="#fff" stroke="#2a1a06" stroke-width="2.5"></circle><path d="M9 39L31 17" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path></svg>Off</button><button data-p="relaxed"><svg width="2.5rem" height="3rem" viewBox="0 0 40 48" aria-hidden="true"><path d="M16 5h8M20 5v7" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path><circle cx="20" cy="28" r="16" fill="#fff" stroke="#2a1a06" stroke-width="2.5"></circle><path d="M20 28V15A13 13 0 1 1 7.0 28.0z" fill="#e89a00"></path><path d="M20 28L7.0 28.0" stroke="#2a1a06" stroke-width="2.5" stroke-linecap="round"></path></svg>Relaxed</button><button data-p="normal"><svg width="2.5rem" height="3rem" viewBox="0 0 40 48" aria-hidden="true"><path d="M16 5h8M20 5v7" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path><circle cx="20" cy="28" r="16" fill="#fff" stroke="#2a1a06" stroke-width="2.5"></circle><path d="M20 28V15A13 13 0 0 1 20.0 41.0z" fill="#e89a00"></path><path d="M20 28L20.0 41.0" stroke="#2a1a06" stroke-width="2.5" stroke-linecap="round"></path></svg>Normal</button><button data-p="match"><svg width="2.5rem" height="3rem" viewBox="0 0 40 48" aria-hidden="true"><path d="M16 5h8M20 5v7" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path><circle cx="20" cy="28" r="16" fill="#fff" stroke="#2a1a06" stroke-width="2.5"></circle><path d="M20 28V15A13 13 0 0 1 33.0 28.0z" fill="#e89a00"></path><path d="M20 28L33.0 28.0" stroke="#2a1a06" stroke-width="2.5" stroke-linecap="round"></path></svg>Match</button></div><p class="small" id="paceTxt" style="margin-top:0.5rem"></p></section>
 <div class="side"><section class="set data"><h2 style="margin-bottom:0">Your data</h2>
-<div class="dr"><div><b>Manual</b><small id="manTxt">See the exact rule page</small></div><button class="link" id="manDel" hidden>Remove</button><label class="pill"><span id="manLbl">Load</span><input type="file" id="manFile" accept="application/pdf,.pdf" hidden></label></div>
+<div class="dr"><div><b>Manual</b><small id="manTxt">See the exact rule page</small></div><button class="link" id="manDel" hidden>Remove</button><label class="pill"><span id="manLbl">Load</span><input type="file" id="manFile" accept="application/pdf,.pdf"></label></div>
 <div class="dr"><div><b>Flagged questions</b><small id="flagTxt">Report what looks wrong</small></div><button class="pill" id="viewFlags" aria-expanded="false">View</button></div>
 <div id="flagWrap" hidden><div id="flagList"></div><button class="pill" id="copyFlags" style="margin:0.625rem 0">Copy all</button> <span class="small" id="copyMsg" role="status"></span></div>
-<div class="dr"><div><b>Restore a backup</b><small>Bring your hive to this device</small></div><label class="pill">Import<input type="file" id="impFile" accept="application/json,.json" hidden></label></div>
+<div class="dr"><div><b>Restore a backup</b><small>Bring your hive to this device</small></div><label class="pill">Import<input type="file" id="impFile" accept="application/json,.json"></label></div>
 <div class="dr"><div><b id="offTxt">Offline</b><small id="offSub"></small></div><button class="pill" id="checkUpd">Update</button></div>
 <div class="dr"><div><b>Reset progress</b><small id="resetMsg">Empty every cell and start over</small></div><button class="pill line" id="reset">Reset</button></div>
 </section>
-<section class="team"><img src="b-robo.webp" alt="B-Robo Team logo" width="720" height="602" loading="lazy">
-<div><p class="love">Made with <svg width="1.625rem" height="1.625rem" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0110-2.6A5.3 5.3 0 0122 8c0 4-3 7.500-10 13z" fill="#ff4b55"/></svg><br>by B-Robo</p><p class="small">FTC team 19115</p>
+<section class="team"><img src="images/b-robo.webp" alt="B-Robo Team logo" width="720" height="602" loading="lazy">
+<div><p class="love">Made with <svg width="1.625rem" height="1.625rem" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0110-2.6A5.3 5.3 0 0122 8c0 4-3 7.500-10 13z" fill="#ff4b55"/></svg><br>by B-Robo <span class="tn">#19115</span></p>
 <a class="pill" href="https://www.instagram.com/b.roboteam" target="_blank" rel="noopener"><svg width="1.375rem" height="1.375rem" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.200" cy="6.800" r="1.200" fill="currentColor" stroke="none"/></svg>@b.roboteam</a></div></section></div>
 <p class="small soft" style="margin-top:0.875rem">Load the manual once per device: download the PDF from <a href="https://ftc-resources.firstinspires.org/ftc/game/manual?fid=691db5cc-fbdd-4e50-8599-84d04d980fd8" target="_blank" rel="noopener">the official link</a>, then tap Load. It never leaves this device.</p>
 <p class="small soft" style="margin-top:0.5rem">Questions and summaries are study aids written from the Competition Manual, version TU14. The manual’s own wording is the authority, and rules are called as perceived by the REFEREE. <span id="syncLong"></span></p>
-<button class="link" id="expCopy" style="align-self:flex-start;margin-left:-0.25rem">Copy backup as text</button>
+<div class="pfoot"><button class="link" id="expCopy" style="margin-left:-0.25rem">Copy backup as text</button><a class="link" href="https://github.com/thomaspustai/biobuzz-rules" target="_blank" rel="noopener"><svg width="1.125rem" height="1.125rem" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z" fill="currentColor"></path></svg><span>See it on GitHub</span></a></div>
 </section>
 
 <section class="view" id="v-play">
@@ -525,9 +558,9 @@ s._a=A;s._stop=()=>{held=true;clearTimeout(safe);A.forEach(a=>a.pause())};
 </section>
 
 <section class="view" id="v-results"><div id="resBox" style="display:flex;flex-direction:column;flex:1"></div></section>
-</div>
+</main>
 
-<nav id="tabs" aria-label="Main" hidden><div><span class="logo dk"><img src="icon-192.png" alt="" width="52" height="52"><span><b>BuzzRef</b>by B-Robo #19115</span></span><button data-go="home">Home</button><button data-go="practice">Practice</button><button data-go="rules">Rules</button><button class="dk" data-go="prefs">Settings</button></div></nav>
+<nav id="tabs" aria-label="Main" hidden><div><span class="logo dk"><img src="images/icons/icon-192.png" alt="" width="52" height="52"><span><b>BuzzRef</b>by B-Robo #19115</span></span><button data-go="home">Home</button><button data-go="practice">Practice</button><button data-go="rules">Rules</button><button class="dk" data-go="prefs">Settings</button></div></nav>
 
 <dialog id="shareDlg"><div class="sh-top"><h2>Share your result</h2><button class="sq" id="shareX" aria-label="Close" style="border:0;background:none"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <img id="shareImg" alt="Preview of your share picture"><div id="swatches" role="group" aria-label="Picture style"></div>
@@ -552,16 +585,17 @@ let R=[],RM={},SEC=[],TW=[],Q=[],QB=[];
 const on=id=>!S.meta.gonly||String(id).startsWith("G");
 const AR=()=>R.filter(r=>on(r.id));
 const TWA=()=>TW.map(g=>g.filter(on)).filter(g=>g.length>1);
-function dist(q){const a=q.answer==="NONE"?q.related:q.answer;let d=q.distractors.filter(on);
-if(d.length<3){const sec=RM[a]?.s;const pool=shuf(AR().filter(r=>r.id!==a&&!d.includes(r.id)&&r.s===sec)).concat(shuf(AR().filter(r=>r.id!==a&&!d.includes(r.id)&&r.s!==sec)));d=d.concat(pool.slice(0,3-d.length).map(r=>r.id))}return d}
+const dist=q=>q.distractors.filter(on);
 
 /* ---------- state ---------- */
-const blank=()=>({rules:{},meta:{t:0,streak:0,last:"",seen:[],mocks:[],pace:"off",nd:"",nn:0},flags:[]});
+const blank=()=>({rules:{},meta:{t:0,streak:0,last:"",seen:[],mocks:[],days:[],pace:"off",nd:"",nn:0},flags:[]});
 let S=blank();
 try{const x=JSON.parse(localStorage.getItem("bbz2")||"null");if(x&&x.rules)S=Object.assign(blank(),x)}catch(e){}
 const rs=id=>S.rules[id]||(S.rules[id]={st:1,days:[],dr:false,mr:false,due:0,iv:0,mk:false,miss:0,seen:false,wrong:0,t:0});
 let dirty=new Set();
-const saveLocal=()=>{try{localStorage.setItem("bbz2",JSON.stringify(S))}catch(e){}};
+let saved="";const saveLocal=()=>{try{localStorage.setItem("bbz2",saved=JSON.stringify(S))}catch(e){}};
+const reread=()=>{try{const t=localStorage.getItem("bbz2");if(!t||t===saved)return;const x=JSON.parse(t);if(!x||!x.rules)return;saved=t;S=Object.assign(blank(),x)}catch(e){return}if(R.length&&!sess&&curView&&curView!=="results")route()};
+addEventListener("storage",e=>{if(e.key==="bbz2")reread()});addEventListener("pageshow",reread);document.addEventListener("visibilitychange",()=>{if(!document.hidden)reread()});
 const touch=k=>{const o=k==="meta"?S.meta:S.rules[k];if(o)o.t=Date.now();dirty.add(k);saveLocal();queueSync()};
 
 /* ---------- sync (db) ---------- */
@@ -593,35 +627,57 @@ if(cur("home"))drawHome()}catch(e){}}
 /* ---------- learning model ---------- */
 const keyOf=q=>q.answer==="NONE"?q.related:q.answer;
 const qsFor=id=>Q.filter(q=>keyOf(q)===id);
-const fmtForStep=st=>["mc","mc","two","type","yn"][st]||"mc";
-function stepStreak(){const t=today();if(S.meta.last===t)return;
-const y=new Date(Date.now()-DAY),ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
-S.meta.streak=S.meta.last===ys?S.meta.streak+1:1;S.meta.last=t;touch("meta")}
+const fmtForStep=st=>st>3?(Math.random()<.75?"type":"yn"):["mc","mc","two","type"][st]||"mc";
+/* the day as YYYY-MM-DD on this device, n days from today; counted on the calendar, so clock changes can't shift it */
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dayStr=n=>{const d=new Date();return ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12))};
+/* "tomorrow" happens when you fly west after practicing: that still counts as done */
+const doneToday=()=>S.meta.last===dayStr(0)||S.meta.last===dayStr(1);
+/* days missed since the last practice that no jar has covered yet */
+const missed=()=>{const m=[];for(let n=1,d;(d=dayStr(-n))>S.meta.last&&n<8;n++)if(!S.meta.fz.includes(d))m.push(d);return m};
+const jars=month=>3-S.meta.fz.filter(d=>d.startsWith(month)).length;
+/* streak freeze: every missed day breaks one jar of its own month (3 a month). Not enough jars for the whole gap: none break and the streak is over */
+function freeze(){const M=S.meta;if(!Array.isArray(M.fz)){M.fz=[];
+if(missed().length){M.days=[...practiced()].sort().slice(-14);M.streak=0}saveLocal()}/* first run with jars: a streak that was already lost stays lost */
+const m=M.streak?missed():[];if(!m.length||m.some(d=>m.filter(x=>x.slice(0,7)===d.slice(0,7)).length>jars(d.slice(0,7))))return;
+M.fz=[...M.fz,...m].sort().slice(-12);M.smash=m.length;touch("meta")}
+const alive=()=>S.meta.streak>0&&!missed().length;
+function stepStreak(){freeze();if(doneToday())return;const t=dayStr(0),p=[...practiced()];
+S.meta.streak=alive()?S.meta.streak+1:1;S.meta.last=t;S.meta.days=[...new Set([...p,t])].sort().slice(-14);touch("meta")}
+/* days practiced lately; older progress has no day list, so those days are worked out from the streak */
+function practiced(){const s=new Set(Array.isArray(S.meta.days)?S.meta.days:[]);if(S.meta.last){const [y,m,d]=S.meta.last.split("-").map(Number);
+for(let i=0;i<Math.min(S.meta.streak||0,7);i++)s.add(ymd(new Date(y,m-1,d-i,12)))}(S.meta.fz||[]).forEach(d=>s.delete(d));return s}
+const honey=r=>Number.isFinite(r.h)?r.h:(r.seen?(r.dr?100:Math.min(85,18+(r.st-1)*12+r.days.length*16)):0);/* progress from before honey was counted is worked out from the old steps */
+const stale=r=>r.dr&&Date.now()>r.due+7*DAY;/* full, but its check is more than a week late */
+/* light: a small quiz where you already know which rules to expect (like Practice G419), or a guess. Counts a little, up to 10 a day */
+const LIGHT=[0,3,3,6,3],GAIN=[0,12,12,20,6];
 function record(q,fmt,ok,sure,fast){
-const id=keyOf(q),r=rs(id);r.seen=true;
+const id=keyOf(q),r=rs(id),t=today();r.h=honey(r);r.seen=true;
 if(!S.meta.seen.includes(q.id)){S.meta.seen.push(q.id);touch("meta")}
 if(fmt==="meaning"||fmt==="qbox"||fmt==="pen"){touch(id);return}
-const stepOfFmt={mc:1,two:2,type:3,yn:4}[fmt]||1;
+const stepOfFmt={mc:1,two:2,type:3,yn:4}[fmt]||1,typed=fmt==="type",light=!sure||new Set(sess.items.map(i=>i.rule)).size<5;
 if(ok){
 if(r.mk&&sure){r.miss=Math.max(0,r.miss-1);if(!r.miss)r.mk=false}
-if(sure){
-if(stepOfFmt>=r.st&&r.st<4)r.st++;
-if(stepOfFmt>=3){const t=today();if(!r.days.some(d=>d.d===t)&&!r.days.some(d=>d.q===q.id))r.days.push({d:t,q:q.id})}
-if(r.days.length>=3&&!r.dr){r.dr=true;r.iv=0}
-if(r.dr){r.iv=r.iv?Math.min(r.iv*2+1,60):3;r.due=Date.now()+r.iv*DAY;
-if(fast&&(S.meta.pace==="normal"||S.meta.pace==="match")&&stepOfFmt>=3)r.mr=true}
-else r.due=Date.now()+(r.st>=3?DAY*.9:4*36e5)}
-else r.due=Date.now()+36e5}
-else{r.wrong++;r.st=Math.max(1,r.st-1);if(r.dr){r.dr=false;r.days=[];r.iv=0}r.mr=false;r.mk=true;r.miss=3;r.due=Date.now()}
+if(sure&&stepOfFmt>=r.st&&r.st<4)r.st++;
+if(light){if(r.ld!==t){r.ld=t;r.ln=0}const g=Math.min(LIGHT[stepOfFmt],10-r.ln);r.ln+=g;r.h=Math.max(r.h,Math.min(85,r.h+g))}
+else{
+/* a good day: typed from memory, not missed earlier today, and a new question while there are any */
+if(typed&&r.wd!==t&&!r.days.some(d=>d.d===t)&&(!r.days.some(d=>d.q===q.id)||r.days.length>=qsFor(id).length))r.days=[...r.days,{d:t,q:q.id}].slice(-3);
+r.h=Math.max(r.h,Math.min(r.days.length<3?85:typed&&r.wd!==t?100:95,r.h+GAIN[stepOfFmt]));
+if(!r.dr&&typed&&r.h>=100){r.dr=true;r.iv=0;r.due=0}
+if(r.dr){if(r.due<=Date.now()){r.iv=r.iv?Math.min(r.iv*2+1,30):3;r.due=Date.now()+r.iv*DAY}
+if(typed&&fast&&(S.meta.pace==="normal"||S.meta.pace==="match"))r.mr=true}}
+if(!r.dr)r.due=Date.now()+(sure?r.st>=3?DAY*.9:4*36e5:36e5)}
+else{r.wrong++;r.st=Math.max(1,r.st-1);r.h=Math.max(5,r.h-(light?5:15));if(!light)r.days.pop();r.wd=t;r.dr=r.mr=false;r.iv=0;r.mk=true;r.miss=3;r.due=Date.now()}
 touch(id)}
-const status=id=>{const r=S.rules[id];if(!r||!r.seen)return"new";return r.dr?(r.mr?"ready":"drilled"):"learning"};
+const status=id=>{const r=S.rules[id];if(!r||!r.seen)return"new";return r.dr&&!stale(r)?(r.mr?"ready":"drilled"):"learning"};
 
 /* ---------- session building ---------- */
 function newRulesLeft(){if(S.meta.nd!==today()){S.meta.nd=today();S.meta.nn=0}return Math.max(0,8-S.meta.nn)}
 function buildDrill(){
 const now=Date.now(),ids=AR().map(r=>r.id);
 const review=shuf(ids.filter(id=>status(id)!=="new"&&S.rules[id].dr&&S.rules[id].due<=now));
-const learning=shuf(ids.filter(id=>status(id)==="learning")).sort((a,b)=>S.rules[a].due-S.rules[b].due);
+const learning=shuf(ids.filter(id=>status(id)==="learning"&&!S.rules[id].dr)).sort((a,b)=>S.rules[a].due-S.rules[b].due);
 const fresh=shuf(ids.filter(id=>status(id)==="new")).slice(0,newRulesLeft());
 let chosen=[...review,...learning,...fresh].slice(0,12);
 if(chosen.length<6)chosen=[...chosen,...shuf(ids.filter(id=>!chosen.includes(id))).slice(0,6-chosen.length)];
@@ -635,11 +691,11 @@ function spread(a){for(let k=0;k<3;k++)for(let i=1;i<a.length;i++)if(a[i].rule==
 function chooseQ(id,fmt){
 let pool=qsFor(id);
 if(fmt==="twins")pool=pool.filter(q=>q.answer!=="NONE");
-const unseen=pool.filter(q=>!sess.used.has(q.id));const p=unseen.length?unseen:pool;return p.length?pick(p):null}
+const r=S.rules[id],unseen=pool.filter(q=>!sess.used.has(q.id)),fresh=r&&!r.dr?unseen.filter(q=>!r.days.some(d=>d.q===q.id)):[];const p=fresh.length?fresh:unseen.length?unseen:pool;return p.length?pick(p):null}
 
 
 /* ---------- artwork ---------- */
-const FACE={"cheer": "<path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M152 120l26-58\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>", "think": "<circle cx=\"82\" cy=\"84\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"85\" cy=\"81\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"124\" cy=\"84\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"127\" cy=\"81\" r=\"2.5\" fill=\"#fff\"></circle><path d=\"M92 108l16-3\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M150 128q-10 14-38-8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M112 70l18-6\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>", "card": "<circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"100\" cy=\"108\" r=\"6\" fill=\"#2a1a06\"></circle><path d=\"M152 118l20-30\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><rect x=\"160\" y=\"42\" width=\"30\" height=\"42\" rx=\"4\" transform=\"rotate(12 175 63)\" fill=\"#ffe03a\" stroke=\"#2a1a06\" stroke-width=\"5\"></rect>", "check": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M85 104q15 15 30 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 118l20-30\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(12 175 60)\"><rect x=\"156\" y=\"37\" width=\"38\" height=\"46\" rx=\"5\" fill=\"#6dba48\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M166 61l7 7 12-15\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>", "star": "<path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l26-58\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"79.0,72.0 82.8,80.8 92.3,81.7 85.1,88.0 87.2,97.3 79.0,92.4 70.8,97.3 72.9,88.0 65.7,81.7 75.2,80.8\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linejoin=\"round\"/><polygon points=\"121.0,72.0 124.8,80.8 134.3,81.7 127.1,88.0 129.2,97.3 121.0,92.4 112.8,97.3 114.9,88.0 107.7,81.7 117.2,80.8\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M84 106q16 24 32 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 40l-6-8M30 34l0-10M186 40l6-8M170 34l0-10\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "honey": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M94 113q6 7 12 0-6-4-12 0z\" fill=\"#e8705f\"/><path d=\"M171 104l7-46\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M171 104l7-46\" fill=\"none\" stroke=\"#e8b45a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l20-24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"180\" cy=\"38\" rx=\"14\" ry=\"20\" transform=\"rotate(8 180 38)\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M168 31l24 3M167 42l23 3\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M157 52q-6 9-6 13a6 6 0 0012 0q0-4-6-13z\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "nope": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M69 74l15-5M131 74l-15-5\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M89 111q11-9 22 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 118l20-30\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(12 175 60)\"><rect x=\"156\" y=\"37\" width=\"38\" height=\"46\" rx=\"5\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M167 52l16 16M183 52l-16 16\" fill=\"none\" stroke=\"#d33a2c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>", "timeout": "<circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M70 70l16-3M130 70l-16-3\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"109\" r=\"7\" fill=\"#2a1a06\"/><path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 118l16-28\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M168 24h12M174 24v10\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"174\" cy=\"58\" r=\"23\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M174 58V41A17 17 0 11159 66z\" fill=\"#e89a00\"/><path d=\"M174 45v13l-8 6\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "oops": "<path d=\"M71 82l14 7-14 7M129 82l-14 7 14 7\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M84 110q5-7 11 0t11 0 10 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M47 122C4 108 14 58 60 60\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M153 122C196 108 186 58 140 60\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M172 14q-9 13-9 19a9 9 0 0018 0q0-6-9-19z\" fill=\"#a9dcff\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "notes": "<circle cx=\"76\" cy=\"86\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"79\" cy=\"83\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"118\" cy=\"86\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"121\" cy=\"83\" r=\"2.5\" fill=\"#fff\"/><path d=\"M88 104q10 9 20 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 122q-24 6-18 26\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(9 160 128)\"><rect x=\"136\" y=\"98\" width=\"48\" height=\"62\" rx=\"7\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"/><rect x=\"149\" y=\"90\" width=\"22\" height=\"14\" rx=\"4\" fill=\"#ffc627\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M146 119l4 4 7-8M146 141l4 4 7-8\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M165 120h9M165 142h9\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M150 126l-14 8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "sleepy": "<path d=\"M71 87q8 9 16 0M113 87q8 9 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"107\" r=\"5\" fill=\"#2a1a06\"/><path d=\"M48 124l-14 24M152 124l14 24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M156 38h17l-17 18h17\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M181 12h12l-12 13h12\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "trophy": "<path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l18-26\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(170 60) scale(.88)\"><path d=\"M-19-20q-14-1-11 9 3 9 14 8M19-20q14-1 11 9-3 9-14 8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-19-26h38v14a19 19 0 01-38 0zM-4 8h8v10h11v9h-30v-9h11z\" fill=\"#ffe03a\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-21.0 2.4,-15.3 8.6,-14.8 3.9,-10.7 5.3,-4.7 0.0,-7.9 -5.3,-4.7 -3.9,-10.7 -8.6,-14.8 -2.4,-15.3\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></g>", "search": "<circle cx=\"76\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"79\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M66 72l15-4\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M82 110q8-5 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M138 104l22 24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"122\" cy=\"86\" r=\"23\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"6\"/><circle cx=\"123\" cy=\"87\" r=\"12\" fill=\"#2a1a06\"/><circle cx=\"128\" cy=\"82\" r=\"4\" fill=\"#fff\"/><path d=\"M152 122l10 8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "hello": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M85 104q15 15 30 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l26-54\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190 46q8 8 6 20M160 48q3-10 12-13\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "party": "<path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l26-58\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M79 52L100 6l21 46q-21-9-42 0z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90 28l19 6 4 9-27-6zM83 44l12 1-14 6z\" fill=\"#e89a00\"/><circle cx=\"100\" cy=\"6\" r=\"6\" fill=\"#ffe03a\" stroke=\"#2a1a06\" stroke-width=\"4\"/><rect x=\"14\" y=\"32\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(20 14 32)\" fill=\"#e89a00\"/><rect x=\"34\" y=\"10\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(50 34 10)\" fill=\"#6dba48\"/><rect x=\"162\" y=\"8\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(15 162 8)\" fill=\"#e8705f\"/><rect x=\"184\" y=\"34\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(40 184 34)\" fill=\"#6dba48\"/><rect x=\"12\" y=\"140\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(30 12 140)\" fill=\"#e8705f\"/><rect x=\"182\" y=\"138\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(10 182 138)\" fill=\"#e89a00\"/>", "book": "<circle cx=\"79\" cy=\"86\" r=\"15\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\"/><circle cx=\"121\" cy=\"86\" r=\"15\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M94 84q6-4 12 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"90\" r=\"6\" fill=\"#2a1a06\"/><circle cx=\"120\" cy=\"90\" r=\"6\" fill=\"#2a1a06\"/><path d=\"M93 109q7 5 14 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52 130q26-9 48 4 22-13 48-4v36q-26-9-48 4-22-13-48-4z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100 134v36\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M64 139q13-2 24 3M64 151q13-2 24 3M136 139q-13-2-24 3M136 151q-13-2-24 3\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 122q-6 14 6 22M154 122q6 14-6 22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "ask": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"77\" cy=\"87\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"80\" cy=\"84\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"119\" cy=\"87\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"122\" cy=\"84\" r=\"2.5\" fill=\"#fff\"/><path d=\"M112 69q8-7 17-2\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"98\" cy=\"108\" r=\"5\" fill=\"#2a1a06\"/><path d=\"M152 120l14-22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M160 14h28a9 9 0 019 9v34a9 9 0 01-9 9h-14l-12 13v-13h-2a9 9 0 01-9-9V23a9 9 0 019-9z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M167 33q1-7 8-7t8 7q0 5-8 8v4\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"175\" cy=\"55\" r=\"3.2\" fill=\"#2a1a06\"/>", "flag": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M87 107h26\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71 72l14-2M129 72l-14-2\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 22q10-7 18 0t16 0v28q-8 7-16 0t-18 0z\" fill=\"#ff9a3c\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 16v82\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l10-24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "lost": "<path d=\"M48 124l-14 22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M69 75l15-6M131 75l-15-6\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M89 111q11-9 22 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l16-24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M160 66a12 12 0 01-1-24 17 17 0 0132-3 13 13 0 01-2 27z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M157 28l36 46\" fill=\"none\" stroke=\"#d33a2c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
+const FACE={"cheer": "<path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M152 120l26-58\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>", "think": "<circle cx=\"82\" cy=\"84\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"85\" cy=\"81\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"124\" cy=\"84\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"127\" cy=\"81\" r=\"2.5\" fill=\"#fff\"></circle><path d=\"M92 108l16-3\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M150 128q-10 14-38-8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M112 70l18-6\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>", "card": "<circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"100\" cy=\"108\" r=\"6\" fill=\"#2a1a06\"></circle><path d=\"M152 118l20-30\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><rect x=\"160\" y=\"42\" width=\"30\" height=\"42\" rx=\"4\" transform=\"rotate(12 175 63)\" fill=\"#ffe03a\" stroke=\"#2a1a06\" stroke-width=\"5\"></rect>", "check": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M85 104q15 15 30 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 118l20-30\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(12 175 60)\"><rect x=\"156\" y=\"37\" width=\"38\" height=\"46\" rx=\"5\" fill=\"#6dba48\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M166 61l7 7 12-15\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>", "star": "<path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l26-58\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"79.0,72.0 82.8,80.8 92.3,81.7 85.1,88.0 87.2,97.3 79.0,92.4 70.8,97.3 72.9,88.0 65.7,81.7 75.2,80.8\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linejoin=\"round\"/><polygon points=\"121.0,72.0 124.8,80.8 134.3,81.7 127.1,88.0 129.2,97.3 121.0,92.4 112.8,97.3 114.9,88.0 107.7,81.7 117.2,80.8\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M84 106q16 24 32 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 40l-6-8M30 34l0-10M186 40l6-8M170 34l0-10\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "worried": "<path d=\"M68 80l18-8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M132 80l-18-8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"94\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"91\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"94\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"91\" r=\"2.5\" fill=\"#fff\"/><path d=\"M86 112q5-6 10 0t10 0 8 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 122l-24 10-6-18\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 122l24 10 6-18\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "mad": "<path d=\"M66 72l22 11\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M134 72l-22 11\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"93\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"90\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"93\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"90\" r=\"2.5\" fill=\"#fff\"/><path d=\"M87 114q13-11 26 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 121L18 135L42 152\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M154 121l28 14-24 17\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "honey": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M94 113q6 7 12 0-6-4-12 0z\" fill=\"#e8705f\"/><path d=\"M172 106l7-44\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M172 106l7-44\" fill=\"none\" stroke=\"#e8b45a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(8 180 38)\"><rect x=\"171\" y=\"12\" width=\"18\" height=\"9\" rx=\"4.5\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"4\"/><rect x=\"166\" y=\"20.5\" width=\"28\" height=\"9\" rx=\"4.5\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"4\"/><rect x=\"164\" y=\"29\" width=\"32\" height=\"9\" rx=\"4.5\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"4\"/><rect x=\"164\" y=\"37.5\" width=\"32\" height=\"9\" rx=\"4.5\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"4\"/><rect x=\"166\" y=\"46\" width=\"28\" height=\"9\" rx=\"4.5\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"4\"/><rect x=\"171\" y=\"54.5\" width=\"18\" height=\"9\" rx=\"4.5\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"4\"/></g><path d=\"M152 120l20-24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "nope": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M69 74l15-5M131 74l-15-5\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M89 111q11-9 22 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 118l20-30\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(12 175 60)\"><rect x=\"156\" y=\"37\" width=\"38\" height=\"46\" rx=\"5\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M167 52l16 16M183 52l-16 16\" fill=\"none\" stroke=\"#d33a2c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>", "timeout": "<circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M70 70l16-3M130 70l-16-3\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"109\" r=\"7\" fill=\"#2a1a06\"/><path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 118l16-28\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M168 24h12M174 24v10\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"174\" cy=\"58\" r=\"23\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M174 58V41A17 17 0 11159 66z\" fill=\"#e89a00\"/><path d=\"M174 45v13l-8 6\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "oops": "<path d=\"M71 82l14 7-14 7M129 82l-14 7 14 7\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M84 110q5-7 11 0t11 0 10 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M47 122C4 108 14 58 60 60\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M153 122C196 108 186 58 140 60\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M172 14q-9 13-9 19a9 9 0 0018 0q0-6-9-19z\" fill=\"#a9dcff\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "notes": "<circle cx=\"76\" cy=\"86\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"79\" cy=\"83\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"118\" cy=\"86\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"121\" cy=\"83\" r=\"2.5\" fill=\"#fff\"/><path d=\"M88 104q10 9 20 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 122q-24 6-18 26\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(9 160 128)\"><rect x=\"136\" y=\"98\" width=\"48\" height=\"62\" rx=\"7\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"/><rect x=\"149\" y=\"90\" width=\"22\" height=\"14\" rx=\"4\" fill=\"#ffc627\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M146 119l4 4 7-8M146 141l4 4 7-8\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M165 120h9M165 142h9\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M150 126l-14 8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "sleepy": "<path d=\"M71 87q8 9 16 0M113 87q8 9 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"107\" r=\"5\" fill=\"#2a1a06\"/><path d=\"M48 124l-14 24M152 124l14 24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M156 38h17l-17 18h17\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M181 12h12l-12 13h12\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "trophy": "<path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l18-26\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(170 60) scale(.88)\"><path d=\"M-19-20q-14-1-11 9 3 9 14 8M19-20q14-1 11 9-3 9-14 8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-19-26h38v14a19 19 0 01-38 0zM-4 8h8v10h11v9h-30v-9h11z\" fill=\"#ffe03a\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-21.0 2.4,-15.3 8.6,-14.8 3.9,-10.7 5.3,-4.7 0.0,-7.9 -5.3,-4.7 -3.9,-10.7 -8.6,-14.8 -2.4,-15.3\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></g>", "search": "<circle cx=\"76\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"79\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M66 72l15-4\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M82 110q8-5 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M138 104l22 24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"122\" cy=\"86\" r=\"23\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"6\"/><circle cx=\"123\" cy=\"87\" r=\"12\" fill=\"#2a1a06\"/><circle cx=\"128\" cy=\"82\" r=\"4\" fill=\"#fff\"/><path d=\"M152 122l10 8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "hello": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M85 104q15 15 30 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l26-54\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190 46q8 8 6 20M160 48q3-10 12-13\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "party": "<path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l26-58\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M79 52L100 6l21 46q-21-9-42 0z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90 28l19 6 4 9-27-6zM83 44l12 1-14 6z\" fill=\"#e89a00\"/><circle cx=\"100\" cy=\"6\" r=\"6\" fill=\"#ffe03a\" stroke=\"#2a1a06\" stroke-width=\"4\"/><rect x=\"14\" y=\"32\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(20 14 32)\" fill=\"#e89a00\"/><rect x=\"34\" y=\"10\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(50 34 10)\" fill=\"#6dba48\"/><rect x=\"162\" y=\"8\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(15 162 8)\" fill=\"#e8705f\"/><rect x=\"184\" y=\"34\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(40 184 34)\" fill=\"#6dba48\"/><rect x=\"12\" y=\"140\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(30 12 140)\" fill=\"#e8705f\"/><rect x=\"182\" y=\"138\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(10 182 138)\" fill=\"#e89a00\"/>", "book": "<circle cx=\"79\" cy=\"86\" r=\"15\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\"/><circle cx=\"121\" cy=\"86\" r=\"15\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M94 84q6-4 12 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"90\" r=\"6\" fill=\"#2a1a06\"/><circle cx=\"120\" cy=\"90\" r=\"6\" fill=\"#2a1a06\"/><path d=\"M93 109q7 5 14 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52 130q26-9 48 4 22-13 48-4v36q-26-9-48 4-22-13-48-4z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100 134v36\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M64 139q13-2 24 3M64 151q13-2 24 3M136 139q-13-2-24 3M136 151q-13-2-24 3\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 122q-6 14 6 22M154 122q6 14-6 22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "ask": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"77\" cy=\"87\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"80\" cy=\"84\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"119\" cy=\"87\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"122\" cy=\"84\" r=\"2.5\" fill=\"#fff\"/><path d=\"M112 69q8-7 17-2\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"98\" cy=\"108\" r=\"5\" fill=\"#2a1a06\"/><path d=\"M152 120l14-22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M160 14h28a9 9 0 019 9v34a9 9 0 01-9 9h-14l-12 13v-13h-2a9 9 0 01-9-9V23a9 9 0 019-9z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M167 33q1-7 8-7t8 7q0 5-8 8v4\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"175\" cy=\"55\" r=\"3.2\" fill=\"#2a1a06\"/>", "flag": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M87 107h26\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71 72l14-2M129 72l-14-2\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 22q10-7 18 0t16 0v28q-8 7-16 0t-18 0z\" fill=\"#ff9a3c\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 16v82\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l10-24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "lost": "<path d=\"M48 124l-14 22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M69 75l15-6M131 75l-15-6\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M89 111q11-9 22 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l16-24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M160 66a12 12 0 01-1-24 17 17 0 0132-3 13 13 0 01-2 27z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M157 28l36 46\" fill=\"none\" stroke=\"#d33a2c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
 let beeN=0;
 /* what the bee wears: a clean referee shirt, or during questions a red or blue ROBOT SIGN */
 const WEAR={"badge": "", "red": "<rect x=\"75.0\" y=\"138.0\" width=\"50.0\" height=\"20.0\" rx=\"4\" fill=\"#d7262f\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M82.7 144.8V142.5H86.8V153.3H84.2V144.8ZM92.6 151.3Q93.4 151.3 93.7 150.6Q94 149.9 94 148.3Q93.7 148.8 93.2 149.1Q92.6 149.3 91.9 149.3Q90.9 149.3 90.2 148.9Q89.5 148.5 89 147.7Q88.6 147 88.6 145.9Q88.6 144.8 89.1 143.9Q89.5 143.1 90.4 142.7Q91.2 142.2 92.3 142.2Q94.5 142.2 95.4 143.6Q96.3 145 96.3 147.6Q96.3 149.5 95.9 150.8Q95.6 152 94.8 152.7Q93.9 153.3 92.5 153.3Q91.4 153.3 90.6 152.9Q89.8 152.5 89.4 151.7Q89 151 88.9 150.1H91.2Q91.5 151.3 92.6 151.3ZM93.8 145.9Q93.8 145.2 93.5 144.8Q93.1 144.4 92.4 144.4Q91.8 144.4 91.4 144.8Q91 145.2 91 145.9Q91 146.5 91.4 146.9Q91.8 147.3 92.5 147.3Q93.1 147.3 93.5 146.9Q93.8 146.6 93.8 145.9ZM97.4 144.8V142.5H101.5V153.3H98.8V144.8ZM102.9 144.8V142.5H107V153.3H104.4V144.8ZM116.4 144.7H111.7V146.7Q112 146.4 112.6 146.2Q113.1 146 113.7 146Q114.8 146 115.6 146.5Q116.3 147 116.6 147.8Q117 148.6 117 149.5Q117 151.3 116 152.3Q115 153.3 113.3 153.3Q112.1 153.3 111.2 152.9Q110.3 152.5 109.8 151.8Q109.4 151 109.3 150.1H111.8Q111.9 150.5 112.2 150.9Q112.6 151.2 113.2 151.2Q113.9 151.2 114.2 150.7Q114.5 150.3 114.5 149.5Q114.5 148.8 114.2 148.4Q113.8 148 113.1 148Q112.6 148 112.3 148.3Q112 148.5 111.9 148.9H109.4V142.5H116.4Z\" fill=\"#fff\"/>", "blue": "<rect x=\"75.0\" y=\"138.0\" width=\"50.0\" height=\"20.0\" rx=\"4\" fill=\"#1d5bd6\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M82.7 144.8V142.5H86.8V153.3H84.2V144.8ZM92.6 151.3Q93.4 151.3 93.7 150.6Q94 149.9 94 148.3Q93.7 148.8 93.2 149.1Q92.6 149.3 91.9 149.3Q90.9 149.3 90.2 148.9Q89.5 148.5 89 147.7Q88.6 147 88.6 145.9Q88.6 144.8 89.1 143.9Q89.5 143.1 90.4 142.7Q91.2 142.2 92.3 142.2Q94.5 142.2 95.4 143.6Q96.3 145 96.3 147.6Q96.3 149.5 95.9 150.8Q95.6 152 94.8 152.7Q93.9 153.3 92.5 153.3Q91.4 153.3 90.6 152.9Q89.8 152.5 89.4 151.7Q89 151 88.9 150.1H91.2Q91.5 151.3 92.6 151.3ZM93.8 145.9Q93.8 145.2 93.5 144.8Q93.1 144.4 92.4 144.4Q91.8 144.4 91.4 144.8Q91 145.2 91 145.9Q91 146.5 91.4 146.9Q91.8 147.3 92.5 147.3Q93.1 147.3 93.5 146.9Q93.8 146.6 93.8 145.9ZM97.4 144.8V142.5H101.5V153.3H98.8V144.8ZM102.9 144.8V142.5H107V153.3H104.4V144.8ZM116.4 144.7H111.7V146.7Q112 146.4 112.6 146.2Q113.1 146 113.7 146Q114.8 146 115.6 146.5Q116.3 147 116.6 147.8Q117 148.6 117 149.5Q117 151.3 116 152.3Q115 153.3 113.3 153.3Q112.1 153.3 111.2 152.9Q110.3 152.5 109.8 151.8Q109.4 151 109.3 150.1H111.8Q111.9 150.5 112.2 150.9Q112.6 151.2 113.2 151.2Q113.9 151.2 114.2 150.7Q114.5 150.3 114.5 149.5Q114.5 148.8 114.2 148.4Q113.8 148 113.1 148Q112.6 148 112.3 148.3Q112 148.5 111.9 148.9H109.4V142.5H116.4Z\" fill=\"#fff\"/>"};
@@ -653,36 +709,45 @@ const mood=k=>{const m=pick(MOODS[k].filter(x=>x!==lastMood[k]));lastMood[k]=m;r
 function cell(cx,cy,r,f,id,full){const w=r*.8667,p=[[0,-r],[w,-r/2],[w,r/2],[0,r],[-w,r/2],[-w,-r/2]].map(([x,y])=>(cx+x).toFixed(1)+","+(cy+y).toFixed(1)).join(" "),y=(cy-r+(1-f)*2*r).toFixed(1),x=(cx-w).toFixed(1),q=(w/2).toFixed(1),s=w.toFixed(1),k=r/24;
 return `<clipPath id="${id}"><polygon points="${p}"/></clipPath><polygon points="${p}" fill="#fff"/>`+(f>0?`<path clip-path="url(#${id})" d="M${x} ${y}q${q} -5 ${s} 0t${s} 0V${cy+r+2}H${x}z" fill="${full?"#e89a00":"#ffc627"}"/>`:"")
 +(full?`<path class="sh" d="M${(cx-9.6*k).toFixed(1)} ${(cy-8.4*k).toFixed(1)}q${(7.2*k).toFixed(1)} ${(-7.2*k).toFixed(1)} ${(14.4*k).toFixed(1)} ${(-4.8*k).toFixed(1)}" stroke="#fff3c4" stroke-width="3" fill="none" stroke-linecap="round"/>`:"")+`<polygon points="${p}" fill="none" stroke="#8a5a00" stroke-width="2.5"/>`}
-const level=id=>{const r=S.rules[id];if(!r||!r.seen)return 0;if(r.dr)return 1;return Math.min(.85,.18+(r.st-1)*.12+r.days.length*.16)};
+const level=id=>{const r=S.rules[id];if(!r||!r.seen)return 0;return r.dr?(stale(r)?.9:1):Math.min(.95,honey(r)/100)};
+const fillTxt=id=>{const f=level(id);return f===1?"full":f?Math.round(f*100)+" percent filled":"empty"};
+const steps=v=>v.split("; ").map(s=>{const m=s.match(/^((?:(?:VERBAL WARNING|MAJOR FOUL|MINOR FOUL|YELLOW|RED|CARD|DISABLED|DISQUALIFIED|MATCH won't start|removed|and|or)(?: |$))+)(.*)$/);return `<span class="st">${m?`<b>${esc(m[1].trim())}</b> ${esc(m[2])}`:esc(s)}</span>`}).join("");
 const mini=id=>{const f=level(id);return `<svg width="1.875rem" height="2.125rem" viewBox="0 0 45 51" aria-hidden="true">${cell(22.5,25.5,24,f,"m"+(++beeN),f===1)}</svg>`};
 
 /* wide layout: same width as the CSS breakpoint */
 const wideMQ=matchMedia("(min-width:520px) and (min-aspect-ratio:11/10)"),bigMQ=matchMedia("(min-width:520px), (min-width:520px) and (min-aspect-ratio:11/10)"),wide=()=>wideMQ.matches,big=()=>bigMQ.matches;
+/* browser zoom (mouse devices; pinch zoom on phones already works): the window reports fewer pixels than it has outside, and the pixel ratio agrees (a side panel only does the first) */
+function sizeText(){const E=document.documentElement;let z=1;if(window===top&&matchMedia("(pointer:fine)").matches){const q=outerWidth/innerWidth,d=devicePixelRatio;z=[1.1,1.25,1.5,1.75,2,2.5,3,4,5].find(z=>Math.abs(q/z-1)<.03&&[1,1.25,1.5,1.75,2,2.25,2.5,3].some(b=>Math.abs(d/z/b-1)<.02))||1}
+E.style.fontSize="100%";const t=parseFloat(getComputedStyle(E).fontSize)/16;E.style.fontSize="";const n=Math.min(2,z*Math.max(1,t));E.style.setProperty("--z",n);E.classList.toggle("bigtext",n>1.2)}
+sizeText();addEventListener("resize",sizeText);
 const rem=()=>parseFloat(getComputedStyle(document.documentElement).fontSize)/16;
 
 /* ---------- views ---------- */
 const views=["home","practice","rules","sec","rule","weak","prefs","play","results"];
 const cur=v=>$("v-"+v).classList.contains("on");
-const POS={home:0,practice:1,rules:2,prefs:3,weak:3,sec:3,rule:4,play:5,results:6},TAB={home:"home",prefs:"home",practice:"practice",weak:"practice",rules:"rules",sec:"rules",rule:"rules"};let curView=null;
-function show(v){const el=$("v-"+v),dir=curView&&curView!==v?(POS[v]>=POS[curView]?"fwd":"back2"):"";
+const POS={home:0,practice:1,rules:2,prefs:3,weak:3,sec:3,rule:4,play:5,results:6},TAB={home:"home",prefs:"",practice:"practice",weak:"practice",rules:"rules",sec:"rules",rule:"rules"};let curView=null;
+const spot={};let lastH=null,lastRule="";if("scrollRestoration" in history)history.scrollRestoration="manual";
+function land(v,back){const V=$("v-"+v),row=back&&lastRule&&[...V.querySelectorAll("button[data-id]")].find(b=>b.dataset.id===lastRule),e=row||(v==="play"?V.querySelector(".sit"):v==="results"?V.querySelector(".verdict"):[...V.querySelectorAll("h1")].find(h=>h.offsetParent));if(!e)return;if(e!==row)e.tabIndex=-1;e.focus({preventScroll:true})}
+function show(v){const el=$("v-"+v),was=curView,dir=curView&&curView!==v?(POS[v]>=POS[curView]?"fwd":"back2"):"";
 views.forEach(x=>{const e=$("v-"+x);e.classList.toggle("on",x===v);e.classList.remove("fwd","back2")});
 if(dir){void el.offsetWidth;el.classList.add(dir)}curView=v;
 document.body.classList.toggle("focus",v==="play"||v==="results"||(v==="rule"&&!!sess));
 document.querySelectorAll("#tabs button").forEach(b=>b.dataset.go===(v==="prefs"&&big()?"prefs":TAB[v])?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-const tc=v==="rules"&&!big()?"#e89a00":"#fff8e6";document.body.dataset.tc=tc;if(!$("splash"))document.querySelector("meta[name=theme-color]").content=tc;scrollTo(0,0)}
-function route(){const h=location.hash.slice(1);
+const tc=v==="rules"&&!big()?"#e89a00":"#fff8e6";document.body.dataset.tc=tc;if(!$("splash"))document.querySelector("meta[name=theme-color]").content=tc;const h=location.hash.slice(1),back=was==="rule"&&v==="play"||dir==="back2",moved=lastH!==null&&lastH!==h;if(was!==v||moved)scrollTo(0,back&&spot[h]||0);if(moved)land(v,back);lastH=h;if(v==="rule")lastRule=h.slice(5).toUpperCase()}
+function route(){const h=location.hash.slice(1);if(lastH!==null&&lastH!==h){spot[lastH]=scrollY;document.querySelectorAll("dialog[open]").forEach(d=>d.close())}
+if(sess&&h!=="play"&&!(returnTo==="play"&&(h==="prefs"||h.startsWith("rule-")))){clearTimers();sess=null}
 if(h==="play"&&sess){show("play");return}
 if(h==="results"&&lastRes){show("results");return}
 if(h.startsWith("rule-")){const id=h.slice(5).toUpperCase();if(RM[id]){drawRule(id);show("rule");return}}
 if(h.startsWith("sec-")){const k=h.slice(4).toUpperCase();if(GROUPS.some(g=>g[0]===k)){drawSec(k);show("sec");return}}
 if(h==="practice"){drawPractice();show("practice");return}
 if(h==="rules"){drawRules();show("rules");return}
-if(h==="prefs"){drawPrefs();show("prefs");return}
+if(h==="prefs"){if(lastH&&lastH!=="prefs")prefsFrom=lastH;$("prBack").lastElementChild.textContent=prefsFrom.startsWith("rule-")?prefsFrom.slice(5).toUpperCase():prefsFrom==="home"?"Home":"Back";drawPrefs();show("prefs");return}
 if(h==="weak"){drawWeak();show("weak");return}
-show("home");drawHome()}
+if(h&&h!=="home")history.replaceState(null,"","#home");show("home");drawHome()}
 addEventListener("hashchange",route);
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(b.dataset.go==="rules")$("search").value="";go(b.dataset.go)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(b.closest("#tabs")){delete spot[b.dataset.go];scrollTo(0,0)}if(b.dataset.go==="rules")$("search").value="";go(b.dataset.go)}});
 let returnTo=null;
 const openRule=id=>{returnTo=location.hash.slice(1)||"home";go("rule-"+id.toLowerCase())};
 
@@ -690,22 +755,38 @@ const openRule=id=>{returnTo=location.hash.slice(1)||"home";go("rule-"+id.toLowe
 let hiveSeen=null;
 function hiveRoom(){const v=$("v-home"),h=$("hive"),u=rem();h.style.width="0";h.style.height="0";
 if(wide()){const t=v.querySelector(".t"),b=$("hiveTxt").getBoundingClientRect(),cs=getComputedStyle(v);return[b.width,innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(t.offsetHeight?t.offsetHeight+10*u:0)-b.height-14*u]}
-v.style.minHeight="0";const used=v.offsetHeight;v.style.minHeight="";const w=v.clientWidth-parseFloat(getComputedStyle(v).paddingLeft)*2;return[w,Math.max(innerHeight-used-6*u,w*.5)]}
+v.style.minHeight="0";const used=v.offsetHeight;v.style.minHeight="";const w=v.clientWidth-parseFloat(getComputedStyle(v).paddingLeft)*2;return[w,Math.max(innerHeight-used-6*u,w*.42)]}
 function drawHive(){const RR=AR(),n=RR.length,prev=hiveSeen,now={},[W,H]=hiveRoom();let cols=8,k=0,best=0;
 for(let c=5;c<=20;c++){const last=n%c||c,q=Math.min(W/(c*46+25),H/(Math.ceil(n/c)*40+12)),fit=q*(last<c*.34?.92:1);if(fit>best*1.01){best=fit;k=q;cols=c}}
 const rows=Math.ceil(n/cols),vw=cols*46+25,vh=rows*40+12;k=Math.min(k,2.6*rem());
 $("hive").style.width=vw*k+"px";$("hive").style.height=vh*k+"px";$("hive").setAttribute("viewBox",`0 0 ${vw} ${vh}`);
 $("hive").innerHTML=RR.map((ru,i)=>{const row=i/cols|0,cx=24+(i%cols)*46+(row%2?23:0),cy=26+row*40,s=status(ru.id),full=s==="drilled"||s==="ready";now[ru.id]=s;
-return `<g data-id="${ru.id}" class="${prev&&full&&prev[ru.id]!=="drilled"&&prev[ru.id]!=="ready"?"pulse":""}"><title>${ru.id}: ${esc(ru.h)}</title>${cell(cx,cy,24,level(ru.id),"h"+i,full)}${s==="ready"?`<path d="M${cx+3} ${cy-9}l-9 11h6l-3 9 9-11h-6z" fill="#2a1a06" class="sh"/>`:""}<text class="no" x="${cx}" y="${cy+4.5}" text-anchor="middle">${ru.id}</text></g>`}).join("");hiveSeen=now}
+return `<g data-id="${ru.id}" role="img" aria-label="${ru.id}, ${fillTxt(ru.id)}" class="${prev&&full&&prev[ru.id]!=="drilled"&&prev[ru.id]!=="ready"?"pulse":""}"><title>${ru.id}: ${esc(ru.h)}</title>${cell(cx,cy,24,level(ru.id),"h"+i,full)}${s==="ready"?`<path d="M${cx+3} ${cy-9}l-9 11h6l-3 9 9-11h-6z" fill="#2a1a06" class="sh"/>`:""}<text class="no" x="${cx}" y="${cy+4.5}" text-anchor="middle">${ru.id}</text></g>`}).join("");hiveSeen=now}
 let hiveMsg="";
+/* redraw Home when the day, the part of the day or today's result changes while the app stays open */
+let homeKey="",weekDone=null;const homeState=()=>today()+[12,18].filter(h=>new Date().getHours()>=h).length+doneToday();
+const homeTick=()=>{if(document.visibilityState==="visible"&&curView==="home"&&homeState()!==homeKey)drawHome()};
+document.addEventListener("visibilitychange",homeTick);setInterval(homeTick,30000);addEventListener("opened",()=>{if(curView==="home")drawHome()});
+/* one honey cell per day, Monday to Sunday */
+function drawWeek(done){const s=practiced(),wd=(new Date().getDay()+6)%7,pop=done&&weekDone===false;weekDone=done;let n=0,saved=0;
+$("week").innerHTML=[..."MTWTFSS"].map((l,i)=>{const x=18+i*32,t=i===wd,f=t?done:i<wd&&s.has(dayStr(i-wd)),z=i<wd&&S.meta.fz.includes(dayStr(i-wd));if(f)n++;if(z)saved++;
+return `<g class="${t?"now":i>wd?"next":""}${f?" full":z?" froz":""}${t&&f&&pop?" pop":""}"><path d="M${x} 4l12.500 7.200v14.500l-12.500 7.200-12.500-7.200v-14.500z"/>${f?`<path class="tk" d="M${x-5.5} 18.500l3.800 4 7.500-8.500"/>`:z?`<path class="tk" d="M${x} 11v15M${x-6.5} 14.750l13 7.500M${x+6.5} 14.750l-13 7.500"/>`:""}<text x="${x}" y="52" font-size="13" text-anchor="middle">${l}</text></g>`}).join("");
+$("week").setAttribute("aria-label",`${done?"Today is done":"Today is not done yet"}. ${n} ${n===1?"day":"days"} practiced this week${saved?`, ${saved} saved by a honey jar`:""}.`)}
+/* the 3 jars beside the streak; when one was just used, a big one breaks where the bee stands, then the bee comes back */
+let smashing=0;
+function drawJars(on){const j=$("jars"),n=jars(dayStr(0).slice(0,7));j.hidden=!on||smashing;j.setAttribute("aria-label",`${n} of 3 honey jars left this month`);
+j.innerHTML=`<svg viewBox="8 6 300 94" aria-hidden="true">${[0,1,2].map(i=>`<g transform="translate(${i*104} 0)">${i<n?`<path d="M29 28C22 34 19 40 19 48V76Q19 90 33 90H67Q81 90 81 76V48C81 40 78 34 71 28Z" fill="#e3f1f2" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.500 46Q35 39 50 45T78.500 44V76Q78.500 87.500 67 87.500H33Q21.500 87.500 21.500 76Z" fill="#e89a00"/><path d="M21.500 46Q35 39 50 45T78.500 44V52Q64 47 50 53T21.500 54Z" fill="#ffc627"/><path d="M29 28C22 34 19 40 19 48V76Q19 90 33 90H67Q81 90 81 76V48C81 40 78 34 71 28Z" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="10" width="50" height="17" rx="5" fill="#2a1a06"/><path d="M30 60v14" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M4 88C1 80 10 78 18 78H80C92 77 99 82 97 89 95 97 82 95 70 96 52 98 40 95 26 97 12 98 6 95 4 88Z" fill="#e89a00" stroke="#2a1a06" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 50L27 62 36 44 47 64 57 55 66 68 79 54V76Q79 88 67 88H29Q17 88 17 76Z" fill="#e3f1f2" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.500 76Q34 71 48 76T76.500 76Q76.500 85.500 67 85.500H29Q19.500 85.500 19.500 76Z" fill="#e89a00"/><path d="M17 50L27 62 36 44 47 64 57 55 66 68 79 54V76Q79 88 67 88H29Q17 88 17 76Z" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 68v5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 84C40 82 58 82 64 84L68 92H30Z" fill="#e89a00"/><path d="M38 90h16" fill="none" stroke="#ffc627" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`).join("")}</svg>`}
+$("jars").addEventListener("click",()=>{$("hiveTxt").textContent="Miss a day and a jar breaks to save your streak. You get 3 new jars every month."});
+document.addEventListener("click",e=>{if(!e.target.closest("#jars,#hive")&&$("hiveTxt").textContent.startsWith("Miss a day"))$("hiveTxt").textContent=hiveMsg});
 const PARTY=[7,14,21,30,50,75,100,150,200,365];
 function drawHome(){const c={new:0,learning:0,drilled:0,ready:0},now=Date.now();AR().forEach(r=>c[status(r.id)]++);
 const due=AR().filter(r=>S.rules[r.id]?.seen&&S.rules[r.id].due<=now).length,full=c.drilled+c.ready;
-const alive=S.meta.last===today()||S.meta.last===(d=>{d.setDate(d.getDate()-1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})(new Date());
-$("homeBee").innerHTML=bee(S.meta.last===today()&&(PARTY.includes(S.meta.streak)||full===AR().length)?"party":!full&&!c.learning||alive&&S.meta.last!==today()?"hello":!alive?"sleepy":["cheer","honey","star"][new Date().getDate()%3],136);
-$("streak").textContent=alive&&S.meta.streak?`${S.meta.streak} day streak`:"Start a streak today";
+freeze();const done=doneToday(),on=alive(),hr=new Date().getHours();
+if(S.meta.smash&&!document.documentElement.classList.contains("opening")){smashing=S.meta.smash;S.meta.smash=0;touch("meta");setTimeout(()=>{smashing=0;if(curView==="home")drawHome()},3200)}
+$("homeBee").innerHTML=smashing?`<svg class="smash" width="8.5rem" height="8.5rem" viewBox="0 0 100 100" role="img" aria-label="A honey jar breaks"><g class="jb"><path d="M4 88C1 80 10 78 18 78H80C92 77 99 82 97 89 95 97 82 95 70 96 52 98 40 95 26 97 12 98 6 95 4 88Z" fill="#e89a00" stroke="#2a1a06" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 50L27 62 36 44 47 64 57 55 66 68 79 54V76Q79 88 67 88H29Q17 88 17 76Z" fill="#e3f1f2" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.500 76Q34 71 48 76T76.500 76Q76.500 85.500 67 85.500H29Q19.500 85.500 19.500 76Z" fill="#e89a00"/><path d="M17 50L27 62 36 44 47 64 57 55 66 68 79 54V76Q79 88 67 88H29Q17 88 17 76Z" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 68v5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 84C40 82 58 82 64 84L68 92H30Z" fill="#e89a00"/><path d="M38 90h16" fill="none" stroke="#ffc627" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jy" style="--x:-34%;--y:-18%;--r:-136deg"><path d="M0-9l8 15-15 2z" transform="translate(24 40) rotate(-30) scale(1)" fill="#e3f1f2" stroke="#2a1a06" stroke-width="4" stroke-linejoin="round"/></g><g class="jy" style="--x:-12%;--y:-32%;--r:-48deg"><path d="M0-9l8 15-15 2z" transform="translate(42 30) rotate(10) scale(1.1)" fill="#e3f1f2" stroke="#2a1a06" stroke-width="4" stroke-linejoin="round"/></g><g class="jy" style="--x:36%;--y:-21%;--r:144deg"><path d="M0-9l8 15-15 2z" transform="translate(74 38) rotate(60) scale(1)" fill="#e3f1f2" stroke="#2a1a06" stroke-width="4" stroke-linejoin="round"/></g><g class="jy" style="--x:-46%;--y:-3%;--r:-184deg"><path d="M0-9Q-7 0-7 4a7 7 0 0 0 14 0Q7 0 0-9Z" transform="translate(30 52) rotate(-50) scale(0.9)" fill="#e89a00" stroke="#2a1a06" stroke-width="4"/></g><g class="jy" style="--x:10%;--y:-27%;--r:40deg"><path d="M0-9Q-7 0-7 4a7 7 0 0 0 14 0Q7 0 0-9Z" transform="translate(56 36) rotate(10) scale(1)" fill="#e89a00" stroke="#2a1a06" stroke-width="4"/></g><g class="jy" style="--x:44%;--y:-6%;--r:176deg"><path d="M0-9Q-7 0-7 4a7 7 0 0 0 14 0Q7 0 0-9Z" transform="translate(80 54) rotate(60) scale(0.9)" fill="#e89a00" stroke="#2a1a06" stroke-width="4"/></g><g class="jy" style="--x:22%;--y:-41%;--r:88deg"><rect x="25" y="10" width="50" height="17" rx="5" fill="#2a1a06"/></g><g class="jf"><path d="M29 28C22 34 19 40 19 48V76Q19 90 33 90H67Q81 90 81 76V48C81 40 78 34 71 28Z" fill="#e3f1f2" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.500 46Q35 39 50 45T78.500 44V76Q78.500 87.500 67 87.500H33Q21.500 87.500 21.500 76Z" fill="#e89a00"/><path d="M21.500 46Q35 39 50 45T78.500 44V52Q64 47 50 53T21.500 54Z" fill="#ffc627"/><path d="M29 28C22 34 19 40 19 48V76Q19 90 33 90H67Q81 90 81 76V48C81 40 78 34 71 28Z" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="10" width="50" height="17" rx="5" fill="#2a1a06"/><path d="M30 60v14" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="jc"><path d="M66 30l-9 13 10 9-15 9 7 10-11 18" fill="none" stroke="#2a1a06" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 43l-15 3M52 61l-17-4" fill="none" stroke="#2a1a06" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>`:bee(done?(PARTY.includes(S.meta.streak)||full===AR().length?"party":["cheer","honey","star"][new Date().getDate()%3]):!full&&!c.learning?"hello":hr>=18?"mad":!on?"sleepy":hr>=12?"worried":"hello",136);
+homeKey=homeState();$("streak").textContent=smashing?`${smashing>1?smashing+" jars":"A jar"} saved your streak!`:on?`${S.meta.streak} day streak`:"Start a streak today";$("streak").classList.toggle("msg",!!smashing);drawJars(on);drawWeek(done);
 hiveMsg=$("hiveTxt").textContent=full||c.learning?`${full} ${full===1?"cell":"cells"} full, ${c.learning} filling`+(c.ready?`, ${c.ready} match-ready`:""):"Answer questions to fill your hive";
-$("dueTxt").textContent=due?`${due} due`:c.new?`${Math.min(8,c.new)} new rules`:"All caught up, keep it fresh";
+$("drillTxt").textContent=done?"Keep going":"Today’s drill";$("dueTxt").textContent=done?due?`Today is done, ${due} more due`:"Today is done, all caught up":due?`${due} due`:c.new&&newRulesLeft()?`${Math.min(newRulesLeft(),c.new)} new rules`:"All caught up, keep it fresh";
 drawHive()}
 const cellMsg=id=>`${id}: ${RM[id].h}`;
 /* mouse: hover shows the number, click opens. touch: first tap shows it, second tap opens */
@@ -719,6 +800,7 @@ let shape=wide()+"|"+big();
 const refit=()=>{const k=wide()+"|"+big();if(k!==shape){shape=k;if(["rules","home","prefs"].includes(curView)){route();return}}if(curView==="home")drawHive()};
 addEventListener("resize",refit);[wideMQ,bigMQ].forEach(m=>m.addEventListener("change",refit));
 document.fonts?.ready.then(()=>{if(curView==="home")drawHive()});
+let prefsFrom="home";$("prBack").addEventListener("click",()=>go(prefsFrom));
 $("goPrefs").addEventListener("click",()=>go("prefs"));
 $("moreQuick").addEventListener("click",()=>start("quick"));
 $("moreMist").addEventListener("click",()=>{if(AR().some(r=>S.rules[r.id]?.mk))start("mist");else go("practice")});
@@ -740,35 +822,35 @@ $("weakList").addEventListener("click",e=>{const p=e.target.closest("[data-pr]")
 /* ---------- rules ---------- */
 const GROUPS=[["G1","Safety"],["G2","Conduct"],["G3","Pre-MATCH"],["G4","Match play"],["T2","Replays"],["T3","Question Box"],["T4","Tournament"],["T6","Qualification"],["T7","Playoffs"],["T8","Dual Division"]];
 const inG=k=>AR().filter(r=>r.s.startsWith(k));
-const row=r=>`<button class="ri" data-id="${r.id}">${mini(r.id)}<b>${r.id}</b><span>${esc(r.h)}</span></button>`;
+const row=r=>`<button class="ri" data-id="${r.id}">${mini(r.id)}<b>${r.id}</b> <span>${esc(r.h)}<i class="vh">, ${fillTxt(r.id)}</i></span></button>`;
 function drawRules(){const q=$("search").value.trim().toLowerCase(),gs=GROUPS.filter(g=>inG(g[0]).length);
 $("combs").toggleAttribute("hidden",!!q);$("found").hidden=!q&&!big();
 if(q){const f=AR().filter(r=>(r.id+" "+r.h+" "+r.m).toLowerCase().includes(q));$("found").innerHTML=f.length?f.map(row).join(""):`<div class="verdict">${bee("search",110)}<p class="big">No rule matches that</p><p>Try a number like G42 or a word like pin.</p></div>`;return}
 const n=gs.length,W5=wide(),T4=!W5&&big(),rowsN=T4&&n>4?1+Math.ceil((n-4)/3):1;$("combs").setAttribute("viewBox",W5?`0 0 ${n>5?878:578} ${n>5?274:134}`:T4?`0 0 578 ${rowsN*140-6}`:`0 0 358 ${Math.ceil(n/2)*140-4}`);$("combs").style.maxWidth=W5?(n<6?"62%":"94%"):"";
 $("combs").innerHTML=gs.map(([k,t],i)=>{const cx=T4?(i<4?64+i*150:139+(i-4)%3*150):W5?64+(i<4?i:i-4)*150:n%2&&i===n-1?179:i%2?263:95,cy=T4?66+(i<4?0:1+((i-4)/3|0))*140:W5?66+(i>3?140:0):66+(i>>1)*140,rr=inG(k),f=rr.reduce((a,r)=>a+level(r.id),0)/rr.length;
-return `<g data-k="${k}" role="button" tabindex="0" aria-label="${k} ${t}, ${Math.round(f*100)} percent filled">${cell(cx,cy,64,f,"s"+k,f>.999)}<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="28">${k}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="14">${t}</text></g>`}).join("");
+return `<g data-k="${k}" role="button" tabindex="0" aria-label="${k} ${t}, ${Math.round(f*100)} percent filled">${cell(cx,cy,64,f,"s"+k,f>.999)}<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="28">${k}</text> <text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="14">${t}</text></g>`}).join("");
 $("found").innerHTML=big()?gs.map(([k,t])=>`<h2 class="gh">${k} ${t}</h2>${inG(k).map(row).join("")}`).join(""):""}
 $("search").addEventListener("input",drawRules);
 const openSec=e=>{const g=e.target.closest("g[data-k]");if(g)go("sec-"+g.dataset.k.toLowerCase())};
 $("combs").addEventListener("click",openSec);$("combs").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSec(e)}});
 $("found").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openRule(b.dataset.id)});
 function drawSec(k){const ss=SEC.filter(s=>s.k.startsWith(k)),g=GROUPS.find(x=>x[0]===k),rr=R.filter(r=>r.s.startsWith(k)),full=rr.filter(r=>level(r.id)===1).length;
-$("secBox").innerHTML=`<h1>${k} ${esc(g[1])}</h1><p style="margin:2px 0 0.875rem">${full} of ${rr.length} cells full</p><button class="rowbtn dark" id="secGo"><span class="hx">${ICO.hex}</span><span><b>Practice this section</b><small>${Math.min(16,rr.length*2)} questions</small></span></button>`
+$("secBox").innerHTML=`<h1>${k} ${esc(g[1])}</h1><p style="margin:2px 0 0.875rem">${full} of ${rr.length} cells full</p>${rr.some(r=>on(r.id))?`<button class="rowbtn dark" id="secGo"><span class="hx">${ICO.hex}</span><span><b>Practice this section</b><small>${Math.min(16,rr.length*2)} questions</small></span></button>`:`<p class="small soft">You’re practicing G rules only. You can change that in Settings.</p>`}`
 +ss.map(s=>`<h2 class="sub" style="margin-top:1.25rem">${ss.length>1?esc(s.t):"Rules"}</h2><div class="list">${rr.filter(r=>r.s===s.k).map(row).join("")}</div>`).join("");
-$("secGo").onclick=()=>start("section",{sec:k})}
+if($("secGo"))$("secGo").onclick=()=>start("section",{sec:k})}
 $("secBox").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openRule(b.dataset.id)});
 const stLabel={new:"Not started",learning:"Filling",drilled:"Full",ready:"Full and match-ready"};
 function drawRule(id){const r=RM[id],st=S.rules[id],nq=qsFor(id).length,k=r.s.slice(0,2),f=level(id);
-if(!returnTo||returnTo.startsWith("rule-"))returnTo="sec-"+k.toLowerCase();
+if(!returnTo||returnTo.startsWith("rule-")||(returnTo==="play"&&!sess))returnTo="sec-"+k.toLowerCase();
 const nm=returnTo==="play"&&sess?"Back to question":returnTo==="home"?"Home":returnTo==="weak"?"Weak spots":returnTo.startsWith("sec-")?returnTo.slice(4).toUpperCase()+" "+GROUPS.find(g=>g[0]===returnTo.slice(4).toUpperCase())[1]:"Rules";
 $("rpBack").lastElementChild.textContent=nm;
 $("rpBox").innerHTML=`<div class="rhead"><svg width="4.25rem" height="4.875rem" viewBox="0 0 45 51" aria-hidden="true">${cell(22.5,25.5,24,f,"rp",f===1)}</svg><div><h1>${id}</h1><p>${esc(r.h)}</p></div></div>
-<p class="meta">${stLabel[status(id)]}. Manual page ${r.p}.${st?.wrong?` Missed ${st.wrong} ${st.wrong===1?"time":"times"}.`:""}</p>
-<div class="card"><h2>What it means</h2><p>${esc(r.m)}</p>${r.v?`<p><b>Violation:</b> ${esc(r.v)}</p>`:""}<p class="small soft">Summary in plain words. The manual’s text is the authority.</p></div>
+<p class="meta">${st&&stale(st)?"Full, but due for a check":stLabel[status(id)]}.${status(id)==="learning"&&!st.dr?` Typed right on ${Math.min(3,st.days.length)} of 3 days.`:""} Manual page ${r.p}.${st?.wrong?` Missed ${st.wrong} ${st.wrong===1?"time":"times"}.`:""}</p>
+<div class="card"><h2>What it means</h2><p>${esc(r.m)}</p>${r.v?`<h3 class="vh3">Violation</h3><p class="steps">${steps(r.v)}</p>`:""}<p class="small soft">Summary in plain words. The manual’s text is the authority.</p></div>
 <div class="card man"><h2>In the manual</h2><div id="cropWrap"><p class="small soft">Loading…</p></div><p class="small"><a href="${MANUAL}" target="_blank" rel="noopener">Open the manual PDF</a> and go to page ${r.p}</p></div>
-${nq&&!sess?`<button class="main" id="rpGo" style="margin-top:1rem">Practice ${id}</button>`:""}`;
+${nq&&!sess?on(id)?`<button class="main" id="rpGo" style="margin-top:1rem">Practice ${id}</button>`:`<p class="small soft" style="margin-top:1rem">You’re practicing G rules only. You can change that in Settings.</p>`:""}`;
 $("rpGo")?.addEventListener("click",()=>start("rule",{id}));showCrop(id)}
-$("rpBack").addEventListener("click",()=>go(returnTo==="play"&&!sess?"home":returnTo||"rules"));
+$("rpBack").addEventListener("click",()=>go(returnTo||"rules"));
 
 /* ---------- session engine ---------- */
 let sess=null,lastRes=null,tmr=null;
@@ -783,12 +865,12 @@ for(let k=0;k<3;k++)for(const id of shuf(ids))items.push({rule:id,fmt:k===0?"mc"
 else if(mode==="qbox"){items=shuf(QB).map(q=>({qb:q,fmt:"qbox"}))}
 else if(mode==="section"){const ids=AR().filter(r=>r.s.startsWith(opts.sec)).map(r=>r.id);for(let k=0;k<2;k++)for(const id of shuf(ids))items.push({rule:id});items=spread(items).slice(0,16)}
 else if(mode==="rule"){items=[{rule:opts.id,fmt:"mc"},{rule:opts.id,fmt:"yn"},{rule:opts.id,fmt:"type"},{rule:opts.id,fmt:"yn"}]}
-else if(mode==="list"){items=shuf(opts.ids.flatMap(id=>[{rule:id,fmt:"mc"},{rule:id,fmt:"type"}]))}
+else if(mode==="list"){items=shuf(opts.ids.filter(on).flatMap(id=>[{rule:id,fmt:"mc"},{rule:id,fmt:"type"}]))}
 if(!items.length)return;
-if(mode==="drill"){const fresh=new Set(items.filter(it=>status(it.rule)==="new").map(it=>it.rule));S.meta.nn+=fresh.size;touch("meta")}
+delete spot.play;
 const from=location.hash.slice(1);
 sess={mode,from:["play","results"].includes(from)?"home":from,items,i:0,res:[],used:new Set(),start:Date.now(),deadline:mode==="mock"&&PACE[S.meta.pace]?Date.now()+20*60e3:0};
-stepStreak();go("play");next()}
+go("play");next()}
 function next(){clearTimers();
 if(!sess)return;
 if(sess.i>=sess.items.length){finish();return}
@@ -804,25 +886,25 @@ function clearTimers(){clearInterval(tmr);tmr=null}
 const stepName={mc:"Which rule?",two:"Look-alikes",type:"From memory",yn:"Quick check",meaning:"What does it cover?",qbox:"Question Box prep"};
 function render(){const c=sess.cur,{q,fmt}=c,n=sess.items.length;
 $("pCount").textContent=`${sess.i+1}/${n}`;$("pProg").style.width=(sess.i/n*100)+"%";
-let head="",body="";const sit=`<p class="sit">${esc(q.text)}</p>`,gov=q.kind==="situation";
-if(fmt==="meaning")head=`<p class="ask">What does this rule cover?</p><p class="sit num">${esc(keyOf(q))}</p>`;
-else if(fmt==="qbox")head=`<p class="ask">Question Box prep</p>${sit}`;
+let head="",body="";const sit=`<p class="sit" role="heading" aria-level="1" aria-describedby="askTxt">${esc(q.text)}</p>`,gov=q.kind==="situation";
+if(fmt==="meaning")head=`<p class="ask" id="askTxt">What does this rule cover?</p><p class="sit num" role="heading" aria-level="1" aria-describedby="askTxt">${esc(keyOf(q))}</p>`;
+else if(fmt==="qbox")head=`<p class="ask" id="askTxt">Question Box prep</p>${sit}`;
 else if(fmt==="yn"){c.ynRule=q.answer==="NONE"?q.related:(Math.random()<.5?q.answer:pick(dist(q)));
-head=`<p class="ask">Quick check</p>${sit}<p style="font-weight:700;margin:-0.25rem 0 0.75rem">${gov?`Is this covered by ${esc(c.ynRule)}?`:`Does this break ${esc(c.ynRule)}?`}</p>`}
-else head=`<p class="ask">${fmt==="type"?"From memory: type the rule number":fmt==="two"?"Look-alikes: which one is it?":gov?"Which rule covers this?":"Which rule applies?"}</p>${sit}`;
+head=`<p class="ask" id="askTxt">Quick check</p>${sit}<p style="font-weight:700;margin:-0.25rem 0 0.75rem">${gov?`Is this covered by ${esc(c.ynRule)}?`:`Does this break ${esc(c.ynRule)}?`}</p>`}
+else head=`<p class="ask" id="askTxt">${fmt==="type"?"From memory: type the rule number":fmt==="two"?"Look-alikes: which one is it?":gov?"Which rule covers this?":"Which rule applies?"}</p>${sit}`;
 const pace=PACE[S.meta.pace],timed=pace&&sess.mode!=="mock";c.timed=timed;
 if(fmt==="type")body=`<div class="typed" id="typed" aria-live="polite"></div><div class="pad" id="pad"><button class="lt" data-k="G" aria-pressed="false">G</button><button class="lt" data-k="T" aria-pressed="false"${S.meta.gonly?" hidden":""}>T</button><button class="nv" data-k="NONE"${S.meta.gonly?' style="grid-column:span 2"':""}>No violation</button>${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-k="${d}">${d}</button>`).join("")}<button data-k="del" aria-label="Delete">${ICO.del}</button><button data-k="0">0</button><button class="go" data-k="ok">Check</button></div>`;
 else{const o=optionsFor(c);c.opts=o;
 body=`<div class="opts${fmt==="meaning"||fmt==="qbox"?" text":fmt==="yn"?" pair":""}" id="opts">${o.map(x=>`<button data-v="${esc(x.v)}">${esc(x.label)}</button>`).join("")}</div>`}
-const guess=sess.mode==="mock"||fmt==="meaning"||fmt==="qbox"?"":`<label class="guess"><input type="checkbox" id="guess">I’m guessing</label>`;
-$("qBox").innerHTML=`<div class="lhs">`+head+(timed?`<div class="timer read" id="timer"><i></i></div>`:sess.deadline?`<p class="small" id="mockClock" style="font-weight:700;margin-bottom:0.625rem"></p>`:"")+`<div id="ansArea">${body}${guess}</div></div><div id="fbArea"><div class="idle">${bee(fmt==="qbox"?"ask":mood("more"),150,c.side=side())}<b>${sess.mode==="mock"?"Exam in progress":"What’s your call?"}</b><p>${sess.mode==="mock"?"You’ll see your mistakes at the end.":"The explanation shows up here."}</p><p class="small keys">${fmt==="type"?"Type it on your keyboard, then press Enter. N means no violation.":fmt==="yn"?"Press Y or N to answer.":`Press 1 to ${c.opts.length} to answer.`}${guess?" Press ? if you’re guessing.":""}</p></div></div>`;
+const guess=sess.mode==="mock"||fmt==="meaning"||fmt==="qbox"?"":`<label class="guess"><input type="checkbox" id="guess"><span>I’m guessing${new Set(sess.items.map(i=>i.rule)).size<5?"":` <small>less honey, smaller loss</small>`}</span></label>`;
+$("qBox").innerHTML=`<div class="lhs">`+head+(timed?`<div class="timer read" id="timer"><i></i></div>`:sess.deadline?`<p class="small" id="mockClock" style="font-weight:700;margin-bottom:0.625rem"></p>`:"")+`<div id="ansArea">${guess}${body}</div></div><div id="fbArea"><div class="idle">${bee(fmt==="qbox"?"ask":mood("more"),150,c.side=side())}<b>${sess.mode==="mock"?"Exam in progress":"What’s your call?"}</b><p>${sess.mode==="mock"?"You’ll see your mistakes at the end.":"The explanation shows up here."}</p><p class="small keys">${fmt==="type"?"Type it on your keyboard, then press Enter. N means no violation.":fmt==="yn"?"Press Y or N to answer.":`Press 1 to ${c.opts.length} to answer.`}${guess?" Press ? if you’re guessing.":""}</p></div></div>`;
 c.typed="";c.letter=S.meta.gonly&&fmt==="type"?"G":"";
 if(fmt==="type")drawTyped();
-scrollTo(0,0);bindAnswer();
+if(curView==="play")scrollTo(0,0);bindAnswer();if(curView==="play"&&location.hash==="#play")land("play");
 if(timed)runTimer(c,pace);else c.t0=Date.now();
 if(sess.deadline)runMockClock()}
 /* after answering, keep only the rows that matter (at most 3) */
-function tidy(box,fmt){if(!box||fmt==="yn")return;const max=fmt==="meaning"||fmt==="qbox"||fmt==="pen"?2:3,b=[...box.querySelectorAll("button")];let left=b.length;
+function tidy(box,fmt){if(!box||fmt==="yn")return;const max=fmt==="meaning"||fmt==="qbox"||fmt==="pen"||!big()?2:3,b=[...box.querySelectorAll("button")];let left=b.length;
 for(const x of b.reverse())if(left>max&&!x.classList.contains("right")&&!x.classList.contains("wrong")){x.hidden=true;left--}}
 function penOpts(a){const v=RM[a].v,sec=RM[a].s,seen=new Set([v]),o=[];
 for(const r of shuf(AR().filter(r=>r.s===sec)).concat(shuf(AR()))){if(r.v&&!seen.has(r.v)){seen.add(r.v);o.push(r.v)}if(o.length>=3)break}
@@ -839,17 +921,18 @@ if(fmt==="yn")return[{v:"yes",label:"Yes"},{v:"no",label:"No"}];
 const set=shuf([q.answer==="NONE"?q.related:q.answer,...dist(q).filter(d=>d!==q.related||q.answer!=="NONE")].filter((v,i,a)=>a.indexOf(v)===i)).slice(0,4);
 if(q.answer!=="NONE"&&!set.includes(q.answer))set[0]=q.answer;
 const opts=shuf(set).map(v=>({v,label:v}));return q.kind==="situation"?opts:[...opts,{v:"NONE",label:"No violation",wide:true}]}
-function runTimer(c,pace){const words=(c.q.text||"").split(/\s+/).length,read=Math.max(3,words/4)*pace,ans=(ANS[c.fmt]||5)*pace;
+function runTimer(c,pace){const words=c.fmt==="meaning"?1:(c.q.text||"").split(/\s+/).length,read=Math.max(3,words/4)*pace,ans=(ANS[c.fmt]||5)*pace;
 const area=$("ansArea");area.style.visibility="hidden";const bar=$("timer").firstElementChild;let phase="read",t0=Date.now();
 const skip=document.createElement("button");skip.className="pill line";skip.textContent="I've read it";skip.style.alignSelf="flex-start";skip.onclick=()=>{t0=Date.now()-read*1000};$("timer").after(skip);
 tmr=setInterval(()=>{const el=(Date.now()-t0)/1000;
 if(phase==="read"){bar.style.transform=`scaleX(${Math.max(0,1-el/read)})`;if(el>=read){phase="ans";t0=Date.now();area.style.visibility="visible";skip.remove();$("timer").classList.remove("read");c.t0=Date.now()}}
 else{const left=1-el/ans;bar.style.transform=`scaleX(${Math.max(0,left)})`;bar.style.background=left<.3?"var(--bad)":"var(--amber)";if(el>=ans){clearTimers();answer(null,true)}}},50)}
-function runMockClock(){const el=$("mockClock");const f=()=>{const left=sess.deadline-Date.now();if(left<=0){clearTimers();finish();return}el.textContent=`Time left ${Math.floor(left/60e3)}:${String(Math.floor(left/1e3)%60).padStart(2,"0")}`};f();tmr=setInterval(f,500)}
+function runMockClock(){const el=$("mockClock");const f=()=>{const left=sess.deadline-Date.now();if(left<=0){clearTimers();finish();return}el.textContent=`Time left ${Math.floor(left/60e3)}:${String(Math.floor(left/1e3)%60).padStart(2,"0")}`};tmr=setInterval(f,500);f()}
 function drawTyped(){const c=sess.cur;if(c.typed==="NONE"){$("typed").innerHTML=`<span class="none">No violation</span>`;return}
 const ch=[c.letter||"",...c.typed.padEnd(3," ").slice(0,3)];$("typed").innerHTML=ch.map(x=>`<span class="${x.trim()?"":"e"}">${x.trim()?esc(x):""}</span>`).join("");
 document.querySelectorAll("#pad .lt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===c.letter))}
 function key(k){const c=sess?.cur;if(!c||c.answered||c.fmt!=="type")return;
+if(k==="T"&&S.meta.gonly)return;
 if(k==="G"||k==="T"){c.letter=k;if(c.typed==="NONE")c.typed=""}
 else if(k==="NONE"){c.typed="NONE";c.letter=""}
 else if(k==="del"){if(c.typed==="NONE")c.typed="";else if(c.typed)c.typed=c.typed.slice(0,-1);else c.letter=""}
@@ -867,16 +950,17 @@ else if(fmt==="pen"){right=RM[q.answer].v;ok=v===right}
 else if(fmt==="yn"){const isV=q.answer!=="NONE"&&q.answer===c.ynRule;right=isV?"yes":"no";ok=v===right}
 else{right=q.answer;ok=v===right}
 const first=!S.meta.seen.includes(q.id),sure=!($("guess")?.checked),fast=c.timed&&!timeout;
-sess.res.push({q,fmt,ok,v,timeout,rule:it2rule(c)});
-if(sess.mode!=="mock"&&fmt!=="qbox")record(q,fmt,ok,sure,fast);
-if(sess.mode==="mock"&&!ok){const r=rs(keyOf(q));r.mk=true;r.miss=3;touch(keyOf(q))}
+sess.res.push({q,fmt,ok,v,timeout,yn:c.ynRule,rule:it2rule(c)});
+if(sess.mode==="drill"&&status(keyOf(q))==="new"){newRulesLeft();S.meta.nn++;touch("meta")}
+if(fmt!=="qbox")record(q,fmt,ok,sure,fast);
 if(!ok&&(sess.mode==="drill"||sess.mode==="section")&&sess.items.length<30){const pos=Math.min(sess.items.length,sess.i+3+(Math.random()*3|0));sess.items.splice(pos,0,{rule:c.it.rule})}
 if(sess.mode==="mock"){sess.i++;next();return}
-document.querySelectorAll("#opts button").forEach(b=>{if(b.dataset.v===right)b.classList.add("right");else if(b.dataset.v===v){b.classList.add("wrong");if(fmt!=="yn")b.append(": your answer")}b.disabled=true});
+document.querySelectorAll("#opts button").forEach(b=>{if(b.dataset.v===right){b.classList.add("right");if(!ok&&fmt!=="yn")b.append(": correct")}else if(b.dataset.v===v){b.classList.add("wrong");if(fmt!=="yn")b.append(": your answer")}b.disabled=true});
 tidy($("opts"),fmt);
-if(fmt==="type"){const nm=x=>x==="NONE"?"No violation":esc(x);$("ansArea").innerHTML=`<div class="opts"><button class="right" disabled>${nm(right)}</button>${ok||timeout?"":`<button class="wrong" disabled>${nm(v)}: your answer</button>`}</div>`}
+if(fmt==="type"){const nm=x=>x==="NONE"?"No violation":esc(x);$("ansArea").innerHTML=`<div class="opts"><button class="right" disabled>${nm(right)}${ok?"":": correct"}</button>${ok||timeout?"":`<button class="wrong" disabled>${nm(v)}: your answer</button>`}</div>`}
 $("guess")?.closest("label")?.remove();
 feedback(c,ok,v,right,timeout,first)}
+const picked=(fmt,v,yn,q)=>fmt==="qbox"?`You picked: ${q.opts[v]}`:fmt==="yn"?`You said ${v==="yes"?"yes":"no"} to ${yn}: ${RM[yn].h}`:v==="NONE"?"You picked No violation":RM[v]?`You picked ${v}: ${RM[v].h}`:`You typed ${v}, which isn’t a G or T rule`;
 const it2rule=c=>c.q.rules?c.q.rules[0]:keyOf(c.q);
 
 function feedback(c,ok,v,right,timeout,firstTime){const{q,fmt}=c,id=fmt==="qbox"?(q.rules||[]).find(x=>RM[x]):keyOf(q),ru=RM[id],gov=q.kind==="situation",none=q.answer==="NONE";
@@ -889,32 +973,33 @@ const tags=[];
 if(fmt!=="meaning"){tags.push(q.basis==="note"?`<span class="tag note">Manual’s note, guidance only</span>`:`<span class="tag">Rule text</span>`);if(q.refcall)tags.push(`<span class="tag ref">Referee’s call</span>`);if(firstTime)tags.push(`<span class="tag">New to you</span>`)}
 const callable=fmt!=="qbox"&&fmt!=="meaning"&&!none&&!!RM[q.answer]?.v;
 $("fbArea").innerHTML=`<div class="verdict" role="status">${bee(ok?mood("right"):timeout?"timeout":mood("wrong"),112,c.side)}<p class="big">${ok?"Correct!":timeout?"Time’s up!":"Not quite!"}</p><p>${esc(sub)}</p></div>
-<div class="card why">${ru&&fmt!=="qbox"?`<h3>${none?"Looks like ":""}${id}: ${esc(ru.h)}</h3>`:`<h3>Why</h3>`}<p>${esc(fmt==="meaning"?ru.m:q.explain)}</p><div class="tags">${tags.join("")}</div>
+<div class="card why">${ru&&fmt!=="qbox"?`<h3 aria-level="2">${none?"Looks like ":""}${id}: ${esc(ru.h)}</h3>`:`<h3 aria-level="2">Why</h3>`}<p>${esc(fmt==="meaning"?ru.m:q.explain)}</p>${!ok&&!timeout&&fmt!=="qbox"&&!(fmt==="yn"&&c.ynRule===id)?`<p class="pk">${esc(picked(fmt,v,c.ynRule,q))}.</p>`:""}<div class="tags">${tags.join("")}</div>
 <div class="acts">${callable?`<button class="pill" id="fbCall">What’s the call?</button>`:""}${ru?`<button class="pill line" id="fbRule">Rule page</button>`:""}<button class="link" id="fbFlag">Something’s wrong</button></div><div id="callBox"></div></div>
 <div class="foot"><button class="main" id="nextBtn">${sess.i+1<sess.items.length?"Next question":"See results"}</button></div>`;
 $("fbRule")?.addEventListener("click",()=>openRule(id));
 $("fbFlag").addEventListener("click",()=>openFlag(q,fmt));
 $("fbCall")?.addEventListener("click",()=>{const a=q.answer;$("fbCall").remove();
-$("callBox").innerHTML=`<h3 style="margin:1rem 0 0.625rem">What’s the penalty for ${a}?</h3><div class="opts text" id="callOpts">${penOpts(a).map(x=>`<button data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div><div id="callFb"></div>`;
+$("callBox").innerHTML=`<h3 style="margin:1rem 0 0.625rem">What’s the penalty for ${a}?</h3><div class="opts text" id="callOpts">${penOpts(a).map(x=>`<button data-v="${esc(x)}">${steps(x)}</button>`).join("")}</div><div id="callFb"></div>`;
 reveal($("callBox"));
 $("callOpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const rt=RM[a].v,good=b.dataset.v===rt;
-$("callOpts").querySelectorAll("button").forEach(x=>{if(x.dataset.v===rt)x.classList.add("right");else if(x===b)x.classList.add("wrong");x.disabled=true});tidy($("callOpts"),"pen");
-$("callFb").innerHTML=`<p style="margin-top:0.625rem"><b>${good?"Correct!":"Not quite!"}</b> That’s the full Violation line for ${a}. Which level applies depends on the situation and the REFEREE. This doesn’t count toward your hive.</p>`;$("nextBtn").focus({preventScroll:true})})});
-$("nextBtn").addEventListener("click",()=>{sess.i++;next()});
+$("callOpts").querySelectorAll("button").forEach(x=>{if(x.dataset.v===rt){x.classList.add("right");if(!good)x.insertAdjacentHTML("beforeend",`<span class="st lb">Correct</span>`)}else if(x===b){x.classList.add("wrong");x.insertAdjacentHTML("beforeend",`<span class="st lb">Your answer</span>`)}x.disabled=true});tidy($("callOpts"),"pen");
+$("callFb").innerHTML=`<p style="margin-top:0.625rem"><b>${good?"Correct!":"Not quite!"}</b> Those are the penalties ${a} lists. Which level applies depends on the situation and the REFEREE. This doesn’t count toward your hive.</p>`;$("nextBtn").focus({preventScroll:true})})});
+$("nextBtn").addEventListener("click",()=>{if(sess){sess.i++;next()}});
 $("pProg").style.width=((sess.i+1)/sess.items.length*100)+"%";
 $("nextBtn").focus({preventScroll:true});reveal(document.querySelector("#fbArea .why"))}
 /* scroll just enough to show el above the sticky button, without hiding its top */
 const twoPane=()=>matchMedia("(min-width:760px) and (min-aspect-ratio:11/10)").matches;
 function reveal(el){const r=el.getBoundingClientRect(),u=rem();if(twoPane()){if(r.bottom>innerHeight)el.scrollIntoView({block:"nearest",behavior:"smooth"});return}
-const by=Math.min(r.bottom-(innerHeight-90*u),r.top-190*u);if(by>4)scrollBy({top:by,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+const sit=!big()&&el.matches(".why")&&document.querySelector("#qBox .sit"),by=Math.min(r.bottom-(innerHeight-90*u),r.top-190*u,sit?sit.getBoundingClientRect().top-8*u:1e4);if(by>4)scrollBy({top:by,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function countUp(el){if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const m=el.textContent.match(/^(\d+) \/ (\d+)$/);if(!m)return;
 const end=+m[1],tot=m[2],t0=performance.now(),dur=Math.min(700,200+end*25);el.textContent=`0 / ${tot}`;
 const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur)),v=Math.round(end*(1-(1-k)**3));el.textContent=`${v} / ${tot}`;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{el.textContent=`${end} / ${tot}`},dur+120)}
 const modeName={drill:"Today’s drill",mock:"Mock exam",twins:"Twins",quick:"Quick 5",mist:"Mistakes",qbox:"Question Box prep",section:"Section practice",rule:"Rule practice",list:"Practice"};
-function finish(){clearTimers();const s=sess;sess=null;
+/* early: closed with the X. Today only counts when every question was answered (or the exam clock ran out) */
+function finish(early){clearTimers();freeze();const s=sess;sess=null;if(s.res.length&&(early!==true||s.res.length>=s.items.length))stepStreak();
 const ok=s.res.filter(r=>r.ok).length,mock=s.mode==="mock",n=mock?s.items.length:s.res.length,pass=mock?ok>=22:ok/n>=.7,wrong=s.res.filter(r=>!r.ok);
 const face=s.mode==="qbox"&&wrong.length?"ask":mock?(pass?"trophy":"oops"):!wrong.length?"star":mood(pass?"good":"more");
-let html=`<div class="rl"><div class="verdict" style="padding-top:1.25rem"><b>${modeName[s.mode]}</b>${bee(face,140)}<p class="score">${ok} / ${n}</p>`;
+let html=`<div class="rl"><div class="verdict" role="group" aria-label="${modeName[s.mode]}: ${ok} of ${n} right" style="padding-top:1.25rem"><b role="heading" aria-level="1">${modeName[s.mode]}</b>${bee(face,140)}<p class="score">${ok} / ${n}</p>`;
 if(mock){S.meta.mocks=[...(S.meta.mocks||[]),{d:today(),s:ok,n}].slice(-10);touch("meta");
 html+=`<span class="stamp ${pass?"y":"n"}">${pass?"Passed":"Not passed"}, 22 needed</span>${s.res.length<n?`<p class="small" style="margin-top:0.375rem">${n-s.res.length} unanswered when time ran out</p>`:""}`}
 else html+=`<p>${wrong.length?`${wrong.length} to look at again`:"No mistakes!"}</p>`;
@@ -923,7 +1008,7 @@ if(mock){const by={};s.res.forEach(r=>{const k=RM[keyOf(r.q)].s;(by[k]=by[k]||[0
 html+=`<h2 class="sub">By section</h2><div class="bars">${SEC.filter(x=>by[x.k]).map(x=>`<div class="br"><span>${esc(x.t)}</span><i><s style="width:${by[x.k][0]/by[x.k][1]*100}%"></s></i><span>${by[x.k][0]}/${by[x.k][1]}</span></div>`).join("")}</div>`}
 html+=`</div>`;
 const ids=[...new Set(wrong.filter(r=>r.fmt!=="qbox").map(r=>keyOf(r.q)))];
-if(wrong.length)html+=`<div class="rr"><h2 class="sub">Your mistakes</h2><div class="list">${wrong.map(r=>{const q=r.q;return `<div class="card" style="margin:0"><h3>${r.fmt==="qbox"?esc(q.opts[q.correct]):q.answer==="NONE"?`No violation (looks like ${esc(q.related)})`:`${esc(q.answer)}: ${esc(RM[q.answer]?.h)}`}</h3><p class="small">${esc(q.text)}</p><p class="small soft">${esc(q.explain)}</p></div>`}).join("")}</div></div>`;
+if(wrong.length)html+=`<div class="rr"><h2 class="sub">Your mistakes</h2><div class="list">${wrong.map(r=>{const q=r.q;return `<div class="card" style="margin:0"><h3>${r.fmt==="qbox"?esc(q.opts[q.correct]):q.answer==="NONE"?`No violation (looks like ${esc(q.related)})`:`${esc(q.answer)}: ${esc(RM[q.answer]?.h)}`}</h3><p class="small">${esc(q.text)}</p><p class="small pk">${r.timeout?"Time ran out":esc(picked(r.fmt,r.v,r.yn,q))}.</p><p class="small soft">${esc(q.explain)}</p></div>`}).join("")}</div></div>`;
 html+=`<div class="foot" style="display:flex;gap:0.625rem">${ids.length?`<button class="main" id="practWrong" style="flex:2">Practice ${ids.length===1?"it again":`these ${ids.length}`}</button>`:""}<button class="main${ids.length?" alt":""}" id="resHome" style="flex:1">Done</button></div>`;
 lastRes={ids,ok,n,mode:s.mode,pass,mock,face};$("resBox").innerHTML=html;$("resBox").classList.toggle("solo",!wrong.length&&!mock);
 $("practWrong")?.addEventListener("click",()=>start("list",{ids}));
@@ -958,11 +1043,11 @@ x.font="700 42px Poppins, sans-serif";const pw=x.measureText(line).width+84;box(
 const rr=AR(),cols=rr.length>45?9:8,rows=Math.ceil(rr.length/cols),vw=cols*46+25,vh=rows*40+12,hw=rr.length>45?430:470,hh=hw*vh/vw;
 const hv=`<svg width="0.0625rem" height="0.0625rem" viewBox="0 0 ${vw} ${vh}">${rr.map((q,i)=>{const ro=i/cols|0;return cell(24+(i%cols)*46+(ro%2?23:0),26+ro*40,24,level(q.id),"z"+i,level(q.id)===1)}).join("")}</svg>`;
 x.drawImage(await svgImg(hv,Math.round(hw*2),Math.round(hh*2)),540-hw/2,Y+906,hw,hh);
-const full=rr.filter(q=>level(q.id)===1).length,st=S.meta.streak;
+const full=rr.filter(q=>level(q.id)===1).length,st=alive()?S.meta.streak:0;
 say(`${full} of ${rr.length} rules learned${st>1?`, ${st} day streak`:""}`,Y+906+hh+52,32,600);
 /* brand */
 const by=Y+H-140;x.strokeStyle=dark?"#6a4a1c":"#efd9a4";x.lineWidth=4;x.setLineDash([14,12]);x.beginPath();x.moveTo(X+56,by-24);x.lineTo(X+W-56,by-24);x.stroke();x.setLineDash([]);
-x.save();box(X+56,by+2,96,96,24);x.clip();x.drawImage(await loadImg("icon-192.png"),X+56,by+2,96,96);x.restore();
+x.save();box(X+56,by+2,96,96,24);x.clip();x.drawImage(await loadImg("images/icons/icon-192.png"),X+56,by+2,96,96);x.restore();
 say("BuzzRef",by+48,46,700,fg,"left",X+176);say("Learn the BIOBUZZ rules",by+88,26,500,fg,"left",X+176);
 x.font="700 34px Poppins, sans-serif";const tw=x.measureText("B-Robo 19115").width+52;box(X+W-56-tw,by+18,tw,64,18);x.fillStyle=dark?"#ffc627":ink;x.fill();say("B-Robo 19115",by+62,34,700,dark?ink:"#fff8e6","center",X+W-56-tw/2);
 return new Promise(res=>c.toBlob(res,"image/png"))}
@@ -977,13 +1062,15 @@ $("shareDlg").addEventListener("click",e=>{if(e.target===$("shareDlg"))$("shareD
 $("shareGo").addEventListener("click",async()=>{if(!shareBlob)return;const name=`buzzref-${lastRes.mode}-${lastRes.ok}-of-${lastRes.n}.png`,f=new File([shareBlob],name,{type:"image/png"});
 if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
 const a=document.createElement("a");a.href=URL.createObjectURL(shareBlob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);$("shareMsg").textContent="Saved to your downloads"});
-$("quit").addEventListener("click",()=>{clearTimers();if(sess&&sess.res.length&&sess.mode!=="mock")finish();else{const f=sess?.from||"home";sess=null;go(f)}});
+$("quit").addEventListener("click",()=>{clearTimers();if(sess&&sess.res.length&&sess.mode!=="mock")finish(true);else{const f=sess?.from||"home";sess=null;go(f)}});
 
-addEventListener("keydown",e=>{if(!cur("play")||!sess?.cur||e.target.matches("input:not([type=checkbox]),textarea")||$("flagDlg").open)return;const c=sess.cur;
+addEventListener("keydown",e=>{if(!cur("play")||!sess?.cur||e.target.matches("input:not([type=checkbox]),textarea")||$("flagDlg").open||(e.repeat&&e.key!=="Backspace"))return;const c=sess.cur;
+if(e.key==="Enter"&&e.target.closest("button")&&!e.target.closest("#pad"))return;
 if(c.answered){if(e.key==="Enter"){e.preventDefault();$("nextBtn")?.click()}return}
+if($("ansArea").style.visibility==="hidden")return;
 if(e.key==="?"){$("guess")?.click();return}
 if(e.ctrlKey||e.metaKey||e.altKey)return;
-if(c.fmt==="type"){const k=e.key.toUpperCase();if(k==="G"||k==="T"||/^\d$/.test(k))key(k);else if(e.key==="Backspace")key("del");else if(e.key==="Enter")key("ok");else if(k==="N")key("NONE");return}
+if(c.fmt==="type"){const k=e.key.toUpperCase();if(k==="G"||k==="T"||/^\d$/.test(k))key(k);else if(e.key==="Backspace")key("del");else if(e.key==="Enter"){e.preventDefault();key("ok")}else if(k==="N")key("NONE");return}
 const btns=[...document.querySelectorAll("#opts button")];const n=parseInt(e.key,10);if(n>=1&&n<=btns.length)btns[n-1].click();
 if(c.fmt==="yn"){if(e.key.toLowerCase()==="y")btns[0]?.click();if(e.key.toLowerCase()==="n")btns[1]?.click()}});
 
@@ -994,8 +1081,10 @@ const idbSet=async(k,v)=>{const d=await idb();return new Promise((r,j)=>{const t
 const idbDel=async k=>{const d=await idb();return new Promise(r=>{const t=d.transaction("f","readwrite");t.objectStore("f").delete(k);t.oncomplete=r})};
 let pdfLib=null,pdfDoc=null;
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
-async function getPdf(){if(pdfDoc)return pdfDoc;const buf=await idbGet("manual").catch(()=>null);if(!buf)return null;
-if(!pdfLib){const base="./";await loadScript(base+"pdf.worker.min.js");await loadScript(base+"pdf.min.js");pdfLib=window.pdfjsLib;pdfLib.GlobalWorkerOptions.workerSrc=base+"pdf.worker.min.js"}
+let pdfP=null;const dropPdf=()=>{pdfDoc?.destroy();pdfDoc=pdfP=null};
+const getPdf=()=>pdfP||=loadPdf().then(d=>{if(!d)pdfP=null;return d},e=>{pdfP=null;throw e});
+async function loadPdf(){const buf=await idbGet("manual").catch(()=>null);if(!buf)return null;
+if(!pdfLib){const base="./libraries/pdfjs/";if(window.claude?.use)await loadScript(base+"pdf.worker.min.js");await loadScript(base+"pdf.min.js");pdfLib=window.pdfjsLib;pdfLib.GlobalWorkerOptions.workerSrc=base+"pdf.worker.min.js"}
 pdfDoc=await pdfLib.getDocument({data:new Uint8Array(buf),disableFontFace:true,isEvalSupported:false,useSystemFonts:false}).promise;return pdfDoc}
 const FOOT=55;const RULE_RE=/^\s*([GT]\d{3})(?=\s|$)/,HEAD_RE=/^\s*\d{1,2}(\.\d+)*(?=\s|$)/;
 async function pageItems(pn){const p=await pdfDoc.getPage(pn),tc=await p.getTextContent();return{p,items:tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],h:Math.abs(i.transform[3])||10}))}}
@@ -1013,6 +1102,7 @@ const out=document.createElement("canvas");out.width=Math.ceil((right-left)*sc);
 out.getContext("2d").drawImage(cv,left*sc,y0,out.width,out.height,0,0,out.width,out.height);return out}
 async function showCrop(id){const wrap=$("cropWrap");if(!wrap)return;
 let doc=null;try{doc=await getPdf()}catch(e){wrap.innerHTML=`<p class="small soft">Couldn't open the manual on this device. Try loading it again in Settings.</p>`;return}
+if(!wrap.isConnected)return;
 if(!doc){wrap.innerHTML=`${bee("book",96)}<p class="small">To see this rule exactly as printed, load the manual PDF once on this device.</p><button class="pill" id="toPrefs" style="margin-top:0.625rem">Load manual</button>`;$("toPrefs").onclick=()=>go("prefs");return}
 try{const pn=await findRule(id,RM[id].p);if(!pn){wrap.innerHTML=`<p class="small soft">Couldn't find ${id} in this PDF. It may be a different version of the manual.</p>`;return}
 const{p,items}=await pageItems(pn),vh=p.getViewport({scale:1}).height;
@@ -1023,7 +1113,7 @@ else{parts.push([pn,top,FOOT-3]);
 for(let k=1;k<=2&&pn+k<=doc.numPages;k++){const n=await pageItems(pn+k),nh=n.p.getViewport({scale:1}).height,firstTop=Math.max(...n.items.filter(i=>i.y>=FOOT).map(i=>i.y+i.h),0)+4;
 const b2=bound(n.items,nh+10,0);if(b2){if(b2.y+b2.h+3<firstTop-4)parts.push([pn+k,firstTop,b2.y+b2.h+3]);break}parts.push([pn+k,firstTop,FOOT-3])}}
 const canv=[];for(const [pg,t,bt] of parts)if(t-bt>4)canv.push(await renderSlice(pg,t,bt));
-if(!$("cropWrap"))return;wrap.innerHTML="";const box=document.createElement("div");box.style.cssText="overflow-x:auto;border-radius:12px";
+if(!wrap.isConnected)return;wrap.innerHTML="";const box=document.createElement("div");box.style.cssText="overflow-x:auto;border-radius:12px";
 canv.forEach(c=>{c.style.cssText="width:100%;border-radius:12px;border:2px solid var(--line);background:#fff;display:block;margin-top:8px;cursor:zoom-in";box.appendChild(c)});
 box.addEventListener("click",()=>{const z=box.dataset.z!=="1";box.dataset.z=z?"1":"0";box.querySelectorAll("canvas").forEach(c=>{c.style.width=z?"210%":"100%";c.style.cursor=z?"zoom-out":"zoom-in"})});
 wrap.appendChild(box);const zt=document.createElement("p");zt.className="small soft";zt.textContent=matchMedia("(hover:hover)").matches?"Click the image to zoom in.":"Tap the image to zoom in; swipe sideways to read.";wrap.appendChild(zt);
@@ -1038,16 +1128,17 @@ if(window.claude?.use){t.textContent="Offline";sub.textContent="Only the Home Sc
 if(!("serviceWorker" in navigator)){t.textContent="Offline isn't supported in this browser";sub.textContent="";btn.hidden=true;return}
 const reg=await navigator.serviceWorker.getRegistration().catch(()=>null),keys=await caches.keys().catch(()=>[]),v=keys.find(k=>k.startsWith("biobuzz-"));
 const ver=v?v.replace("biobuzz-",""):"?";
-if(reg?.active&&v){t.textContent=`Ready offline, ${ver}`;sub.textContent="Everything is saved on this device"}
+if(reg?.active&&v){t.textContent="Ready offline";sub.textContent="Everything is saved on this device"}
 else{t.textContent="Not saved offline yet";sub.textContent="Open the app with internet, then wait a few seconds"}
 return{reg,ver}}
+const rl=()=>{if(curView==="prefs"&&!sess)location.reload();else{$("checkUpd").disabled=false;$("checkUpd").textContent="Update"}};
 $("checkUpd").addEventListener("click",async()=>{const b=$("checkUpd"),sub=$("offSub");
 if(!navigator.onLine){sub.textContent="You're offline. Connect to the internet and try again.";return}
 b.disabled=true;b.textContent="Checking";
 try{const reg=await navigator.serviceWorker.getRegistration();if(!reg){location.reload();return}
 const before=(await caches.keys()).find(k=>k.startsWith("biobuzz-"));await reg.update();
 const nw=reg.installing||reg.waiting;
-if(nw){sub.textContent="Downloading the new version…";nw.addEventListener("statechange",()=>{if(nw.state==="activated")location.reload()});setTimeout(()=>location.reload(),8000);return}
+if(nw){sub.textContent="Downloading the new version…";nw.addEventListener("statechange",()=>{if(nw.state==="activated")rl()});setTimeout(rl,8000);return}
 sub.textContent="You have the newest version"}
 catch(e){sub.textContent="Couldn't check right now. Try again in a moment."}
 b.disabled=false;b.textContent="Update"});
@@ -1059,12 +1150,12 @@ const has=await idbGet("manual").catch(()=>null);$("manTxt").textContent=has?"Lo
 function drawSeg(){document.querySelectorAll("#pace button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===S.meta.pace));
 document.querySelectorAll("#scope button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.g==="1")===!!S.meta.gonly));
 $("paceTxt").textContent={off:"No clock. Right answers still fill your hive.",relaxed:"Extra time to read, then a countdown to answer.",normal:"Time to read, then 5 seconds to pick. Counts toward match-ready.",match:"As fast as a real match. Counts toward match-ready."}[S.meta.pace]}
-$("scope").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.meta.gonly=b.dataset.g==="1";touch("meta");hiveSeen=null;drawSeg()});
+$("scope").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.meta.gonly=b.dataset.g==="1";if(sess){clearTimers();sess=null}touch("meta");hiveSeen=null;drawSeg()});
 $("pace").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.meta.pace=b.dataset.p;touch("meta");drawSeg()});
 $("viewFlags").addEventListener("click",()=>{const w=$("flagWrap");w.hidden=!w.hidden;$("viewFlags").textContent=w.hidden?"View":"Hide";$("viewFlags").setAttribute("aria-expanded",!w.hidden)});
 $("manFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;$("manTxt").textContent="Saving…";
-try{const buf=await f.arrayBuffer();await idbSet("manual",buf);pdfDoc=null;drawPrefs()}catch(err){$("manTxt").textContent="Couldn’t save the file on this device"}e.target.value=""});
-$("manDel").addEventListener("click",async()=>{await idbDel("manual").catch(()=>{});pdfDoc=null;drawPrefs()});
+try{const buf=await f.arrayBuffer();await idbSet("manual",buf);dropPdf();drawPrefs()}catch(err){$("manTxt").textContent="Couldn’t save the file on this device"}e.target.value=""});
+$("manDel").addEventListener("click",async()=>{await idbDel("manual").catch(()=>{});dropPdf();drawPrefs()});
 $("flagList").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;S.flags=S.flags.filter(f=>f.id!==b.dataset.del);dirty.add("f_"+b.dataset.del);saveLocal();queueSync();drawPrefs()});
 $("copyFlags").addEventListener("click",async()=>{const t=S.flags.map(f=>`[${f.qid}] Answer given by app: ${f.ans}\nQuestion: ${f.text}\nMy note: ${f.note||"-"}`).join("\n\n")||"No flags.";
 try{await navigator.clipboard.writeText(t);$("copyMsg").textContent="Copied."}catch(e){$("copyMsg").textContent="Couldn't copy here. Select and copy the text above instead."}});
@@ -1085,7 +1176,7 @@ $("impFile").addEventListener("change",async e=>{const f=e.target.files[0];e.tar
 try{const d=JSON.parse(await f.text());if(d.app!=="biobuzz-rules"||!d.rules||!d.meta)throw 0;
 const n=Object.values(d.rules).filter(r=>r&&r.seen).length;
 impArmed=d;$("bakMsg").innerHTML=`Backup from ${esc((d.saved||"").slice(0,10))} with ${n} rules practiced. <button class="pill" id="impGo" style="margin-top:0.5rem">Replace my progress with it</button>`;scrollTo({top:0,behavior:"smooth"});
-$("impGo").onclick=()=>{const d2=impArmed;if(!d2)return;S.rules=d2.rules;S.meta=Object.assign(blank().meta,d2.meta);S.flags=Array.isArray(d2.flags)?d2.flags:[];
+$("impGo").onclick=()=>{const d2=impArmed;if(!d2)return;S.rules={};for(const k in d2.rules)if(RM[k]&&d2.rules[k]){const o=d2.rules[k];Object.assign(rs(k),o,{days:Array.isArray(o.days)?o.days:[],wrong:+o.wrong||0})}S.meta=Object.assign(blank().meta,d2.meta);S.flags=Array.isArray(d2.flags)?d2.flags:[];
 const now=Date.now();Object.keys(S.rules).forEach(k=>{if(S.rules[k])S.rules[k].t=now;dirty.add(k)});S.flags.forEach(fl=>dirty.add("f_"+fl.id));touch("meta");impArmed=null;$("bakMsg").textContent="Backup restored.";drawPrefs()}}
 catch(err){$("bakMsg").textContent="That file isn't a BuzzRef backup."}});
 
@@ -1101,17 +1192,17 @@ addEventListener("claude:export",e=>e.detail.setRows("#found",R.map(r=>({Rule:r.
 
 /* ---------- boot ---------- */
 async function boot(){try{
-const [rj,qj]=await Promise.all([fetch("rules.json").then(r=>r.json()),fetch("questions.json").then(r=>r.json())]);
+const [rj,qj]=await Promise.all([fetch("data/rules.json").then(r=>r.json()),fetch("data/questions.json").then(r=>r.json())]);
 R=rj.rules;SEC=rj.sections;TW=rj.twins;R.forEach(r=>RM[r.id]=r);
 Q=qj.filter(q=>q.kind!=="qbox"&&RM[q.answer==="NONE"?q.related:q.answer]);QB=qj.filter(q=>q.kind==="qbox");
 $("loading").remove();$("tabs").hidden=false;$("saveBee").innerHTML=bee("cheer",56);route();startSync()}
 catch(e){$("loading").innerHTML=bee("lost",140)+"<p>Couldn’t load the questions.<br>Check your connection and reload.</p>"}}
 boot();
 if("serviceWorker" in navigator&&!window.claude?.use&&(location.protocol==="https:"||location.hostname==="localhost")){try{
-const hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;
-const doReload=()=>{if(reloaded)return;reloaded=true;location.reload()};
-navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadSW)return;if(!sess)doReload();else pendingReload=true});
-addEventListener("hashchange",()=>{if(pendingReload&&!sess)doReload()});
+const VERSION="biobuzz-v10",hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;
+const doReload=()=>{if(reloaded)return;reloaded=true;try{sessionStorage.setItem("bz-upd","1")}catch(e){}location.reload()};
+navigator.serviceWorker.addEventListener("controllerchange",async()=>{const num=k=>+k.replace("biobuzz-v","")||0,ks=await caches.keys().catch(()=>[]);if(!hadSW||Math.max(...ks.map(num),0)<=num(VERSION))return;const go=()=>{if(!sess&&curView!=="results")doReload();else pendingReload=true};if($("splash"))addEventListener("opened",go,{once:true});else go()});
+addEventListener("hashchange",()=>{if(pendingReload&&!sess&&curView!=="results")doReload()});
 navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}}
 }
 </script>

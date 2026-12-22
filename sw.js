@@ -1,6 +1,6 @@
 // BIOBUZZ rules: offline support.
 // Bump VERSION whenever you upload changed files.
-const VERSION = "biobuzz-v7";
+const VERSION = "biobuzz-v8";
 const SHELL = [
   "./",
   "index.html",
@@ -10,6 +10,10 @@ const SHELL = [
   "icon-180.png",
   "icon-192.png",
   "icon-512.png",
+  "b-robo.webp",
+  "poppins-500.woff2",
+  "poppins-600.woff2",
+  "poppins-700.woff2",
   "pdf.min.js",
   "pdf.worker.min.js"
 ];

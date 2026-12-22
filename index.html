@@ -2,241 +2,474 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIOBUZZ rules</title>
-<meta name="claude:search" content="A phone-first study app for the FTC BIOBUZZ G and T rules. You read match and tournament situations and answer with the rule number, climbing a four-step ladder from multiple choice to typed recall, with spaced reviews, a timer option, mock exams and a hive of hexagons that fills as rules are learned. Honey yellow and hexagon look, like a driving theory test or flashcard trainer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BuzzRef</title>
+<meta name="claude:search" content="BuzzRef, a phone-first study app for the FTC BIOBUZZ G and T rules. You read match situations and answer with the rule number, and a honeycomb fills with honey as each rule is learned. Has a daily drill, mock exam, look-alike rules, weak spots, a searchable rule list and settings. Cream and honey yellow with a cartoon referee bee, like a flashcard or driving theory trainer.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<meta name="theme-color" content="#ffc627">
+<meta name="theme-color" content="#fff8e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BIOBUZZ rules">
+<meta name="apple-mobile-web-app-title" content="BuzzRef">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" href="poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff8e6,#160f06);--ink:light-dark(#2a1a06,#fbecc8);--soft:light-dark(#6b5530,#c9b386);
---honey:light-dark(#ffc627,#e0a412);--honeyT:light-dark(#2a1a06,#1a1004);--pale:light-dark(#ffe9a8,#4a3510);
---card:light-dark(#ffffff,#22170a);--line:light-dark(#efd9a4,#4a3616);
---ok:light-dark(#17784c,#5fd39c);--bad:light-dark(#c8232c,#ff7378);--blue:light-dark(#1d5bd6,#8fb4ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(poppins-500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(poppins-600.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(poppins-700.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fff8e6;--ink:#2a1a06;--soft:#6b5530;--honey:#ffc627;--amber:#e89a00;--shine:#fff3c4;--line:#efd9a4;--comb:#8a5a00;--card:#fff;
+--okb:#e3f4d8;--ok:#3d7a22;--badb:#fde3df;--bad:#b3362a;--blue:#1d5bd6;--nav:calc(66px + max(12px,env(safe-area-inset-bottom)))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{background:var(--bg);min-height:100%}body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;font-weight:800}
-h1{font-size:clamp(32px,8vw,44px)}h2{font-size:28px}h3{font-size:20px}
-button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 14px;font-weight:800;cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button.ghost{background:transparent;border-color:transparent}
-a{color:var(--blue)}
-main{max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
-.view{display:none}.view.on{display:block}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin-bottom:8px}
-.soft{color:var(--soft)}.small{font-size:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.stack{display:grid;gap:10px}
-.hero{background:var(--honey) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='73' viewBox='0 0 42 73'%3E%3Cpath d='M21 0l21 12v24L21 48 0 36V12zM21 48l21 12v24M21 48L0 60v24' fill='none' stroke='%23000' stroke-opacity='.08' stroke-width='2'/%3E%3C/svg%3E");color:var(--honeyT);border-radius:24px;padding:16px 16px 12px;margin-bottom:14px}
-.hero .soft{color:inherit;opacity:.8}
-#hive{width:100%;display:block;margin:8px 0 2px}
-#hive polygon{cursor:pointer}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:700}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--honeyT)}
-.mode{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;width:100%;min-height:58px;padding:9px 16px;font-size:17px;line-height:1.25}
-.mode small{font-weight:600;color:var(--soft);font-size:13.5px;line-height:1.3}
-.mode.pri small{color:inherit;opacity:.8}
-.seg{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.seg button{flex:1;border:0;border-radius:0;min-height:44px;background:transparent;padding:6px 4px;font-size:14px;line-height:1.15;white-space:normal}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 12px}
-.prog s{display:block;height:100%;background:var(--honey);text-decoration:none}
-.qlabel{font-weight:800;color:var(--soft);font-size:14px;margin-bottom:6px}
-.sit{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 15px;font-size:clamp(16px,4.4vw,18px);overflow-wrap:break-word;font-weight:700;line-height:1.4;margin-bottom:12px}
-.timer{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:-4px 0 12px}
-.timer s{display:block;height:100%;width:100%;background:var(--ok);text-decoration:none;transform-origin:left}
-.timer.read s{background:var(--blue)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.opts button{min-height:58px;font-family:"Baloo 2",Nunito,sans-serif;font-size:22px}
-.opts button.wide{grid-column:1/-1;font-family:Nunito;font-size:16px;min-height:48px}
-.opts.text{grid-template-columns:minmax(0,1fr)}
-.opts.text button{font-family:Nunito;font-size:15px;text-align:left;line-height:1.3;min-height:52px}
-.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
-.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
-.guess{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-weight:700;color:var(--soft);font-size:15px}
-.guess input{width:22px;height:22px;accent-color:var(--ink)}
-.typed{display:flex;justify-content:center;gap:8px;margin:2px 0 12px;font-family:"Baloo 2";font-size:40px;font-weight:800;min-height:56px}
-.typed span{min-width:34px;text-align:center;border-bottom:3px solid var(--ink)}
-.typed span.e{border-color:var(--line);color:var(--line)}
-.typed .none{font-size:26px;border:0;align-self:center}
+html{background:var(--bg);min-height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:500 15px/1.4 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px;line-height:1.2;font-weight:700}h2{font-size:20px;line-height:1.2;font-weight:700}h3{font-size:17px;line-height:1.25;font-weight:700}
+b,strong{font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation;transition:transform .1s ease-out,box-shadow .1s ease-out,background-color .15s}
+button:active:not(:disabled){transform:scale(.98)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:#7a4c00;font-weight:600}
+svg{display:block;flex:none}
+#app{max-width:480px;margin:0 auto}
+.view{display:none;flex-direction:column;min-height:100vh;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 16px calc(var(--nav) + 18px)}
+.view.on{display:flex}
+.small{font-size:14px}.soft{color:var(--soft)}
+.ld{padding:34vh 20px 0;text-align:center;font-weight:700}.ld svg{margin:0 auto 10px}
+
+/* opening animation */
+#splash{position:fixed;inset:0;z-index:50;background:var(--honey);display:flex;align-items:center;justify-content:center;touch-action:none;will-change:transform}
+html.opening{overflow:hidden}
+.sp-in{display:flex;flex-direction:column;align-items:center;margin-top:60px}
+.sp-hive{position:relative;width:min(56vw,250px)}
+#spComb{width:100%;height:auto;overflow:visible;transform-origin:50% 100%}#spComb .c{transform-box:fill-box;transform-origin:center}
+#spBee{position:absolute;left:50%;bottom:calc(100% - 30px);width:62%;margin-left:-31%}#spBee>div{transform-origin:50% 88%}#spBee svg{width:100%;height:auto;overflow:visible}
+#spName{font-size:clamp(46px,14vw,68px);line-height:1.15;font-weight:700;margin-top:22px;display:flex;overflow:hidden;padding:0 6px}#spName span{display:inline-block}
+#spBy{background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;padding:6px 18px;border-radius:20px;margin-top:6px}
+#spDrip{position:absolute;left:0;right:0;top:calc(100% - 60px);height:190px;pointer-events:none}
+#spDrip svg{position:absolute;left:0;top:0;width:100%;height:190px}#spDrip path{fill:var(--honey)}#spDrip .d2,#spDrip .d3{display:none}
+
+/* share picture */
+#shareDlg{width:min(400px,calc(100vw - 32px));text-align:center}
+#shareDlg .sh-top{display:flex;align-items:center;justify-content:space-between;margin:-6px -6px 8px 0;text-align:left}
+#shareImg{display:block;height:min(56vh,520px);aspect-ratio:9/16;margin:0 auto;border-radius:20px;border:2px solid var(--line);background:var(--line)}
+#shareImg:not([src]){visibility:hidden}
+#swatches{display:flex;justify-content:center;gap:14px;margin:14px 0}
+#swatches button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);box-shadow:0 0 0 0 var(--ink)}
+#swatches button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--ink)}
+
+/* brand row, back row */
+.brand{display:flex;align-items:center;gap:8px;font-weight:700}
+.brand img{border-radius:9px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;margin:-6px 0 4px -8px;font-weight:700;align-self:flex-start;border-radius:14px}
+
+/* tab bar */
+#tabs{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line)}
+#tabs div{display:flex;gap:8px;max-width:480px;margin:0 auto;padding:8px 14px max(12px,env(safe-area-inset-bottom))}
+#tabs button{flex:1;min-height:48px;border-radius:14px;font-weight:700}
+#tabs button[aria-current]{background:var(--honey)}
+body.focus #tabs{display:none}
+body.focus .view{padding-bottom:24px}
+
+/* rows with a hexagon icon */
+.rowbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:10px 14px;border-radius:16px;text-align:left;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.rowbtn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.rowbtn b{display:block;font-size:19px;line-height:1.15}
+.rowbtn small{font-size:14px}
+.rowbtn.dark{min-height:74px;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 0 var(--honey)}
+.rowbtn.dark:active{box-shadow:0 1px 0 var(--honey)}
+.hx{width:44px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--honey);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.pill{min-height:44px;padding:0 16px;border-radius:22px;background:var(--honey);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap}
+.pill.line{background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.main{width:100%;min-height:56px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:700;font-size:18px}
+.main.alt{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+
+/* home */
+.checks{position:absolute;left:0;right:0;top:0;height:calc(14px + env(safe-area-inset-top));background:repeating-linear-gradient(90deg,var(--ink) 0 18px,#fff 18px 36px)}
+#v-home{position:relative;padding-top:calc(28px + env(safe-area-inset-top))}
+.top{display:flex;align-items:center;gap:10px}
+.top img{border-radius:16px;flex:none}
+.top h1{font-size:34px;line-height:1.1}
+.sq{width:48px;height:48px;border-radius:14px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 0 22px;text-align:center}
+.hero .streak{font-size:24px;line-height:1.1;font-weight:700}
+#hive{width:100%;height:auto;margin-top:2px}
+#hive g{cursor:pointer}
+#hiveTxt{font-weight:700;min-height:2.8em;margin-top:4px}
+
+/* practice */
+.phead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.phead h1{flex:1;margin-top:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:22px;background:#fff;border:2px solid var(--line);font-weight:700}
+.tiles svg{width:min(84px,100%);height:auto}
+.stack{display:grid;gap:14px}
+
+/* rules */
+#v-rules{padding-top:0}
+.drip{position:relative;margin:0 -16px 6px;height:calc(170px + env(safe-area-inset-top));padding:calc(18px + env(safe-area-inset-top)) 18px 0;background:linear-gradient(var(--amber),var(--amber)) 0 0/100% env(safe-area-inset-top) no-repeat}
+.drip>svg{position:absolute;left:0;top:env(safe-area-inset-top);width:100%;height:172px}
+.drip>div,.drip>h1,.drip>p{position:relative}
+.drip h1{font-size:32px;line-height:1.15;margin-top:10px}
+.drip p{font-weight:600}
+#search{width:100%;min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--line);background:#fff;font-size:16px;margin-bottom:10px;-webkit-appearance:none;appearance:none}
+#combs{width:100%;height:auto;max-width:358px;margin:0 auto}
+#combs g{cursor:pointer}#combs text{font-weight:700;fill:var(--ink)}
+.list{display:grid;gap:10px}
+.ri{display:grid;grid-template-columns:30px 50px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:58px;padding:9px 14px 9px 12px;border-radius:16px;background:#fff;border:2px solid var(--line);text-align:left;font-size:14px;line-height:1.3}
+.ri b{font-size:18px}
+.sub{margin:18px 0 8px}.sub:first-child{margin-top:4px}
+.weak{display:flex;align-items:center;gap:10px}
+.weak .ri{flex:1;grid-template-columns:50px minmax(0,1fr)}
+.weak em{display:block;font-style:normal;color:var(--soft);font-size:13px}
+
+/* rule page */
+.rhead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.rhead h1{font-size:34px;line-height:1.05}
+.rhead p{font-weight:700;font-size:16px;line-height:1.3}
+.meta{color:var(--soft);font-size:14px;margin-bottom:12px}
+.card+.card{margin-top:12px}.card p{margin-top:6px}
+.card h2{font-size:17px}
+
+/* settings */
+.save{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 6px 10px 18px;border-radius:22px;background:#fff;border:2px solid var(--line);text-align:left;margin-top:8px}
+.save b{display:block;font-size:18px}.save span span{color:var(--comb);font-weight:700}
+.set{margin-top:16px}.set h2{margin-bottom:8px}
+.seg{display:flex;gap:8px}
+#scope button{flex:1;min-height:72px;padding:6px;border-radius:18px;background:#fff;border:2px solid var(--line);font-size:14px;line-height:1.25}
+#scope b{display:block;font-size:24px;line-height:1.15}
+#scope button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#pace button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:14px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:14px}
+#pace button[aria-pressed=true]{background:var(--honey);border-color:var(--ink)}
+.dr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:2px dashed var(--line)}
+.dr>div:first-child{flex:1}.dr small{display:block;font-size:14px;line-height:1.35}
+.flag{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:14px}
+
+/* team card */
+.team{display:flex;align-items:center;gap:18px;margin-top:20px;padding:18px 20px;border-radius:22px;background:var(--ink);color:var(--bg);box-shadow:0 4px 0 var(--honey)}
+.team img{width:46%;height:auto;flex:none}
+.team .love{font-size:20px;line-height:1.3;font-weight:700}.team .love svg{display:inline-block;vertical-align:-5px;animation:beat 1.6s ease-in-out infinite}
+.team .small{opacity:.85;margin:2px 0 12px}
+.team a{color:var(--ink);text-decoration:none;padding:0 14px;font-size:14px}
+@media (max-width:374px){.team{gap:12px;padding:16px 14px}.team img{width:36%}.team .love{font-size:18px}.team a{padding:0 11px;font-size:13px}}
+@keyframes beat{0%,30%,100%{transform:scale(1)}12%{transform:scale(1.2)}20%{transform:scale(.96)}}
+
+/* question */
+.ptop{display:flex;align-items:center;gap:12px;margin:-6px 0 10px}
+.ptop button{width:44px;height:44px;margin-left:-10px;display:flex;align-items:center;justify-content:center;border-radius:14px}
+.prog{flex:1;height:14px;border-radius:7px;background:#fff;border:2px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--honey);transition:width .25s ease-out}
+#pCount{font-weight:700;font-size:14px}
+.ask{font-size:14px;color:var(--soft);font-weight:600;margin-bottom:4px}
+.sit{font-size:19px;line-height:1.35;font-weight:700;overflow-wrap:break-word;margin-bottom:14px}
+.sit.num{font-size:52px;line-height:1.1;text-align:center;margin:10px 0 18px}
+.timer{height:10px;border-radius:5px;background:#fff;border:2px solid var(--line);overflow:hidden;margin-bottom:12px}
+.timer i{display:block;height:100%;background:var(--amber);transform-origin:left}
+.timer.read i{background:var(--line)}
+.opts{display:grid;gap:12px}
+.opts.pair{grid-template-columns:1fr 1fr}
+.opts button{width:100%;min-height:50px;padding:10px 16px;border-radius:16px;background:#fff;border:2px solid var(--line);font-weight:700;text-align:left;line-height:1.35}
+.opts.pair button{text-align:center;min-height:64px;font-size:19px}
+.opts.text button{font-weight:600;font-size:14.5px}
+.opts button:disabled{cursor:default;opacity:1}
+.opts button.right{background:var(--okb);border-color:var(--ok)}
+.opts button.wrong{background:var(--badb);border-color:var(--bad)}
+.guess{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:600;font-size:14px;cursor:pointer}
+.guess input{width:22px;height:22px;margin:0;accent-color:var(--ink)}
+.typed{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.typed span{width:56px;height:62px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;background:var(--honey);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.typed span.e{background:var(--line)}
+.typed .none{width:auto;clip-path:none;padding:0 26px;border-radius:18px;font-size:19px}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pad button{min-height:52px;font-size:22px;font-family:"Baloo 2"}
-.pad .lt{background:var(--pale)}
-.pad .lt[aria-pressed=true]{background:var(--honey);color:var(--honeyT);border-color:var(--honey)}
-.pad .nv{font-family:Nunito;font-size:14px}
-.fb{border-radius:18px;padding:14px 16px;margin-top:12px;border:2px solid var(--line);background:var(--card)}
-.fb .big{font-family:"Baloo 2";font-size:24px;font-weight:800;line-height:1.1}
-.fb.ok .big{color:var(--ok)}.fb.no .big{color:var(--bad)}
-.fb p{margin:8px 0 0}
+.pad button{min-height:50px;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1.15}
+.pad .lt[aria-pressed=true]{background:var(--honey);border-color:var(--ink)}
+.pad .nv{font-size:14px}.pad .go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-size:17px}
+#flash{color:var(--bad);font-weight:600;font-size:14px;text-align:center;margin-bottom:8px}
+.verdict{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 12px}
+.verdict .big{font-size:22px;line-height:1.3;font-weight:700}
+.why h3{margin-bottom:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tag{font-size:13px;font-weight:800;border-radius:8px;padding:3px 9px;background:var(--line)}
-.tag.note{background:var(--pale)}
-.tag.ref{background:var(--bad);color:#fff}
-.tag.new{background:transparent;border:1.5px dashed var(--soft);color:var(--soft)}
-.fbact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.next{width:100%;margin-top:14px;min-height:52px}
-.big-score{font-family:"Baloo 2";font-size:64px;font-weight:800;line-height:1;text-align:center}
-.pass{display:block;width:max-content;margin:8px auto 0;border-radius:10px;padding:4px 14px;font-weight:800}
-.pass.y{background:var(--ok);color:#fff}.pass.n{background:var(--bad);color:#fff}
+.tag{font-size:13px;font-weight:600;border-radius:9px;padding:3px 10px;background:var(--bg);border:1.5px solid var(--line)}
+.tag.note{background:var(--shine)}.tag.ref{background:#ffe03a;border-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.link{min-height:44px;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+.foot{position:sticky;bottom:0;margin-top:auto;padding:14px 0 max(4px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 14px)}
+
+/* results */
+.score{font-size:60px;line-height:1.1;font-weight:700}
+.stamp{display:inline-block;margin-top:4px;border-radius:12px;padding:4px 14px;font-weight:700;border:2px solid}
+.stamp.y{background:var(--okb);border-color:var(--ok)}.stamp.n{background:var(--badb);border-color:var(--bad)}
 .bars{display:grid;gap:8px}
-.br{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.8em;gap:8px;align-items:center;font-size:13px;font-weight:700}
-.weak{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
-.weak b{font-family:"Baloo 2";font-size:22px}.weak .h{font-weight:700;font-size:15px;line-height:1.3}
-.status{display:flex;align-items:center;gap:8px;font-weight:700}.dot{width:10px;height:10px;border-radius:50%;background:var(--soft);flex:none}.dot.ok{background:var(--ok)}
-.br i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.br i s{display:block;height:100%;background:var(--honey);text-decoration:none}
-.list{display:grid;gap:8px}
-.ri{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;width:100%;font-weight:600}
-.ri b{font-family:"Baloo 2";font-size:22px}
-.st{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;background:var(--line);white-space:nowrap}
-.st.d{background:var(--honey);color:var(--honeyT)}
-.sec{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-#search{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 14px;margin:4px 0 6px}
-.rp-num{font-family:"Baloo 2";font-size:64px;font-weight:800;line-height:1}
-.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
-.card p{margin:6px 0 0}
-#crop{width:100%;border-radius:12px;border:2px solid var(--line);background:#fff;display:block;margin-top:10px}
-.mist{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
-.mist p{margin:4px 0 0}
-dialog{border:0;border-radius:20px;padding:18px;max-width:min(460px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-textarea{width:100%;min-height:100px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:10px}
-.flag{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
-.flag p{margin:4px 0 0}
-.ld{padding:60px 0;text-align:center;color:var(--soft);font-weight:700}
-/* motion: light, transforms and opacity only */
+.br{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.br i{display:block;height:14px;border-radius:7px;background:#fff;border:2px solid var(--line);overflow:hidden}
+.br i s{display:block;height:100%;background:var(--honey);transform-origin:left;animation:grow .5s ease-out both}
+.br span:last-child{text-align:right}
+
+dialog{border:0;border-radius:22px;padding:18px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(42,26,6,.5)}
+textarea{width:100%;min-height:96px;border-radius:14px;border:2px solid var(--line);background:#fff;padding:10px 12px;font-size:16px;margin:10px 0}
+.end{display:flex;justify-content:flex-end;gap:8px}
+
 @keyframes inR{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.view.fwd{animation:inR .24s ease-out}.view.back{animation:inL .24s ease-out}
-.sit{animation:rise .22s ease-out}#ansArea{animation:rise .26s ease-out}
-.fb{animation:rise .25s ease-out}
-button{transition:transform .1s ease-out,background-color .15s,border-color .15s,color .15s}
-button:active:not(:disabled){transform:scale(.98)}
+@keyframes hop{0%{transform:translateY(10px) scale(.9);opacity:0}60%{transform:translateY(-5px) scale(1.03);opacity:1}100%{transform:none;opacity:1}}
+.view.fwd{animation:inR .22s ease-out}.view.back2{animation:inL .22s ease-out}
+.sit,#ansArea{animation:rise .22s ease-out}.why{animation:rise .25s ease-out}
+.verdict svg{animation:hop .32s ease-out}
 .opts button.right{animation:pop .28s ease-out}.opts button.wrong{animation:shake .28s ease-out}
-#hive polygon.pulse{transform-box:fill-box;transform-origin:center;animation:pulse .3s ease-out .15s both}
-#hive text.boltin{animation:fadein .3s ease-out .3s both}
-.br i s{transform-origin:left;animation:grow .5s ease-out both}
+#hive g.pulse{transform-box:fill-box;transform-origin:center;animation:pulse .35s ease-out .2s both}
+.lhs,.rl,.rr{display:contents}.idle,.dk{display:none}
+#hive{overflow:visible}#hive .no{font-size:12.5px;font-weight:700;fill:var(--ink);opacity:0;pointer-events:none}
+#hive g{transform-box:fill-box;transform-origin:center;transition:transform .14s ease-out}
+#hive g.sel{transform:scale(1.55)}#hive g.sel .no{opacity:1}#hive g.sel .sh{opacity:0}
+#fbArea{display:contents}
+@media (hover:hover){
+button:hover:not(:disabled):not(.main):not(.dark):not(.link):not(.back):not([aria-pressed=true]):not([aria-current]){border-color:var(--amber)}
+.pill:hover{background:#ffd75e}.pill.line:hover{box-shadow:inset 0 0 0 2px var(--amber);background:#fff}.main:hover{background:#402a0e}.main.alt:hover{background:#fff;border-color:var(--amber)}
+#tabs button:hover:not([aria-current]){background:var(--shine)}.back:hover{background:var(--line)}
+#hive g:hover .no{opacity:1}#hive g:hover .sh{opacity:0}
+#hive g:hover polygon:last-of-type,#combs g:hover polygon:last-of-type{stroke:var(--ink);stroke-width:3.5}
+}
+
+/* ---------- wide screens: PC, laptop, tablet on its side ---------- */
+@media (min-width:900px){
+:root{--bar:92px;--w:min(1120px,calc(100vw - 80px));--nav:0px}
+html:has(body.focus){scrollbar-gutter:stable}body{font-size:16px}
+.dk{display:block}
+#app{max-width:none}
+body.focus{--bar:0px}
+.view{width:var(--w);margin:0 auto;padding:calc(var(--bar) + 36px) 0 40px}
+.brand,#v-home .top,.checks{display:none}
+h1{font-size:34px}h2{font-size:22px}
+/* top bar */
+#tabs{top:0;bottom:auto;height:var(--bar);border-top:0;border-bottom:2px solid var(--line)}
+#tabs::before{content:"";display:block;height:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 18px,#fff 18px 36px)}
+#tabs div{max-width:none;height:76px;padding:0 28px;gap:6px;align-items:center}
+#tabs button{flex:none;padding:0 22px;font-size:17px}
+#tabs .logo{display:flex;flex-direction:row-reverse;text-align:right;align-items:center;gap:12px;order:9;margin-left:auto;font-size:14px;line-height:1.25;font-weight:600}
+#tabs .logo b{display:block;font-size:25px;line-height:1.1}
+#tabs .logo img{border-radius:13px}
+/* home */
+#v-home.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:56px;grid-template-rows:auto auto auto 1fr auto auto auto auto auto 1fr;align-content:center;padding-top:calc(var(--bar) + 20px);padding-bottom:24px}
+.hero{display:contents}
+#v-home>.dk.t{grid-area:4/1;align-self:end;margin-bottom:12px}
+#hive{grid-area:5/1/10/2;margin:0;max-height:calc(100vh - 262px)}
+#hiveTxt{grid-area:10/1;text-align:left;margin-top:12px;min-height:3em}
+#homeBee{grid-area:5/2;justify-self:center}#homeBee svg{width:190px;height:190px}
+.hero .streak{grid-area:6/2;font-size:30px;text-align:center;margin:6px 0 24px}
+#goDrill{grid-area:7/2;min-height:86px;align-self:start}#goDrill b{font-size:22px}
+.sp-hive{width:330px}#spName{font-size:88px}#spBy{font-size:20px;padding:8px 24px;border-radius:26px}.sp-in{margin-top:90px}
+#spDrip svg{width:33.4%}#spDrip .d2{display:block;left:33.3%;transform:scaleX(-1)}#spDrip .d3{display:block;left:66.6%}
+#more{grid-area:8/2;display:flex;gap:10px;margin-top:16px}#more button{flex:1}
+/* practice */
+.phead{margin-bottom:22px}.phead h1{margin:0;font-size:38px}#pracBee svg{width:150px;height:150px}
+.tiles{gap:20px}.tiles button{padding:26px 10px 22px;gap:14px;font-size:20px;border-radius:26px}.tiles svg{width:132px}
+#v-practice .stack{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+#v-practice .rowbtn{min-height:84px}
+/* rules */
+#v-rules{padding-top:var(--bar)}
+.drip{width:100vw;margin:0 0 26px calc((var(--w) - 100vw)/2);height:178px;padding:30px calc((100vw - var(--w))/2) 0;display:block;background:none}
+.drip>svg{width:33.4%;height:184px;top:0}.drip>svg.d2{display:block;left:33.3%;transform:scaleX(-1)}.drip>svg.d3{display:block;left:66.6%}
+.drip h1{font-size:44px;margin:0}
+#search{max-width:520px;min-height:52px;margin-bottom:22px}
+#combs{max-width:none;margin:0}
+.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.list>.verdict{grid-column:1/-1}.gh{grid-column:1/-1;margin-top:22px}
+#expCopy{justify-self:start}
+.ri{min-height:66px;font-size:15px}
+#secGo{width:auto;min-width:380px}
+/* rule page */
+#rpBox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 28px;align-items:start;align-content:start}
+#rpBox .rhead,#rpBox .meta{grid-column:1/-1;margin:0}#rpBox .card{margin:0}
+.rhead h1{font-size:46px}.rhead p{font-size:20px}
+#rpBox .card.man{grid-column:2;grid-row:3/span 3}
+#rpGo{margin:0!important}
+/* settings */
+#v-prefs.on{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;grid-template-rows:repeat(7,auto) 1fr;align-items:start}
+#v-prefs>*{grid-column:1}#v-prefs>h1{margin:0 0 10px!important}
+#v-prefs>.side{grid-column:2;grid-row:2/span 7;margin-top:8px}
+.data{margin-top:0;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 22px 8px}
+.data .dr:last-child{border-bottom:0}
+.team{padding:24px 28px;gap:28px}.team img{width:44%;max-width:250px}.team .love{font-size:25px}.team a{font-size:16px}
+/* question: ask on the left, explain on the right */
+#v-play{--w:min(1160px,calc(100vw - 80px));padding-top:28px}
+#qBox{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:64px;align-items:start;padding-top:22px}
+.lhs{display:block}.lhs .pill.line{margin-bottom:12px}
+.sit{font-size:26px;margin-bottom:22px}.ask{font-size:16px;margin-bottom:6px}.sit.num{font-size:84px;text-align:left}
+#fbArea{display:block;position:sticky;top:24px}
+.idle{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 24px 28px;border:2px dashed var(--line);border-radius:26px}
+.idle b{font-size:20px}
+.verdict{padding-top:0}.verdict .big{font-size:28px}
+.foot{position:static;background:none;padding:16px 0 0}
+.typed{justify-content:flex-start}.typed span{width:70px;height:78px;font-size:32px}.pad{max-width:420px}
+.opts button{min-height:56px;font-size:17px}.opts.text button{font-size:16px}
+#callOpts button{font-size:14.5px;min-height:46px}
+/* results */
+#resBox{display:grid!important;grid-template-columns:360px minmax(0,1fr);column-gap:56px;align-items:start;align-content:start}
+#resBox.solo{grid-template-columns:420px;justify-content:center;align-content:center}
+.rr{display:block}.rl>*{grid-column:1}#resBox .rl .sub{grid-row:3}#resBox .bars{grid-row:4}.rr .list{grid-template-columns:1fr}.rr .sub{margin-top:0}
+#resBox .foot{grid-column:1;grid-row:2;margin:0;padding:8px 0 4px}
+#resBox{grid-template-rows:auto auto auto auto 1fr}#resBox .rr{grid-row:1/span 5;grid-column:2}
+.score{font-size:76px}
+#v-results{--w:min(1120px,calc(100vw - 80px))}
+}
+@media (min-width:900px) and (max-width:1180px){
+:root{--w:calc(100vw - 56px)}
+#v-home.on{grid-template-columns:minmax(0,1fr) 280px;column-gap:40px}#homeBee svg{width:140px;height:140px}.hero .streak{font-size:24px}
+#v-prefs.on{column-gap:28px}#qBox{grid-template-columns:minmax(0,1fr) minmax(0,360px);column-gap:36px}.sit{font-size:22px}
+#resBox{grid-template-columns:300px minmax(0,1fr);column-gap:32px}#rpBox{column-gap:18px}
+}
+@media (min-width:900px) and (hover:hover){
+#opts{counter-reset:o}#opts button:not(:disabled){display:flex;align-items:center;gap:14px}
+#opts.pair button{justify-content:center}
+#opts:not(.pair) button:not(:disabled)::before{counter-increment:o;content:counter(o);flex:none;width:28px;height:31px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--shine);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#opts:not(.pair) button:hover:not(:disabled)::before{background:var(--honey)}
+}
+@media (hover:none){.keys{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-height:700px) and (max-width:899px){#homeBee svg{width:92px;height:92px}#hive{width:84%}.hero{gap:4px;padding:6px 0 14px}.hero .streak{font-size:21px}#v-home{padding-bottom:calc(var(--nav) + 12px)}.verdict svg{width:88px;height:88px}.verdict{padding:8px 0}}
 </style>
 </head>
 <body>
-<main>
-<div id="loading" class="ld">Loading the rules…</div>
+<div id="splash" aria-hidden="true">
+<div class="sp-in"><div class="sp-hive"><svg id="spComb" viewBox="0 0 338 322"></svg><div id="spBee"><div><svg width="104" height="104" viewBox="0 0 200 200" role="img" aria-label="Referee bee, cheering">
+<ellipse cx="45" cy="92" rx="30" ry="20" transform="rotate(25 45 92)" fill="#fff" stroke="#2a1a06" stroke-width="5"></ellipse>
+<ellipse cx="155" cy="92" rx="30" ry="20" transform="rotate(-25 155 92)" fill="#fff" stroke="#2a1a06" stroke-width="5"></ellipse>
+<path d="M82 46Q76 28 64 24M118 46q6-18 18-22" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round"></path>
+<circle cx="63" cy="23" r="7" fill="#2a1a06"></circle><circle cx="137" cy="23" r="7" fill="#2a1a06"></circle>
+<clipPath id="bm"><ellipse cx="100" cy="110" rx="58" ry="68"></ellipse></clipPath>
+<g clip-path="url(#bm)"><rect width="200" height="200" fill="#ffc627"></rect><rect y="124" width="200" height="80" fill="#fff"></rect><path d="M50 124h14v70H50zM78 124h14v70H78zM108 124h14v70h-14zM136 124h14v70h-14z" fill="#2a1a06"></path><path d="M40 124h120" stroke="#2a1a06" stroke-width="5"></path></g>
+<ellipse cx="100" cy="110" rx="58" ry="68" fill="none" stroke="#2a1a06" stroke-width="5"></ellipse>
+<path d="M48 120L22 62" fill="none" stroke="#2a1a06" stroke-width="7" stroke-linecap="round"></path><path d="M152 120l26-58" fill="none" stroke="#2a1a06" stroke-width="7" stroke-linecap="round"></path><path d="M71 90q8-10 16 0" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M113 90q8-10 16 0" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M86 102q14 24 28 0z" fill="#2a1a06" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div></div>
+<p id="spName"></p><p id="spBy"><span>by B-Robo 19115</span></p></div>
+<div id="spDrip"><svg viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="d2" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="d3" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg></div>
+</div>
+<script>
+/* Opening animation. Plays once when the app is opened: never on tab switches, page changes, refreshes or auto-updates. */
+(()=>{const s=document.getElementById("splash");let seen=true;
+try{seen=!!sessionStorage.getItem("bz-open");sessionStorage.setItem("bz-open","1")}catch(e){}
+const nav=performance.getEntriesByType?.("navigation")[0]?.type,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const force=location.search.includes("splash");
+if(!force&&(seen||nav==="reload"||nav==="back_forward"||still||document.hidden||!s.animate)){s.remove();return}
+const tc=document.querySelector("meta[name=theme-color]");tc.content="#ffc627";document.documentElement.classList.add("opening");
+const $=i=>document.getElementById(i),pop="cubic-bezier(.34,1.56,.64,1)",ease="cubic-bezier(.3,0,.2,1)",A=[];
+const an=(el,k,o)=>{const a=el.animate(k,{fill:"both",...o});A.push(a);return a};
+/* the logo: seven cells, four dark and three light, exactly like the app icon */
+const W=107.4,R=62,cell=[[0,0,1],[1,0,1],[.5,1,0],[-.5,1,1],[-1,0,1],[-.5,-1,0],[.5,-1,0]];
+const hex=(x,y,r)=>[[0,-1],[.866,-.5],[.866,.5],[0,1],[-.866,.5],[-.866,-.5]].map(p=>(x+p[0]*r).toFixed(1)+","+(y+p[1]*r).toFixed(1)).join(" ");
+$("spComb").innerHTML=cell.map(([a,b,d],i)=>{const x=169+a*W,y=161+b*93,h=hex(x,y,56);
+return `<g class="c"><clipPath id="sp${i}"><polygon points="${h}"/></clipPath><polygon points="${h}" fill="#fff8e6"/><g clip-path="url(#sp${i})"><path class="f" d="M${x-170} ${y-66}q15 -11 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V${y+70}H${x-170}z" fill="${d?"#2a1a06":"#ffe08a"}"/></g><polygon points="${h}" fill="none" stroke="#2a1a06" stroke-width="9" stroke-linejoin="round"/></g>`}).join("");
+const cs=[...document.querySelectorAll("#spComb .c")],fs=[...document.querySelectorAll("#spComb .f")];
+cs.forEach((c,i)=>an(c,[{transform:"scale(0) rotate(-40deg)"},{transform:"none"}],{duration:420,delay:60+i*55,easing:pop}));
+/* cells fill from the bottom row up, with a moving wave */
+fs.forEach((f,i)=>{const row=cell[i][1];an(f,[{transform:"translate(60px,140px)"},{transform:"translate(0,-4px)"}],{duration:760,delay:520+(1-row)*190+i*18,easing:"cubic-bezier(.35,.1,.3,1)"})});
+/* the bee flies in, circles once, lands, and the hive gives under its weight */
+const b=$("spBee"),bi=b.firstElementChild,w=[...b.querySelectorAll("svg > ellipse")].slice(0,2),k=Math.min(innerWidth,700);
+an(b,[{transform:`translate(${-k*.75}px,60px) rotate(18deg) scale(.7)`,easing:"cubic-bezier(.3,.1,.5,1)"},{transform:`translate(${-k*.2}px,-150px) rotate(8deg) scale(.85)`,offset:.32,easing:"ease-in-out"},{transform:`translate(${k*.25}px,-110px) rotate(-14deg) scale(.95)`,offset:.62,easing:"ease-in-out"},{transform:"translate(0,-46px) rotate(0) scale(1)",offset:.86,easing:"cubic-bezier(.5,0,.9,.6)"},{transform:"none"}],{duration:1320,delay:420});
+an(bi,[{transform:"scale(1)"},{transform:"scale(1.12,.84)",offset:.3},{transform:"scale(.95,1.07)",offset:.62},{transform:"scale(1)"}],{duration:380,delay:1740,easing:"ease-out"});
+an($("spComb"),[{transform:"none"},{transform:"translateY(9px) scale(1.03,.965)",offset:.3},{transform:"translateY(-3px) scale(.99,1.012)",offset:.65},{transform:"none"}],{duration:420,delay:1730,easing:"ease-out"});
+w.forEach((e,i)=>{const r=i?-25:25;e.style.transformBox="fill-box";e.style.transformOrigin="center";e.removeAttribute("transform");
+an(e,[{transform:`rotate(${r}deg)`},{transform:`rotate(${r*1.9}deg) scaleY(.4)`}],{duration:62,iterations:28,direction:"alternate"})});
+/* the name */
+$("spName").innerHTML=[..."BuzzRef"].map(c=>`<span>${c}</span>`).join("");
+[...$("spName").children].forEach((c,i)=>an(c,[{transform:"translateY(110%) rotate(12deg)",opacity:0},{transform:"none",opacity:1}],{duration:430,delay:1180+i*48,easing:pop}));
+an($("spBy"),[{clipPath:"inset(0 50% 0 50% round 20px)"},{clipPath:"inset(0 0 0 0 round 20px)"}],{duration:380,delay:1720,easing:ease});
+/* the whole screen lifts off like honey pouring upwards */
+const T=2480,out=an(s,[{transform:"none"},{transform:"translateY(-6px)",offset:.12},{transform:"translateY(calc(-100% - 190px))"}],{duration:680,delay:T,easing:"cubic-bezier(.6,0,.25,1)"});
+let done=false;const end=()=>{if(done)return;done=true;s.remove();document.documentElement.classList.remove("opening");tc.content=document.body.dataset.tc||"#fff8e6"};
+out.onfinish=end;let safe=setTimeout(end,T+2000);
+/* hold the first frame until Poppins is ready, so no letter ever shows in another font */
+A.forEach(a=>a.pause());let held=false;const play=()=>{if(!held&&!done){held=true;A.forEach(a=>a.play())}};
+Promise.race([document.fonts.load("700 48px Poppins","BuzzRef19115"),new Promise(r=>setTimeout(r,600))]).then(play,play);
+s.addEventListener("pointerdown",()=>{if(out.currentTime<T)out.currentTime=T});
+s._a=A;s._stop=()=>{held=true;clearTimeout(safe);A.forEach(a=>a.pause())};
+})();
+</script>
+<div id="app">
+<div id="loading" class="ld"><p>Loading the rules…</p></div>
 
-<!-- HOME -->
 <section class="view" id="v-home">
-<div class="hero">
-<div class="row" style="justify-content:space-between">
-<h1>BIOBUZZ rules</h1>
-<span id="streak" class="small" style="font-weight:800"></span>
-</div>
-<svg id="hive" role="img" aria-label="Your progress: one hexagon per rule"></svg>
-<div class="legend"><span><i style="background:var(--honeyT)"></i><span id="cD">0</span> drilled</span><span><i style="background:#fff3c4"></i><span id="cL">0</span> learning</span><span><i></i><span id="cN">0</span> new</span><span id="cM"></span></div>
-</div>
+<div class="checks" aria-hidden="true"></div>
+<header class="top"><img src="icon-192.png" alt="" width="64" height="64"><div style="flex:1"><h1>BuzzRef</h1><b>by B-Robo #19115</b></div><button class="sq" id="goPrefs" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M9 4v6M15 14v6" stroke="#2a1a06" stroke-width="2.5"></path></svg></button></header>
+<h1 class="dk t">Your hive</h1>
+<div class="hero"><div id="homeBee"></div><p class="streak" id="streak"></p><svg id="hive" role="img" aria-label="Hive: each cell fills with honey as you learn a rule"></svg><p id="hiveTxt"></p></div>
+<button class="rowbtn dark" id="goDrill"><span class="hx"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l10 6v12l-10 6-10-6V9z" fill="none" stroke="#2a1a06" stroke-width="2.5" stroke-linejoin="round"></path></svg></span><span><b>Today’s drill</b><small id="dueTxt"></small></span></button>
+<div class="dk" id="more"><button class="pill line" id="moreQuick">Quick 5</button><button class="pill line" id="moreMist">Mistakes</button></div>
+</section>
+
+<section class="view" id="v-practice">
+<div class="brand"><img src="icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div>
+<div class="phead"><h1>What do you want to practice?</h1><div id="pracBee"></div></div>
+<div class="tiles"><button id="goQuick"><svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ay" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="ad" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="aw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="ah" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="50" cy="92" rx="32" ry="5.76" fill="#000" opacity=".16"></ellipse><rect x="42" y="4" width="16" height="16" rx="5" fill="url(#ad)"></rect><circle cx="50" cy="55" r="36" fill="#a96a00"></circle><circle cx="50" cy="51" r="36" fill="url(#ay)"></circle><circle cx="50" cy="51" r="26" fill="url(#aw)"></circle><path d="M50 51V31M50 51l14 9" stroke="#3a2506" stroke-width="6" stroke-linecap="round"></path></svg>Quick 5</button><button id="goMock"><svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="by" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="bd" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="bw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="bh" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="50" cy="93" rx="32" ry="5.76" fill="#000" opacity=".16"></ellipse><rect x="21" y="17" width="62" height="74" rx="10" fill="#a96a00"></rect><rect x="18" y="12" width="62" height="74" rx="10" fill="url(#by)"></rect><rect x="26" y="22" width="46" height="56" rx="5" fill="url(#bw)"></rect><rect x="35" y="5" width="28" height="16" rx="6" fill="url(#bd)"></rect><path d="M35 51l10 10 18-21" stroke="#e89a00" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Mock exam</button><button id="goTwins"><svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cy" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="cd" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="cw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="ch" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="50" cy="92" rx="40" ry="7.2" fill="#000" opacity=".16"></ellipse><polygon points="4.0,52.0 19.0,35.8 49.0,35.8 64.0,52.0 49.0,68.2 19.0,68.2" fill="#a96a00"></polygon><polygon points="4.0,51.0 19.0,34.8 49.0,34.8 64.0,51.0 49.0,67.2 19.0,67.2" fill="#a96a00"></polygon><polygon points="4.0,50.0 19.0,33.8 49.0,33.8 64.0,50.0 49.0,66.2 19.0,66.2" fill="#a96a00"></polygon><polygon points="4.0,49.0 19.0,32.8 49.0,32.8 64.0,49.0 49.0,65.2 19.0,65.2" fill="#a96a00"></polygon><polygon points="4.0,48.0 19.0,31.8 49.0,31.8 64.0,48.0 49.0,64.2 19.0,64.2" fill="#a96a00"></polygon><polygon points="4.0,47.0 19.0,30.8 49.0,30.8 64.0,47.0 49.0,63.2 19.0,63.2" fill="#a96a00"></polygon><polygon points="4.0,46.0 19.0,29.8 49.0,29.8 64.0,46.0 49.0,62.2 19.0,62.2" fill="#a96a00"></polygon><polygon points="4.0,45.0 19.0,28.8 49.0,28.8 64.0,45.0 49.0,61.2 19.0,61.2" fill="#a96a00"></polygon><polygon points="4.0,44.0 19.0,27.8 49.0,27.8 64.0,44.0 49.0,60.2 19.0,60.2" fill="#a96a00"></polygon><polygon points="4.0,43.0 19.0,26.8 49.0,26.8 64.0,43.0 49.0,59.2 19.0,59.2" fill="#a96a00"></polygon><polygon points="4.0,42.0 19.0,25.8 49.0,25.8 64.0,42.0 49.0,58.2 19.0,58.2" fill="#a96a00"></polygon><polygon points="4.0,41.0 19.0,24.8 49.0,24.8 64.0,41.0 49.0,57.2 19.0,57.2" fill="#a96a00"></polygon><polygon points="4.0,40.0 19.0,23.8 49.0,23.8 64.0,40.0 49.0,56.2 19.0,56.2" fill="url(#cy)"></polygon><polygon points="13.6,40.0 23.8,29.0 44.2,29.0 54.4,40.0 44.2,51.0 23.8,51.0" fill="url(#ch)"></polygon><path d="M22.0 34.6q6.0 -4.2 13.5 -3.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path><polygon points="34.0,74.0 49.0,57.8 79.0,57.8 94.0,74.0 79.0,90.2 49.0,90.2" fill="#a96a00"></polygon><polygon points="34.0,73.0 49.0,56.8 79.0,56.8 94.0,73.0 79.0,89.2 49.0,89.2" fill="#a96a00"></polygon><polygon points="34.0,72.0 49.0,55.8 79.0,55.8 94.0,72.0 79.0,88.2 49.0,88.2" fill="#a96a00"></polygon><polygon points="34.0,71.0 49.0,54.8 79.0,54.8 94.0,71.0 79.0,87.2 49.0,87.2" fill="#a96a00"></polygon><polygon points="34.0,70.0 49.0,53.8 79.0,53.8 94.0,70.0 79.0,86.2 49.0,86.2" fill="#a96a00"></polygon><polygon points="34.0,69.0 49.0,52.8 79.0,52.8 94.0,69.0 79.0,85.2 49.0,85.2" fill="#a96a00"></polygon><polygon points="34.0,68.0 49.0,51.8 79.0,51.8 94.0,68.0 79.0,84.2 49.0,84.2" fill="#a96a00"></polygon><polygon points="34.0,67.0 49.0,50.8 79.0,50.8 94.0,67.0 79.0,83.2 49.0,83.2" fill="#a96a00"></polygon><polygon points="34.0,66.0 49.0,49.8 79.0,49.8 94.0,66.0 79.0,82.2 49.0,82.2" fill="#a96a00"></polygon><polygon points="34.0,65.0 49.0,48.8 79.0,48.8 94.0,65.0 79.0,81.2 49.0,81.2" fill="#a96a00"></polygon><polygon points="34.0,64.0 49.0,47.8 79.0,47.8 94.0,64.0 79.0,80.2 49.0,80.2" fill="#a96a00"></polygon><polygon points="34.0,63.0 49.0,46.8 79.0,46.8 94.0,63.0 79.0,79.2 49.0,79.2" fill="#a96a00"></polygon><polygon points="34.0,62.0 49.0,45.8 79.0,45.8 94.0,62.0 79.0,78.2 49.0,78.2" fill="url(#cy)"></polygon><polygon points="43.6,62.0 53.8,51.0 74.2,51.0 84.4,62.0 74.2,73.0 53.8,73.0" fill="url(#cd)"></polygon><path d="M52.0 56.6q6.0 -4.2 13.5 -3.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path></svg>Twins</button></div>
+<h2 style="margin:22px 0 10px">Fix your weak spots</h2>
 <div class="stack">
-<button class="mode pri" id="goDrill">Today's drill <small id="dueTxt"></small></button>
-<button class="mode" id="goMock">Mock exam <small>25 questions, pass at 22</small></button>
-<button class="mode" id="goTwins">Twins <small>rules that look alike</small></button>
-<button class="mode" id="goQuick">Quick 5 <small>about a minute</small></button>
-<button class="mode" id="goMist">Mistakes <small id="mistTxt">none</small></button>
-<button class="mode" id="goWeak">Weak spots <small id="weakTxt">rules you miss most</small></button>
-<button class="mode" id="goQbox">Question Box prep <small>after a call you disagree with</small></button>
-<button class="mode" id="goRules">All rules <small>by section, with manual pages</small></button>
-</div>
-<h3 style="margin:22px 0 8px">Rules</h3>
-<div class="seg" id="scope" role="group" aria-label="Which rules to practise">
-<button data-g="0">G and T rules</button><button data-g="1">G rules only</button>
-</div>
-<p class="small soft" id="scopeTxt"></p>
-<h3 style="margin:22px 0 8px">Timer</h3>
-<div class="seg" id="pace" role="group" aria-label="Timer pace">
-<button data-p="off">Off</button><button data-p="relaxed">Relaxed</button><button data-p="normal">Normal</button><button data-p="match">Match</button>
-</div>
-<p class="small soft" id="paceTxt"></p>
-<div class="row" style="justify-content:space-between;margin-top:18px">
-<span class="small soft">Built from manual <b>TU14</b> · <span id="syncTxt">saved on this device</span></span>
-<button class="ghost small" id="goPrefs">Settings and flags</button>
+<button class="rowbtn" id="goMist"><span class="hx"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 5h15l-3 6 3 6H9zM9 4v23" fill="none" stroke="#2a1a06" stroke-width="2.5" stroke-linejoin="round"></path></svg></span><span><b>Mistakes</b><small id="mistTxt"></small></span></button>
+<button class="rowbtn" id="goWeak"><span class="hx"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4a11 11 0 110 22 11 11 0 010-22zM15 11a4 4 0 110 8 4 4 0 010-8z" fill="none" stroke="#2a1a06" stroke-width="2.5" stroke-linejoin="round"></path></svg></span><span><b>Weak spots</b><small>Rules you miss most</small></span></button>
+<button class="rowbtn" id="goQbox"><span class="hx"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 12h20v14H5zM11 12V7h8v5" fill="none" stroke="#2a1a06" stroke-width="2.5" stroke-linejoin="round"></path></svg></span><span><b>Question Box prep</b><small>After a call you disagree with</small></span></button>
 </div>
 </section>
 
-<!-- PLAY -->
-<section class="view" id="v-play">
-<div class="bar"><button class="ghost" id="quit" aria-label="Quit session">✕ Quit</button><span class="small soft" id="pStep"></span><span class="small soft" id="pCount"></span></div>
-<div class="prog"><s id="pProg" style="width:0"></s></div>
-<div id="qBox"></div>
-</section>
-
-<!-- RESULTS -->
-<section class="view" id="v-results">
-<div class="bar"><button class="ghost" id="resHome">← Home</button><span class="small soft" id="resTitle"></span><span></span></div>
-<div id="resBox"></div>
-</section>
-
-<!-- RULES -->
 <section class="view" id="v-rules">
-<div class="bar"><button class="ghost" data-home>← Home</button><h3>All rules</h3><span></span></div>
-<input id="search" type="search" placeholder="Search: pin, NECTAR, replay, G42" aria-label="Search rules">
-<div id="ruleList"></div>
+<header class="drip"><svg viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="dk d2" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="dk d3" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><div class="brand"><img src="icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div><h1>Rules</h1><p>Manual TU14</p></header>
+<input id="search" type="search" aria-label="Search rules" placeholder="Search: pin, NECTAR, G42" autocomplete="off">
+<svg id="combs" role="group" aria-label="Rule sections, filled by progress"></svg>
+<div id="found" class="list"></div>
 </section>
 
-<!-- RULE PAGE -->
-<section class="view" id="v-rule">
-<div class="bar"><button class="ghost" id="rpBack">← Rules</button><span class="small soft" id="rpSec"></span><span></span></div>
-<div id="rpBox"></div>
-</section>
+<section class="view" id="v-sec"><button class="back" data-go="rules"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Rules</button><div id="secBox"></div></section>
+<section class="view" id="v-rule"><button class="back" id="rpBack"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button><div id="rpBox"></div></section>
+<section class="view" id="v-weak"><button class="back" data-go="practice"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Practice</button><h1>Weak spots</h1><p style="margin:2px 0 14px">The rules you miss most, worst first.</p><div id="weakList" class="list"></div></section>
 
-<!-- WEAK -->
-<section class="view" id="v-weak">
-<div class="bar"><button class="ghost" data-home>← Home</button><h3>Weak spots</h3><span></span></div>
-<p class="small soft" style="margin-top:0">Rules ranked by how often you've missed them. Practise one, or tap it for its rule page.</p>
-<div id="weakList" class="list"></div>
-</section>
-
-<!-- PREFS -->
 <section class="view" id="v-prefs">
-<div class="bar"><button class="ghost" data-home>← Home</button><h3>Settings</h3><span></span></div>
-<div class="card"><h3>Offline and updates</h3>
-<div class="status" style="margin-top:6px"><span class="dot" id="offDot"></span><span id="offTxt">Checking…</span></div>
-<p class="small soft" id="offSub"></p>
-<button id="checkUpd" style="margin-top:6px">Check for update</button></div>
-<div class="card"><h3>Manual on this device</h3><p class="soft small" id="manTxt"></p>
-<div class="row" style="margin-top:10px"><label class="pri" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer">Load manual PDF<input type="file" id="manFile" accept="application/pdf,.pdf" hidden></label><button id="manDel">Remove</button></div>
-<p class="small soft">Download the manual from <a href="https://ftc-resources.firstinspires.org/ftc/game/manual?fid=691db5cc-fbdd-4e50-8599-84d04d980fd8">the official link</a> into Files, then load it here once. It stays on this device only and is used for "Show in manual".</p></div>
-<div class="card"><div class="row" style="justify-content:space-between"><h3>Flagged questions</h3><button id="copyFlags">Copy all</button></div>
-<p class="small soft">Paste these into a chat with Claude to get them checked against the manual.</p><div id="flagList"></div><p class="small soft" id="copyMsg"></p></div>
-<div class="card"><h3>Progress</h3><p class="small soft" id="syncLong"></p>
-<div class="row" style="margin-top:10px"><button id="expBtn">Export backup</button><label style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer">Import backup<input type="file" id="impFile" accept="application/json,.json" hidden></label><button id="expCopy" class="ghost">Copy backup as text</button></div>
-<p class="small soft" id="bakMsg">A backup file holds your hive, mistakes, streak and flags. Save it to Files; import it on a new phone or after clearing Safari data.</p>
-<button id="reset" style="margin-top:10px">Reset all progress</button><p class="small" id="resetMsg" hidden>Tap again to erase everything. This can't be undone.</p></div>
-<div class="card"><h3>About</h3><p class="small">Summaries and questions are study aids written from the Competition Manual, version TU14, Sections 11 (G) and 13 (T). The manual's own wording is the authority, and in a MATCH every rule is called as perceived by the REFEREE. "Manual's note" marks answers that rely on the manual's orange-box notes, which the manual says do not carry the weight of the rule. "Referee's call" marks answers that depend on judgement words like STRATEGIC or "likely".</p></div>
+<div class="brand"><img src="icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div>
+<h1 style="margin-top:14px">Settings</h1>
+<button class="save" id="expBtn"><span><b>Save your hive</b><span id="expLbl">Export backup</span></span><span id="saveBee" style="margin-left:auto"></span><svg width="120" height="115" viewBox="0 0 145 140" aria-hidden="true"><defs><radialGradient id="jy" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="jd" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="jw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="jh" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="65" cy="122" rx="46" ry="8.28" fill="#000" opacity=".16"></ellipse><rect x="20" y="30" width="90" height="90" rx="30" fill="url(#jh)"></rect><rect x="32" y="14" width="66" height="24" rx="9" fill="url(#jd)"></rect><rect x="34" y="62" width="62" height="34" rx="12" fill="url(#jw)"></rect><path d="M32 56q2-14 14-16" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"></path><polygon points="52.0,83.0 58.5,76.0 71.5,76.0 78.0,83.0 71.5,90.0 58.5,90.0" fill="#a96a00"></polygon><polygon points="52.0,82.0 58.5,75.0 71.5,75.0 78.0,82.0 71.5,89.0 58.5,89.0" fill="#a96a00"></polygon><polygon points="52.0,81.0 58.5,74.0 71.5,74.0 78.0,81.0 71.5,88.0 58.5,88.0" fill="#a96a00"></polygon><polygon points="52.0,80.0 58.5,73.0 71.5,73.0 78.0,80.0 71.5,87.0 58.5,87.0" fill="#a96a00"></polygon><polygon points="52.0,79.0 58.5,72.0 71.5,72.0 78.0,79.0 71.5,86.0 58.5,86.0" fill="url(#jy)"></polygon><polygon points="56.2,79.0 60.6,74.2 69.4,74.2 73.8,79.0 69.4,83.8 60.6,83.8" fill="url(#jh)"></polygon><path d="M59.8 76.7q2.6 -1.8 5.9 -1.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path><g transform="translate(116 34) scale(0.55)"><ellipse cx="-12" cy="-30" rx="15" ry="22" transform="rotate(-30 -12 -30)" fill="url(#jw)"></ellipse><ellipse cx="14" cy="-32" rx="15" ry="22" transform="rotate(20 14 -32)" fill="url(#jw)"></ellipse><ellipse rx="36" ry="28" fill="url(#jy)"></ellipse><path d="M-12-26Q-22 0-12 26L0 28Q-10 0 0-28zM14-26Q4 0 14 26L24 21Q16 0 24-21z" fill="url(#jd)"></path><circle cx="-24" cy="-4" r="6" fill="url(#jd)"></circle><circle cx="-26" cy="-6" r="2" fill="#fff"></circle></g></svg></button>
+<p class="small" id="bakMsg" style="margin-top:6px" role="status"></p>
+<section class="set"><h2>What to practice</h2><div class="seg" id="scope" role="group" aria-label="Which rules to practice"><button data-g="0"><b>G + T</b>Game and tournament</button><button data-g="1"><b>G only</b>Game rules</button></div></section>
+<section class="set"><h2>Timer</h2><div class="seg" id="pace" role="group" aria-label="Timer speed"><button data-p="off"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M16 5h8M20 5v7" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path><circle cx="20" cy="28" r="16" fill="#fff" stroke="#2a1a06" stroke-width="2.5"></circle><path d="M9 39L31 17" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path></svg>Off</button><button data-p="relaxed"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M16 5h8M20 5v7" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path><circle cx="20" cy="28" r="16" fill="#fff" stroke="#2a1a06" stroke-width="2.5"></circle><path d="M20 28V15A13 13 0 1 1 7.0 28.0z" fill="#e89a00"></path><path d="M20 28L7.0 28.0" stroke="#2a1a06" stroke-width="2.5" stroke-linecap="round"></path></svg>Relaxed</button><button data-p="normal"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M16 5h8M20 5v7" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path><circle cx="20" cy="28" r="16" fill="#fff" stroke="#2a1a06" stroke-width="2.5"></circle><path d="M20 28V15A13 13 0 0 1 20.0 41.0z" fill="#e89a00"></path><path d="M20 28L20.0 41.0" stroke="#2a1a06" stroke-width="2.5" stroke-linecap="round"></path></svg>Normal</button><button data-p="match"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M16 5h8M20 5v7" stroke="#2a1a06" stroke-width="3" stroke-linecap="round"></path><circle cx="20" cy="28" r="16" fill="#fff" stroke="#2a1a06" stroke-width="2.5"></circle><path d="M20 28V15A13 13 0 0 1 33.0 28.0z" fill="#e89a00"></path><path d="M20 28L33.0 28.0" stroke="#2a1a06" stroke-width="2.5" stroke-linecap="round"></path></svg>Match</button></div><p class="small" id="paceTxt" style="margin-top:8px"></p></section>
+<div class="side"><section class="set data"><h2 style="margin-bottom:0">Your data</h2>
+<div class="dr"><div><b>Manual</b><small id="manTxt">See the exact rule page</small></div><button class="link" id="manDel" hidden>Remove</button><label class="pill"><span id="manLbl">Load</span><input type="file" id="manFile" accept="application/pdf,.pdf" hidden></label></div>
+<div class="dr"><div><b>Flagged questions</b><small id="flagTxt">Report what looks wrong</small></div><button class="pill" id="viewFlags" aria-expanded="false">View</button></div>
+<div id="flagWrap" hidden><div id="flagList"></div><button class="pill" id="copyFlags" style="margin:10px 0">Copy all</button> <span class="small" id="copyMsg" role="status"></span></div>
+<div class="dr"><div><b>Restore a backup</b><small>Bring your hive to this device</small></div><label class="pill">Import<input type="file" id="impFile" accept="application/json,.json" hidden></label></div>
+<div class="dr"><div><b id="offTxt">Offline</b><small id="offSub"></small></div><button class="pill" id="checkUpd">Update</button></div>
+<div class="dr"><div><b>Reset progress</b><small id="resetMsg">Empty every cell and start over</small></div><button class="pill line" id="reset">Reset</button></div>
 </section>
-</main>
+<section class="team"><img src="b-robo.webp" alt="B-Robo Team logo" width="720" height="602" loading="lazy">
+<div><p class="love">Made with <svg width="26" height="26" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0110-2.6A5.3 5.3 0 0122 8c0 4-3 7.500-10 13z" fill="#ff4b55"/></svg><br>by B-Robo</p><p class="small">FTC team 19115</p>
+<a class="pill" href="https://www.instagram.com/b.roboteam" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.200" cy="6.800" r="1.200" fill="currentColor" stroke="none"/></svg>@b.roboteam</a></div></section></div>
+<p class="small soft" style="margin-top:14px">Load the manual once per device: download the PDF from <a href="https://ftc-resources.firstinspires.org/ftc/game/manual?fid=691db5cc-fbdd-4e50-8599-84d04d980fd8" target="_blank" rel="noopener">the official link</a>, then tap Load. It never leaves this device.</p>
+<p class="small soft" style="margin-top:8px">Questions and summaries are study aids written from the Competition Manual, version TU14. The manual’s own wording is the authority, and rules are called as perceived by the REFEREE. <span id="syncLong"></span></p>
+<button class="link" id="expCopy" style="align-self:flex-start;margin-left:-4px">Copy backup as text</button>
+</section>
 
-<dialog id="flagDlg">
-<h3>What looks wrong?</h3>
-<p class="small soft" id="flagQ"></p>
-<textarea id="flagNote" placeholder="The manual says the penalty is a MINOR FOUL, not a VERBAL WARNING"></textarea>
-<div class="row" style="justify-content:flex-end;margin-top:10px"><button id="flagCancel">Cancel</button><button class="pri" id="flagSave">Save flag</button></div>
-</dialog>
+<section class="view" id="v-play">
+<div class="ptop"><button id="quit" aria-label="Quit"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="prog"><i id="pProg"></i></div><span id="pCount"></span></div>
+<div id="qBox" style="display:flex;flex-direction:column;flex:1"></div>
+</section>
+
+<section class="view" id="v-results"><div id="resBox" style="display:flex;flex-direction:column;flex:1"></div></section>
+</div>
+
+<nav id="tabs" aria-label="Main" hidden><div><span class="logo dk"><img src="icon-192.png" alt="" width="52" height="52"><span><b>BuzzRef</b>by B-Robo #19115</span></span><button data-go="home">Home</button><button data-go="practice">Practice</button><button data-go="rules">Rules</button><button class="dk" data-go="prefs">Settings</button></div></nav>
+
+<dialog id="shareDlg"><div class="sh-top"><h2>Share your result</h2><button class="sq" id="shareX" aria-label="Close" style="border:0;background:none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<img id="shareImg" alt="Preview of your share picture"><div id="swatches" role="group" aria-label="Picture style"></div>
+<button class="main" id="shareGo">Download picture</button><p class="small" id="shareMsg" role="status" style="margin-top:8px"></p></dialog>
+
+<dialog id="flagDlg"><div style="display:flex;align-items:center;gap:12px"><span id="flagBee"></span><h2>What looks wrong?</h2></div><p class="small" id="flagQ" style="margin-top:6px"></p>
+<textarea id="flagNote" aria-label="Your note" placeholder="The manual says the penalty is a MINOR FOUL"></textarea>
+<div class="end"><button class="pill line" id="flagCancel">Cancel</button><button class="pill" id="flagSave">Save</button></div></dialog>
 
 <script>
 {
@@ -288,8 +521,7 @@ for(const k of Object.keys(S.rules))if(!remote["r_"+k]||(S.rules[k].t||0)>(remot
 if(!remote.meta||(S.meta.t||0)>(remote.meta.t||0))dirty.add("meta");
 for(const f of S.flags)if(!remote["f_"+f.id])dirty.add("f_"+f.id);
 saveLocal();queueSync();
-$("syncTxt").textContent="synced to your account";
-$("syncLong").textContent="Progress syncs to your Claude account, so your phone and laptop share it.";
+$("syncLong").textContent="Your progress syncs to your Claude account.";
 if(cur("home"))drawHome()}catch(e){}}
 
 /* ---------- learning model ---------- */
@@ -339,52 +571,129 @@ let pool=qsFor(id);
 if(fmt==="twins")pool=pool.filter(q=>q.answer!=="NONE");
 const unseen=pool.filter(q=>!sess.used.has(q.id));const p=unseen.length?unseen:pool;return p.length?pick(p):null}
 
+
+/* ---------- artwork ---------- */
+const FACE={"cheer": "<path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M152 120l26-58\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>", "think": "<circle cx=\"82\" cy=\"84\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"85\" cy=\"81\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"124\" cy=\"84\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"127\" cy=\"81\" r=\"2.5\" fill=\"#fff\"></circle><path d=\"M92 108l16-3\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M150 128q-10 14-38-8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><path d=\"M112 70l18-6\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>", "card": "<circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"></circle><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"100\" cy=\"108\" r=\"6\" fill=\"#2a1a06\"></circle><path d=\"M152 118l20-30\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\"></path><rect x=\"160\" y=\"42\" width=\"30\" height=\"42\" rx=\"4\" transform=\"rotate(12 175 63)\" fill=\"#ffe03a\" stroke=\"#2a1a06\" stroke-width=\"5\"></rect>", "check": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M85 104q15 15 30 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 118l20-30\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(12 175 60)\"><rect x=\"156\" y=\"37\" width=\"38\" height=\"46\" rx=\"5\" fill=\"#6dba48\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M166 61l7 7 12-15\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>", "star": "<path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l26-58\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"79.0,72.0 82.8,80.8 92.3,81.7 85.1,88.0 87.2,97.3 79.0,92.4 70.8,97.3 72.9,88.0 65.7,81.7 75.2,80.8\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linejoin=\"round\"/><polygon points=\"121.0,72.0 124.8,80.8 134.3,81.7 127.1,88.0 129.2,97.3 121.0,92.4 112.8,97.3 114.9,88.0 107.7,81.7 117.2,80.8\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M84 106q16 24 32 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 40l-6-8M30 34l0-10M186 40l6-8M170 34l0-10\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "honey": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M94 113q6 7 12 0-6-4-12 0z\" fill=\"#e8705f\"/><path d=\"M171 104l7-46\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M171 104l7-46\" fill=\"none\" stroke=\"#e8b45a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l20-24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"180\" cy=\"38\" rx=\"14\" ry=\"20\" transform=\"rotate(8 180 38)\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M168 31l24 3M167 42l23 3\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M157 52q-6 9-6 13a6 6 0 0012 0q0-4-6-13z\" fill=\"#e89a00\" stroke=\"#2a1a06\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "nope": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M69 74l15-5M131 74l-15-5\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M89 111q11-9 22 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 118l20-30\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(12 175 60)\"><rect x=\"156\" y=\"37\" width=\"38\" height=\"46\" rx=\"5\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M167 52l16 16M183 52l-16 16\" fill=\"none\" stroke=\"#d33a2c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>", "timeout": "<circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M70 70l16-3M130 70l-16-3\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"109\" r=\"7\" fill=\"#2a1a06\"/><path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 118l16-28\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M168 24h12M174 24v10\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"174\" cy=\"58\" r=\"23\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"/><path d=\"M174 58V41A17 17 0 11159 66z\" fill=\"#e89a00\"/><path d=\"M174 45v13l-8 6\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "oops": "<path d=\"M71 82l14 7-14 7M129 82l-14 7 14 7\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M84 110q5-7 11 0t11 0 10 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M47 122C4 108 14 58 60 60\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M153 122C196 108 186 58 140 60\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M172 14q-9 13-9 19a9 9 0 0018 0q0-6-9-19z\" fill=\"#a9dcff\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "notes": "<circle cx=\"76\" cy=\"86\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"79\" cy=\"83\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"118\" cy=\"86\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"121\" cy=\"83\" r=\"2.5\" fill=\"#fff\"/><path d=\"M88 104q10 9 20 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 122q-24 6-18 26\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(9 160 128)\"><rect x=\"136\" y=\"98\" width=\"48\" height=\"62\" rx=\"7\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"/><rect x=\"149\" y=\"90\" width=\"22\" height=\"14\" rx=\"4\" fill=\"#ffc627\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M146 119l4 4 7-8M146 141l4 4 7-8\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M165 120h9M165 142h9\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M150 126l-14 8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "sleepy": "<path d=\"M71 87q8 9 16 0M113 87q8 9 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"107\" r=\"5\" fill=\"#2a1a06\"/><path d=\"M48 124l-14 24M152 124l14 24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M156 38h17l-17 18h17\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M181 12h12l-12 13h12\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "trophy": "<path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l18-26\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(170 60) scale(.88)\"><path d=\"M-19-20q-14-1-11 9 3 9 14 8M19-20q14-1 11 9-3 9-14 8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-19-26h38v14a19 19 0 01-38 0zM-4 8h8v10h11v9h-30v-9h11z\" fill=\"#ffe03a\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-21.0 2.4,-15.3 8.6,-14.8 3.9,-10.7 5.3,-4.7 0.0,-7.9 -5.3,-4.7 -3.9,-10.7 -8.6,-14.8 -2.4,-15.3\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></g>", "search": "<circle cx=\"76\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"79\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M66 72l15-4\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M82 110q8-5 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M138 104l22 24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"122\" cy=\"86\" r=\"23\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"6\"/><circle cx=\"123\" cy=\"87\" r=\"12\" fill=\"#2a1a06\"/><circle cx=\"128\" cy=\"82\" r=\"4\" fill=\"#fff\"/><path d=\"M152 122l10 8\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "hello": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M85 104q15 15 30 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l26-54\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190 46q8 8 6 20M160 48q3-10 12-13\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "party": "<path d=\"M48 120L22 62\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l26-58\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 90q8-10 16 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 102q14 24 28 0z\" fill=\"#2a1a06\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M79 52L100 6l21 46q-21-9-42 0z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90 28l19 6 4 9-27-6zM83 44l12 1-14 6z\" fill=\"#e89a00\"/><circle cx=\"100\" cy=\"6\" r=\"6\" fill=\"#ffe03a\" stroke=\"#2a1a06\" stroke-width=\"4\"/><rect x=\"14\" y=\"32\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(20 14 32)\" fill=\"#e89a00\"/><rect x=\"34\" y=\"10\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(50 34 10)\" fill=\"#6dba48\"/><rect x=\"162\" y=\"8\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(15 162 8)\" fill=\"#e8705f\"/><rect x=\"184\" y=\"34\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(40 184 34)\" fill=\"#6dba48\"/><rect x=\"12\" y=\"140\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(30 12 140)\" fill=\"#e8705f\"/><rect x=\"182\" y=\"138\" width=\"7\" height=\"7\" rx=\"1.5\" transform=\"rotate(10 182 138)\" fill=\"#e89a00\"/>", "book": "<circle cx=\"79\" cy=\"86\" r=\"15\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\"/><circle cx=\"121\" cy=\"86\" r=\"15\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M94 84q6-4 12 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"90\" r=\"6\" fill=\"#2a1a06\"/><circle cx=\"120\" cy=\"90\" r=\"6\" fill=\"#2a1a06\"/><path d=\"M93 109q7 5 14 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52 130q26-9 48 4 22-13 48-4v36q-26-9-48 4-22-13-48-4z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100 134v36\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M64 139q13-2 24 3M64 151q13-2 24 3M136 139q-13-2-24 3M136 151q-13-2-24 3\" fill=\"none\" stroke=\"#e89a00\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 122q-6 14 6 22M154 122q6 14-6 22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "ask": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"77\" cy=\"87\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"80\" cy=\"84\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"119\" cy=\"87\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"122\" cy=\"84\" r=\"2.5\" fill=\"#fff\"/><path d=\"M112 69q8-7 17-2\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"98\" cy=\"108\" r=\"5\" fill=\"#2a1a06\"/><path d=\"M152 120l14-22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M160 14h28a9 9 0 019 9v34a9 9 0 01-9 9h-14l-12 13v-13h-2a9 9 0 01-9-9V23a9 9 0 019-9z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M167 33q1-7 8-7t8 7q0 5-8 8v4\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"175\" cy=\"55\" r=\"3.2\" fill=\"#2a1a06\"/>", "flag": "<path d=\"M48 122l-20 20\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M87 107h26\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71 72l14-2M129 72l-14-2\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 22q10-7 18 0t16 0v28q-8 7-16 0t-18 0z\" fill=\"#ff9a3c\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 16v82\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l10-24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "lost": "<path d=\"M48 124l-14 22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"79\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"82\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"121\" cy=\"88\" r=\"8\" fill=\"#2a1a06\"/><circle cx=\"124\" cy=\"85\" r=\"2.5\" fill=\"#fff\"/><path d=\"M69 75l15-6M131 75l-15-6\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M89 111q11-9 22 0\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M152 120l16-24\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M160 66a12 12 0 01-1-24 17 17 0 0132-3 13 13 0 01-2 27z\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M157 28l36 46\" fill=\"none\" stroke=\"#d33a2c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
+let beeN=0;
+/* what the bee wears: a clean referee shirt, or during questions a red or blue ROBOT SIGN */
+const WEAR={"badge": "", "red": "<rect x=\"75.0\" y=\"138.0\" width=\"50.0\" height=\"20.0\" rx=\"4\" fill=\"#d7262f\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M82.7 144.8V142.5H86.8V153.3H84.2V144.8ZM92.6 151.3Q93.4 151.3 93.7 150.6Q94 149.9 94 148.3Q93.7 148.8 93.2 149.1Q92.6 149.3 91.9 149.3Q90.9 149.3 90.2 148.9Q89.5 148.5 89 147.7Q88.6 147 88.6 145.9Q88.6 144.8 89.1 143.9Q89.5 143.1 90.4 142.7Q91.2 142.2 92.3 142.2Q94.5 142.2 95.4 143.6Q96.3 145 96.3 147.6Q96.3 149.5 95.9 150.8Q95.6 152 94.8 152.7Q93.9 153.3 92.5 153.3Q91.4 153.3 90.6 152.9Q89.8 152.5 89.4 151.7Q89 151 88.9 150.1H91.2Q91.5 151.3 92.6 151.3ZM93.8 145.9Q93.8 145.2 93.5 144.8Q93.1 144.4 92.4 144.4Q91.8 144.4 91.4 144.8Q91 145.2 91 145.9Q91 146.5 91.4 146.9Q91.8 147.3 92.5 147.3Q93.1 147.3 93.5 146.9Q93.8 146.6 93.8 145.9ZM97.4 144.8V142.5H101.5V153.3H98.8V144.8ZM102.9 144.8V142.5H107V153.3H104.4V144.8ZM116.4 144.7H111.7V146.7Q112 146.4 112.6 146.2Q113.1 146 113.7 146Q114.8 146 115.6 146.5Q116.3 147 116.6 147.8Q117 148.6 117 149.5Q117 151.3 116 152.3Q115 153.3 113.3 153.3Q112.1 153.3 111.2 152.9Q110.3 152.5 109.8 151.8Q109.4 151 109.3 150.1H111.8Q111.9 150.5 112.2 150.9Q112.6 151.2 113.2 151.2Q113.9 151.2 114.2 150.7Q114.5 150.3 114.5 149.5Q114.5 148.8 114.2 148.4Q113.8 148 113.1 148Q112.6 148 112.3 148.3Q112 148.5 111.9 148.9H109.4V142.5H116.4Z\" fill=\"#fff\"/>", "blue": "<rect x=\"75.0\" y=\"138.0\" width=\"50.0\" height=\"20.0\" rx=\"4\" fill=\"#1d5bd6\" stroke=\"#2a1a06\" stroke-width=\"4\"/><path d=\"M82.7 144.8V142.5H86.8V153.3H84.2V144.8ZM92.6 151.3Q93.4 151.3 93.7 150.6Q94 149.9 94 148.3Q93.7 148.8 93.2 149.1Q92.6 149.3 91.9 149.3Q90.9 149.3 90.2 148.9Q89.5 148.5 89 147.7Q88.6 147 88.6 145.9Q88.6 144.8 89.1 143.9Q89.5 143.1 90.4 142.7Q91.2 142.2 92.3 142.2Q94.5 142.2 95.4 143.6Q96.3 145 96.3 147.6Q96.3 149.5 95.9 150.8Q95.6 152 94.8 152.7Q93.9 153.3 92.5 153.3Q91.4 153.3 90.6 152.9Q89.8 152.5 89.4 151.7Q89 151 88.9 150.1H91.2Q91.5 151.3 92.6 151.3ZM93.8 145.9Q93.8 145.2 93.5 144.8Q93.1 144.4 92.4 144.4Q91.8 144.4 91.4 144.8Q91 145.2 91 145.9Q91 146.5 91.4 146.9Q91.8 147.3 92.5 147.3Q93.1 147.3 93.5 146.9Q93.8 146.6 93.8 145.9ZM97.4 144.8V142.5H101.5V153.3H98.8V144.8ZM102.9 144.8V142.5H107V153.3H104.4V144.8ZM116.4 144.7H111.7V146.7Q112 146.4 112.6 146.2Q113.1 146 113.7 146Q114.8 146 115.6 146.5Q116.3 147 116.6 147.8Q117 148.6 117 149.5Q117 151.3 116 152.3Q115 153.3 113.3 153.3Q112.1 153.3 111.2 152.9Q110.3 152.5 109.8 151.8Q109.4 151 109.3 150.1H111.8Q111.9 150.5 112.2 150.9Q112.6 151.2 113.2 151.2Q113.9 151.2 114.2 150.7Q114.5 150.3 114.5 149.5Q114.5 148.8 114.2 148.4Q113.8 148 113.1 148Q112.6 148 112.3 148.3Q112 148.5 111.9 148.9H109.4V142.5H116.4Z\" fill=\"#fff\"/>"};
+const side=()=>pick(["red","blue"]);
+const bee=(m,z,wear="")=>{const id="bee"+(++beeN);return `<svg width="${z}" height="${z}" viewBox="0 0 200 200" role="img" aria-label="Referee bee">`+"<ellipse cx=\"45\" cy=\"92\" rx=\"30\" ry=\"20\" transform=\"rotate(25 45 92)\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"></ellipse><ellipse cx=\"155\" cy=\"92\" rx=\"30\" ry=\"20\" transform=\"rotate(-25 155 92)\" fill=\"#fff\" stroke=\"#2a1a06\" stroke-width=\"5\"></ellipse><path d=\"M82 46Q76 28 64 24M118 46q6-18 18-22\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\" stroke-linecap=\"round\"></path><circle cx=\"63\" cy=\"23\" r=\"7\" fill=\"#2a1a06\"></circle><circle cx=\"137\" cy=\"23\" r=\"7\" fill=\"#2a1a06\"></circle><clipPath id=\"@@\"><ellipse cx=\"100\" cy=\"110\" rx=\"58\" ry=\"68\"></ellipse></clipPath><g clip-path=\"url(#@@)\"><rect width=\"200\" height=\"200\" fill=\"#ffc627\"></rect><rect y=\"124\" width=\"200\" height=\"80\" fill=\"#fff\"></rect><path d=\"M50 124h14v70H50zM78 124h14v70H78zM108 124h14v70h-14zM136 124h14v70h-14z\" fill=\"#2a1a06\"></path><path d=\"M40 124h120\" stroke=\"#2a1a06\" stroke-width=\"5\"></path></g><ellipse cx=\"100\" cy=\"110\" rx=\"58\" ry=\"68\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"5\"></ellipse>".replaceAll("@@",id)+(z<80||m==="book"?"":WEAR[wear]||"")+FACE[m]+"</svg>"};
+const ICO={"back": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "x": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "del": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5h11v14H9l-6-7zM12 9.5l5 5M17 9.5l-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "hex": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 30 30\" aria-hidden=\"true\"><path d=\"M15 3l10 6v12l-10 6-10-6V9z\" fill=\"none\" stroke=\"#2a1a06\" stroke-width=\"2.5\" stroke-linejoin=\"round\"></path></svg>"};
+/* which bee shows up when; never the same one twice in a row */
+const MOODS={right:["cheer","check","star","honey"],wrong:["card","nope","oops"],good:["cheer","check"],more:["think","notes"]},lastMood={};
+const mood=k=>{const m=pick(MOODS[k].filter(x=>x!==lastMood[k]));lastMood[k]=m;return m};
+/* one honeycomb cell: r=24 drawing, f = 0..1 honey level */
+function cell(cx,cy,r,f,id,full){const w=r*.8667,p=[[0,-r],[w,-r/2],[w,r/2],[0,r],[-w,r/2],[-w,-r/2]].map(([x,y])=>(cx+x).toFixed(1)+","+(cy+y).toFixed(1)).join(" "),y=(cy-r+(1-f)*2*r).toFixed(1),x=(cx-w).toFixed(1),q=(w/2).toFixed(1),s=w.toFixed(1),k=r/24;
+return `<clipPath id="${id}"><polygon points="${p}"/></clipPath><polygon points="${p}" fill="#fff"/>`+(f>0?`<path clip-path="url(#${id})" d="M${x} ${y}q${q} -5 ${s} 0t${s} 0V${cy+r+2}H${x}z" fill="${full?"#e89a00":"#ffc627"}"/>`:"")
++(full?`<path class="sh" d="M${(cx-9.6*k).toFixed(1)} ${(cy-8.4*k).toFixed(1)}q${(7.2*k).toFixed(1)} ${(-7.2*k).toFixed(1)} ${(14.4*k).toFixed(1)} ${(-4.8*k).toFixed(1)}" stroke="#fff3c4" stroke-width="3" fill="none" stroke-linecap="round"/>`:"")+`<polygon points="${p}" fill="none" stroke="#8a5a00" stroke-width="2.5"/>`}
+const level=id=>{const r=S.rules[id];if(!r||!r.seen)return 0;if(r.dr)return 1;return Math.min(.85,.18+(r.st-1)*.12+r.days.length*.16)};
+const mini=id=>{const f=level(id);return `<svg width="30" height="34" viewBox="0 0 45 51" aria-hidden="true">${cell(22.5,25.5,24,f,"m"+(++beeN),f===1)}</svg>`};
+
+/* wide layout: same width as the CSS breakpoint */
+const wideMQ=matchMedia("(min-width:900px)"),wide=()=>wideMQ.matches;
+wideMQ.addEventListener("change",()=>{if(curView==="rules"||curView==="home"||curView==="prefs")route()});
+
 /* ---------- views ---------- */
-const views=["home","play","results","rules","rule","prefs","weak"];
+const views=["home","practice","rules","sec","rule","weak","prefs","play","results"];
 const cur=v=>$("v-"+v).classList.contains("on");
-const DEPTH={home:0,rules:1,prefs:1,weak:1,play:1,results:2,rule:2};let curView=null;
-function show(v){const el=$("v-"+v),dir=curView&&curView!==v?(DEPTH[v]>=DEPTH[curView]?"fwd":"back"):"";
-views.forEach(x=>{const e=$("v-"+x);e.classList.toggle("on",x===v);e.classList.remove("fwd","back")});
-if(dir){void el.offsetWidth;el.classList.add(dir)}curView=v;scrollTo(0,0)}
+const POS={home:0,practice:1,rules:2,prefs:3,weak:3,sec:3,rule:4,play:5,results:6},TAB={home:"home",prefs:"home",practice:"practice",weak:"practice",rules:"rules",sec:"rules",rule:"rules"};let curView=null;
+function show(v){const el=$("v-"+v),dir=curView&&curView!==v?(POS[v]>=POS[curView]?"fwd":"back2"):"";
+views.forEach(x=>{const e=$("v-"+x);e.classList.toggle("on",x===v);e.classList.remove("fwd","back2")});
+if(dir){void el.offsetWidth;el.classList.add(dir)}curView=v;
+document.body.classList.toggle("focus",v==="play"||v==="results"||(v==="rule"&&!!sess));
+document.querySelectorAll("#tabs button").forEach(b=>b.dataset.go===(v==="prefs"&&wide()?"prefs":TAB[v])?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+const tc=v==="rules"&&!wide()?"#e89a00":"#fff8e6";document.body.dataset.tc=tc;if(!$("splash"))document.querySelector("meta[name=theme-color]").content=tc;scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);
 if(h==="play"&&sess){show("play");return}
 if(h==="results"&&lastRes){show("results");return}
 if(h.startsWith("rule-")){const id=h.slice(5).toUpperCase();if(RM[id]){drawRule(id);show("rule");return}}
+if(h.startsWith("sec-")){const k=h.slice(4).toUpperCase();if(GROUPS.some(g=>g[0]===k)){drawSec(k);show("sec");return}}
+if(h==="practice"){drawPractice();show("practice");return}
 if(h==="rules"){drawRules();show("rules");return}
 if(h==="prefs"){drawPrefs();show("prefs");return}
 if(h==="weak"){drawWeak();show("weak");return}
 drawHome();show("home")}
 addEventListener("hashchange",route);
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
-document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",()=>go("home")));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(b.dataset.go==="rules")$("search").value="";go(b.dataset.go)}});
+let returnTo=null;
+const openRule=id=>{returnTo=location.hash.slice(1)||"home";go("rule-"+id.toLowerCase())};
 
 /* ---------- home ---------- */
-function drawHive(){const svg=$("hive"),W=svg.clientWidth||340,RR=AR(),n=RR.length,cols=W<360?9:11,r=W/(cols*Math.sqrt(3)+Math.sqrt(3)/2)/1.0,w=r*Math.sqrt(3),rows=Math.ceil(n/cols),H=rows*r*1.5+r*.6;
-svg.setAttribute("viewBox",`0 0 ${W} ${H}`);let o="";const prev=hiveSeen,now={};
-RR.forEach((ru,i)=>{const row=i/cols|0,c=i%cols,cx=w/2+c*w+(row%2?w/2:0),cy=r+row*r*1.5;let p="";
-for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);p+=(cx+r*.9*Math.cos(a)).toFixed(1)+","+(cy+r*.9*Math.sin(a)).toFixed(1)+" "}
-const s=status(ru.id),fill=s==="new"?"none":s==="learning"?"#fff3c4":"#2a1a06";now[ru.id]=s;const fresh=prev&&prev[ru.id]!==s&&(s==="drilled"||s==="ready")&&prev[ru.id]!=="ready",bolt=prev&&s==="ready"&&prev[ru.id]!=="ready";
-o+=`<g data-id="${ru.id}"><title>${ru.id} · ${esc(ru.h)}</title><polygon class="${fresh?"pulse":""}" points="${p}" fill="${fill}" stroke="#2a1a06" stroke-width="1.5" stroke-opacity="${s==="new"?.45:1}"/>${s==="ready"?`<text x="${cx}" y="${cy+r*.35}" text-anchor="middle" font-size="${r}" fill="#ffc627" class="${bolt?"boltin":""}">⚡</text>`:""}</g>`});
-svg.innerHTML=o;hiveSeen=now}
 let hiveSeen=null;
-function drawHome(){
-const c={new:0,learning:0,drilled:0,ready:0};AR().forEach(r=>c[status(r.id)]++);
-$("cD").textContent=c.drilled+c.ready;$("cL").textContent=c.learning;$("cN").textContent=c.new;$("cM").textContent=c.ready?`⚡ ${c.ready} match-ready`:"";
-const due=AR().filter(r=>S.rules[r.id]?.dr&&S.rules[r.id].due<=Date.now()).length;
-$("dueTxt").textContent=due?`${due} due for review`:(c.learning?`${c.learning} learning`:`${Math.min(8,c.new)} new rules`);
-const mk=AR().filter(r=>S.rules[r.id]?.mk).length;$("mistTxt").textContent=mk?`${mk} to clear`:"none";
-const wk=weakIds().length;$("weakTxt").textContent=wk?`${wk} rules, most-missed first`:"rules you miss most";$("goMist").disabled=false;
-$("streak").textContent=S.meta.streak?`${S.meta.streak}-day streak`:"";
-document.querySelectorAll("#pace button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===S.meta.pace));
-document.querySelectorAll("#scope button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g==="1"===!!S.meta.gonly)));
-$("scopeTxt").textContent=S.meta.gonly?"Only the 40 G (game) rules. T rules, their progress and Question Box prep are hidden, not deleted.":"All 61 rules: 40 G (game) and 21 T (tournament).";
-$("goQbox").hidden=!!S.meta.gonly;
-$("paceTxt").textContent={off:"No clock. Take as long as you need; right answers still count.",relaxed:"1.5× time: reading time, then a countdown to answer.",normal:"Reading time from the question's length, then 5 s to pick (7 s to type). Counts toward ⚡ match-ready.",match:"0.75× time, close to spotting a foul during play. Counts toward ⚡ match-ready."}[S.meta.pace];
+function drawHive(){const RR=AR(),n=RR.length,cols=n>45?9:8,rows=Math.ceil(n/cols),prev=hiveSeen,now={};
+$("hive").setAttribute("viewBox",`0 0 ${cols*46+25} ${rows*40+12}`);
+$("hive").innerHTML=RR.map((ru,i)=>{const row=i/cols|0,cx=24+(i%cols)*46+(row%2?23:0),cy=26+row*40,s=status(ru.id),full=s==="drilled"||s==="ready";now[ru.id]=s;
+return `<g data-id="${ru.id}" class="${prev&&full&&prev[ru.id]!=="drilled"&&prev[ru.id]!=="ready"?"pulse":""}"><title>${ru.id}: ${esc(ru.h)}</title>${cell(cx,cy,24,level(ru.id),"h"+i,full)}${s==="ready"?`<path d="M${cx+3} ${cy-9}l-9 11h6l-3 9 9-11h-6z" fill="#2a1a06" class="sh"/>`:""}<text class="no" x="${cx}" y="${cy+4.5}" text-anchor="middle">${ru.id}</text></g>`}).join("");hiveSeen=now}
+let hiveMsg="";
+const PARTY=[7,14,21,30,50,75,100,150,200,365];
+function drawHome(){const c={new:0,learning:0,drilled:0,ready:0},now=Date.now();AR().forEach(r=>c[status(r.id)]++);
+const due=AR().filter(r=>S.rules[r.id]?.seen&&S.rules[r.id].due<=now).length,full=c.drilled+c.ready;
+const alive=S.meta.last===today()||S.meta.last===(d=>{d.setDate(d.getDate()-1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})(new Date());
+$("homeBee").innerHTML=bee(S.meta.last===today()&&(PARTY.includes(S.meta.streak)||full===AR().length)?"party":!full&&!c.learning||alive&&S.meta.last!==today()?"hello":!alive?"sleepy":["cheer","honey","star"][new Date().getDate()%3],136);
+$("streak").textContent=alive&&S.meta.streak?`${S.meta.streak} day streak`:"Start a streak today";
+hiveMsg=$("hiveTxt").textContent=full||c.learning?`${full} ${full===1?"cell":"cells"} full, ${c.learning} filling`+(c.ready?`, ${c.ready} match-ready`:""):"Answer questions to fill your hive";
+$("dueTxt").textContent=due?`${due} due`:c.new?`${Math.min(8,c.new)} new rules`:"All caught up, keep it fresh";
 drawHive()}
-$("hive").addEventListener("click",e=>{const g=e.target.closest("g[data-id]");if(g){returnTo="home";go("rule-"+g.dataset.id.toLowerCase())}});
-$("scope").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.meta.gonly=b.dataset.g==="1";touch("meta");drawHome()});
-$("pace").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.meta.pace=b.dataset.p;touch("meta");drawHome()});
-const hiveRO=new ResizeObserver(()=>{if(cur("home"))drawHive()});hiveRO.observe($("hive"));
+const cellMsg=id=>`${id}: ${RM[id].h}`;
+/* mouse: hover shows the number, click opens. touch: first tap shows it, second tap opens */
+$("hive").addEventListener("click",e=>{const g=e.target.closest("g[data-id]");if(!g)return;const id=g.dataset.id;
+if(e.pointerType==="mouse"||g.classList.contains("sel")){openRule(id);return}
+$("hive").querySelector(".sel")?.classList.remove("sel");$("hive").append(g);void g.getBoundingClientRect();g.classList.add("sel");$("hiveTxt").textContent=cellMsg(id)+". Tap again to open."});
+document.addEventListener("click",e=>{if(!e.target.closest("#hive")){const o=$("hive").querySelector(".sel");if(o){o.classList.remove("sel");$("hiveTxt").textContent=hiveMsg}}});
+$("hive").addEventListener("mouseover",e=>{const g=e.target.closest("g[data-id]");if(g&&matchMedia("(hover:hover)").matches){const id=g.dataset.id;$("hiveTxt").textContent=`${cellMsg(id)} (${stLabel[status(id)].toLowerCase()})`}});
+$("hive").addEventListener("mouseleave",()=>{if(!$("hive").querySelector(".sel"))$("hiveTxt").textContent=hiveMsg});
+$("goPrefs").addEventListener("click",()=>go("prefs"));
+$("moreQuick").addEventListener("click",()=>start("quick"));
+$("moreMist").addEventListener("click",()=>{if(AR().some(r=>S.rules[r.id]?.mk))start("mist");else go("practice")});
+$("goDrill").addEventListener("click",()=>start("drill"));
+
+/* ---------- practice ---------- */
+function drawPractice(){$("pracBee").innerHTML=bee(mood("more"),108);const mk=AR().filter(r=>S.rules[r.id]?.mk).length;$("mistTxt").textContent=mk?`${mk} to fix`:"Nothing to fix";$("goQbox").hidden=!!S.meta.gonly}
+$("goMock").addEventListener("click",()=>start("mock"));
+$("goTwins").addEventListener("click",()=>start("twins"));
+$("goQuick").addEventListener("click",()=>start("quick"));
+$("goQbox").addEventListener("click",()=>start("qbox"));
+$("goWeak").addEventListener("click",()=>go("weak"));
+$("goMist").addEventListener("click",()=>{if(!AR().some(r=>S.rules[r.id]?.mk)){$("mistTxt").textContent="Nothing yet. Wrong answers land here";return}start("mist")});
+const weakIds=()=>AR().filter(r=>(S.rules[r.id]?.wrong||0)>0).sort((a,b)=>(S.rules[b.id].wrong-S.rules[a.id].wrong)||a.id.localeCompare(b.id));
+function drawWeak(){const w=weakIds();
+$("weakList").innerHTML=w.length?w.map(r=>`<div class="weak"><button class="ri" data-id="${r.id}"><b>${r.id}</b><span>${esc(r.h)}<em>Missed ${S.rules[r.id].wrong} ${S.rules[r.id].wrong===1?"time":"times"}</em></span></button><button class="pill" data-pr="${r.id}" aria-label="Practice ${r.id}">Practice</button></div>`).join(""):`<div class="verdict">${bee("honey",120)}<p class="big">No weak spots yet</p><p>Rules you get wrong show up here.</p></div>`}
+$("weakList").addEventListener("click",e=>{const p=e.target.closest("[data-pr]");if(p){start("rule",{id:p.dataset.pr});return}const r=e.target.closest("[data-id]");if(r)openRule(r.dataset.id)});
+
+/* ---------- rules ---------- */
+const GROUPS=[["G1","Safety"],["G2","Conduct"],["G3","Pre-MATCH"],["G4","Match play"],["T2","Replays"],["T3","Question Box"],["T4","Tournament"],["T6","Qualification"],["T7","Playoffs"],["T8","Dual Division"]];
+const inG=k=>AR().filter(r=>r.s.startsWith(k));
+const row=r=>`<button class="ri" data-id="${r.id}">${mini(r.id)}<b>${r.id}</b><span>${esc(r.h)}</span></button>`;
+function drawRules(){const q=$("search").value.trim().toLowerCase(),gs=GROUPS.filter(g=>inG(g[0]).length);
+$("combs").toggleAttribute("hidden",!!q);$("found").hidden=!q&&!wide();
+if(q){const f=AR().filter(r=>(r.id+" "+r.h+" "+r.m).toLowerCase().includes(q));$("found").innerHTML=f.length?f.map(row).join(""):`<div class="verdict">${bee("search",110)}<p class="big">No rule matches that</p><p>Try a number like G42 or a word like pin.</p></div>`;return}
+const n=gs.length,W5=wide();$("combs").setAttribute("viewBox",W5?`0 0 ${n>5?878:578} ${n>5?274:134}`:`0 0 358 ${Math.ceil(n/2)*140-4}`);$("combs").style.maxWidth=W5&&n<6?"66%":"";
+$("combs").innerHTML=gs.map(([k,t],i)=>{const cx=W5?64+(i<4?i:i-4)*150:n%2&&i===n-1?179:i%2?263:95,cy=W5?66+(i>3?140:0):66+(i>>1)*140,rr=inG(k),f=rr.reduce((a,r)=>a+level(r.id),0)/rr.length;
+return `<g data-k="${k}" role="button" tabindex="0" aria-label="${k} ${t}, ${Math.round(f*100)} percent filled">${cell(cx,cy,64,f,"s"+k,f>.999)}<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="28">${k}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="14">${t}</text></g>`}).join("");
+$("found").innerHTML=wide()?gs.map(([k,t])=>`<h2 class="gh">${k} ${t}</h2>${inG(k).map(row).join("")}`).join(""):""}
+$("search").addEventListener("input",drawRules);
+const openSec=e=>{const g=e.target.closest("g[data-k]");if(g)go("sec-"+g.dataset.k.toLowerCase())};
+$("combs").addEventListener("click",openSec);$("combs").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSec(e)}});
+$("found").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openRule(b.dataset.id)});
+function drawSec(k){const ss=SEC.filter(s=>s.k.startsWith(k)),g=GROUPS.find(x=>x[0]===k),rr=R.filter(r=>r.s.startsWith(k)),full=rr.filter(r=>level(r.id)===1).length;
+$("secBox").innerHTML=`<h1>${k} ${esc(g[1])}</h1><p style="margin:2px 0 14px">${full} of ${rr.length} cells full</p><button class="rowbtn dark" id="secGo"><span class="hx">${ICO.hex}</span><span><b>Practice this section</b><small>${Math.min(16,rr.length*2)} questions</small></span></button>`
++ss.map(s=>`<h2 class="sub" style="margin-top:20px">${ss.length>1?esc(s.t):"Rules"}</h2><div class="list">${rr.filter(r=>r.s===s.k).map(row).join("")}</div>`).join("");
+$("secGo").onclick=()=>start("section",{sec:k})}
+$("secBox").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openRule(b.dataset.id)});
+const stLabel={new:"Not started",learning:"Filling",drilled:"Full",ready:"Full and match-ready"};
+function drawRule(id){const r=RM[id],st=S.rules[id],nq=qsFor(id).length,k=r.s.slice(0,2),f=level(id);
+if(!returnTo||returnTo.startsWith("rule-"))returnTo="sec-"+k.toLowerCase();
+const nm=returnTo==="play"&&sess?"Back to question":returnTo==="home"?"Home":returnTo==="weak"?"Weak spots":returnTo.startsWith("sec-")?returnTo.slice(4).toUpperCase()+" "+GROUPS.find(g=>g[0]===returnTo.slice(4).toUpperCase())[1]:"Rules";
+$("rpBack").lastElementChild.textContent=nm;
+$("rpBox").innerHTML=`<div class="rhead"><svg width="68" height="78" viewBox="0 0 45 51" aria-hidden="true">${cell(22.5,25.5,24,f,"rp",f===1)}</svg><div><h1>${id}</h1><p>${esc(r.h)}</p></div></div>
+<p class="meta">${stLabel[status(id)]}. Manual page ${r.p}.${st?.wrong?` Missed ${st.wrong} ${st.wrong===1?"time":"times"}.`:""}</p>
+<div class="card"><h2>What it means</h2><p>${esc(r.m)}</p>${r.v?`<p><b>Violation:</b> ${esc(r.v)}</p>`:""}<p class="small soft">Summary in plain words. The manual’s text is the authority.</p></div>
+<div class="card man"><h2>In the manual</h2><div id="cropWrap"><p class="small soft">Loading…</p></div><p class="small"><a href="${MANUAL}" target="_blank" rel="noopener">Open the manual PDF</a> and go to page ${r.p}</p></div>
+${nq&&!sess?`<button class="main" id="rpGo" style="margin-top:16px">Practice ${id}</button>`:""}`;
+$("rpGo")?.addEventListener("click",()=>start("rule",{id}));showCrop(id)}
+$("rpBack").addEventListener("click",()=>go(returnTo==="play"&&!sess?"home":returnTo||"rules"));
 
 /* ---------- session engine ---------- */
 let sess=null,lastRes=null,tmr=null;
@@ -397,15 +706,13 @@ else if(mode==="quick"){const seen=AR().filter(r=>status(r.id)!=="new").map(r=>r
 else if(mode==="mist"){const ids=AR().filter(r=>S.rules[r.id]?.mk).map(r=>r.id);if(!ids.length)return;
 for(let k=0;k<3;k++)for(const id of shuf(ids))items.push({rule:id,fmt:k===0?"mc":"type"});items=spread(items).slice(0,24)}
 else if(mode==="qbox"){items=shuf(QB).map(q=>({qb:q,fmt:"qbox"}))}
-else if(mode==="call"){const pool=shuf(Q.filter(q=>q.answer!=="NONE"&&on(q.answer)&&RM[q.answer]?.v&&(q.kind==="violation"||q.kind==="trap")));
-const picked=[],used=new Set();for(const q of pool){if(used.has(q.answer))continue;used.add(q.answer);picked.push(q);if(picked.length>=8)break}
-for(const q of picked)items.push({rule:q.answer,fmt:"mc",q},{rule:q.answer,fmt:"pen",q})}
-else if(mode==="section"){const ids=AR().filter(r=>r.s===opts.sec).map(r=>r.id);for(let k=0;k<2;k++)for(const id of shuf(ids))items.push({rule:id});items=spread(items).slice(0,16)}
+else if(mode==="section"){const ids=AR().filter(r=>r.s.startsWith(opts.sec)).map(r=>r.id);for(let k=0;k<2;k++)for(const id of shuf(ids))items.push({rule:id});items=spread(items).slice(0,16)}
 else if(mode==="rule"){items=[{rule:opts.id,fmt:"mc"},{rule:opts.id,fmt:"yn"},{rule:opts.id,fmt:"type"},{rule:opts.id,fmt:"yn"}]}
 else if(mode==="list"){items=shuf(opts.ids.flatMap(id=>[{rule:id,fmt:"mc"},{rule:id,fmt:"type"}]))}
 if(!items.length)return;
 if(mode==="drill"){const fresh=new Set(items.filter(it=>status(it.rule)==="new").map(it=>it.rule));S.meta.nn+=fresh.size;touch("meta")}
-sess={mode,items,i:0,res:[],used:new Set(),start:Date.now(),deadline:mode==="mock"&&PACE[S.meta.pace]?Date.now()+20*60e3:0};
+const from=location.hash.slice(1);
+sess={mode,from:["play","results"].includes(from)?"home":from,items,i:0,res:[],used:new Set(),start:Date.now(),deadline:mode==="mock"&&PACE[S.meta.pace]?Date.now()+20*60e3:0};
 stepStreak();go("play");next()}
 function next(){clearTimers();
 if(!sess)return;
@@ -418,7 +725,30 @@ sess.used.add(q.id);
 sess.cur={it,q,fmt,answered:false,t0:0,guess:false};
 render()}
 function clearTimers(){clearInterval(tmr);tmr=null}
-const stepName={mc:"Recognise",two:"Tell the twins apart",type:"Recall",yn:"Speed",meaning:"Number → meaning",qbox:"Question Box prep",pen:"What's the call?"};
+
+const stepName={mc:"Which rule?",two:"Look-alikes",type:"From memory",yn:"Quick check",meaning:"What does it cover?",qbox:"Question Box prep"};
+function render(){const c=sess.cur,{q,fmt}=c,n=sess.items.length;
+$("pCount").textContent=`${sess.i+1}/${n}`;$("pProg").style.width=(sess.i/n*100)+"%";
+let head="",body="";const sit=`<p class="sit">${esc(q.text)}</p>`,gov=q.kind==="situation";
+if(fmt==="meaning")head=`<p class="ask">What does this rule cover?</p><p class="sit num">${esc(keyOf(q))}</p>`;
+else if(fmt==="qbox")head=`<p class="ask">Question Box prep</p>${sit}`;
+else if(fmt==="yn"){c.ynRule=q.answer==="NONE"?q.related:(Math.random()<.5?q.answer:pick(dist(q)));
+head=`<p class="ask">Quick check</p>${sit}<p style="font-weight:700;margin:-4px 0 12px">${gov?`Is this covered by ${esc(c.ynRule)}?`:`Does this break ${esc(c.ynRule)}?`}</p>`}
+else head=`<p class="ask">${fmt==="type"?"From memory: type the rule number":fmt==="two"?"Look-alikes: which one is it?":gov?"Which rule covers this?":"Which rule applies?"}</p>${sit}`;
+const pace=PACE[S.meta.pace],timed=pace&&sess.mode!=="mock";c.timed=timed;
+if(fmt==="type")body=`<div class="typed" id="typed" aria-live="polite"></div><div class="pad" id="pad"><button class="lt" data-k="G" aria-pressed="false">G</button><button class="lt" data-k="T" aria-pressed="false"${S.meta.gonly?" hidden":""}>T</button><button class="nv" data-k="NONE"${S.meta.gonly?' style="grid-column:span 2"':""}>No violation</button>${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-k="${d}">${d}</button>`).join("")}<button data-k="del" aria-label="Delete">${ICO.del}</button><button data-k="0">0</button><button class="go" data-k="ok">Check</button></div>`;
+else{const o=optionsFor(c);c.opts=o;
+body=`<div class="opts${fmt==="meaning"||fmt==="qbox"?" text":fmt==="yn"?" pair":""}" id="opts">${o.map(x=>`<button data-v="${esc(x.v)}">${esc(x.label)}</button>`).join("")}</div>`}
+const guess=sess.mode==="mock"||fmt==="meaning"||fmt==="qbox"?"":`<label class="guess"><input type="checkbox" id="guess">I’m guessing</label>`;
+$("qBox").innerHTML=`<div class="lhs">`+head+(timed?`<div class="timer read" id="timer"><i></i></div>`:sess.deadline?`<p class="small" id="mockClock" style="font-weight:700;margin-bottom:10px"></p>`:"")+`<div id="ansArea">${body}${guess}</div></div><div id="fbArea"><div class="idle">${bee(fmt==="qbox"?"ask":mood("more"),150,c.side=side())}<b>${sess.mode==="mock"?"Exam in progress":"What’s your call?"}</b><p>${sess.mode==="mock"?"You’ll see your mistakes at the end.":"The explanation shows up here."}</p><p class="small keys">${fmt==="type"?"Type it on your keyboard, then press Enter. N means no violation.":fmt==="yn"?"Press Y or N to answer.":`Press 1 to ${c.opts.length} to answer.`}${guess?" Press ? if you’re guessing.":""}</p></div></div>`;
+c.typed="";c.letter=S.meta.gonly&&fmt==="type"?"G":"";
+if(fmt==="type")drawTyped();
+scrollTo(0,0);bindAnswer();
+if(timed)runTimer(c,pace);else c.t0=Date.now();
+if(sess.deadline)runMockClock()}
+/* after answering, keep only the rows that matter (at most 3) */
+function tidy(box,fmt){if(!box||fmt==="yn")return;const max=fmt==="meaning"||fmt==="qbox"||fmt==="pen"?2:3,b=[...box.querySelectorAll("button")];let left=b.length;
+for(const x of b.reverse())if(left>max&&!x.classList.contains("right")&&!x.classList.contains("wrong")){x.hidden=true;left--}}
 function penOpts(a){const v=RM[a].v,sec=RM[a].s,seen=new Set([v]),o=[];
 for(const r of shuf(AR().filter(r=>r.s===sec)).concat(shuf(AR()))){if(r.v&&!seen.has(r.v)){seen.add(r.v);o.push(r.v)}if(o.length>=3)break}
 return shuf([v,...o])}
@@ -434,41 +764,15 @@ if(fmt==="yn")return[{v:"yes",label:"Yes"},{v:"no",label:"No"}];
 const set=shuf([q.answer==="NONE"?q.related:q.answer,...dist(q).filter(d=>d!==q.related||q.answer!=="NONE")].filter((v,i,a)=>a.indexOf(v)===i)).slice(0,4);
 if(q.answer!=="NONE"&&!set.includes(q.answer))set[0]=q.answer;
 const opts=shuf(set).map(v=>({v,label:v}));return q.kind==="situation"?opts:[...opts,{v:"NONE",label:"No violation",wide:true}]}
-function render(){const c=sess.cur,{q,fmt}=c,n=sess.items.length;
-$("pStep").textContent=sess.mode==="mock"?"Mock exam":stepName[fmt];
-$("pCount").textContent=`${sess.i+1}/${n}`;$("pProg").style.width=(sess.i/n*100)+"%";
-let head="",body="";
-if(fmt==="meaning"){head=`<div class="qlabel">What does this rule cover?</div><div class="sit" style="text-align:center"><span style="font-family:'Baloo 2';font-size:52px">${esc(keyOf(q))}</span></div>`}
-else if(fmt==="qbox"){head=`<div class="qlabel">Question Box prep</div><div class="sit">${esc(q.text)}</div>`}
-else if(fmt==="yn"){c.ynRule=q.answer==="NONE"?q.related:(Math.random()<.5?q.answer:pick(dist(q)));
-head=`<div class="qlabel">Is this a violation of <b style="color:var(--ink)">${esc(c.ynRule)}</b>?</div><div class="sit">${esc(q.text)}</div>`}
-else if(fmt==="pen"){head=`<div class="qlabel">That's <b style="color:var(--ink)">${esc(q.answer)}</b>. What does its Violation line say?</div><div class="sit" style="font-size:15px;font-weight:600">${esc(q.text)}</div>`}
-else head=`<div class="qlabel">${fmt==="type"?"Type the rule number":q.kind==="situation"?"Which rule governs this?":"Which rule applies?"}</div><div class="sit">${esc(q.text)}</div>`;
-const pace=PACE[S.meta.pace];
-const timed=pace&&sess.mode!=="mock";
-c.timed=timed;
-if(fmt==="type")body=`<div class="typed" id="typed"></div><div class="pad" id="pad">
-<button class="lt" data-k="G" aria-pressed="false">G</button><button class="lt" data-k="T" aria-pressed="false">T</button><button class="nv" data-k="NONE">No violation</button>
-${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-k="${d}">${d}</button>`).join("")}<button data-k="del" aria-label="Delete">⌫</button><button data-k="0">0</button><button class="pri" data-k="ok">Check</button></div>`;
-else{const o=optionsFor(c);c.opts=o;const text=fmt==="meaning"||fmt==="qbox"||fmt==="pen";
-body=`<div class="opts${text?" text":""}" id="opts">${o.map((x,i)=>`<button data-v="${esc(x.v)}" class="${x.wide?"wide":""}">${esc(x.label)}</button>`).join("")}</div>`}
-const guess=sess.mode==="mock"||fmt==="meaning"||fmt==="qbox"||fmt==="pen"?"":`<label class="guess"><input type="checkbox" id="guess"> I'm guessing</label>`;
-const timer=timed?`<div class="timer read" id="timer"><s></s></div>`:(sess.deadline?`<p class="small soft" id="mockClock"></p>`:"");
-$("qBox").innerHTML=head+timer+`<div id="ansArea">${body}${guess}</div><div id="fbArea"></div>`;
-c.typed="";c.letter="";
-if(fmt==="type")drawTyped();
-bindAnswer();
-if(timed)runTimer(c,pace);else c.t0=Date.now();
-if(sess.deadline)runMockClock()}
 function runTimer(c,pace){const words=(c.q.text||"").split(/\s+/).length,read=Math.max(3,words/4)*pace,ans=(ANS[c.fmt]||5)*pace;
 const area=$("ansArea");area.style.visibility="hidden";const bar=$("timer").firstElementChild;let phase="read",t0=Date.now();
-const skip=document.createElement("button");skip.className="ghost small";skip.textContent="I've read it";skip.style.marginTop="-6px";skip.onclick=()=>{t0=Date.now()-read*1000};$("timer").after(skip);
+const skip=document.createElement("button");skip.className="pill line";skip.textContent="I've read it";skip.style.alignSelf="flex-start";skip.onclick=()=>{t0=Date.now()-read*1000};$("timer").after(skip);
 tmr=setInterval(()=>{const el=(Date.now()-t0)/1000;
 if(phase==="read"){bar.style.transform=`scaleX(${Math.max(0,1-el/read)})`;if(el>=read){phase="ans";t0=Date.now();area.style.visibility="visible";skip.remove();$("timer").classList.remove("read");c.t0=Date.now()}}
-else{const left=1-el/ans;bar.style.transform=`scaleX(${Math.max(0,left)})`;bar.style.background=left<.3?"var(--bad)":"var(--ok)";if(el>=ans){clearTimers();answer(null,true)}}},50)}
+else{const left=1-el/ans;bar.style.transform=`scaleX(${Math.max(0,left)})`;bar.style.background=left<.3?"var(--bad)":"var(--amber)";if(el>=ans){clearTimers();answer(null,true)}}},50)}
 function runMockClock(){const el=$("mockClock");const f=()=>{const left=sess.deadline-Date.now();if(left<=0){clearTimers();finish();return}el.textContent=`Time left ${Math.floor(left/60e3)}:${String(Math.floor(left/1e3)%60).padStart(2,"0")}`};f();tmr=setInterval(f,500)}
 function drawTyped(){const c=sess.cur;if(c.typed==="NONE"){$("typed").innerHTML=`<span class="none">No violation</span>`;return}
-const ch=[c.letter||"",...c.typed.padEnd(3," ").slice(0,3)];$("typed").innerHTML=ch.map(x=>`<span class="${x.trim()?"":"e"}">${x.trim()?esc(x):"_"}</span>`).join("");
+const ch=[c.letter||"",...c.typed.padEnd(3," ").slice(0,3)];$("typed").innerHTML=ch.map(x=>`<span class="${x.trim()?"":"e"}">${x.trim()?esc(x):""}</span>`).join("");
 document.querySelectorAll("#pad .lt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===c.letter))}
 function key(k){const c=sess?.cur;if(!c||c.answered||c.fmt!=="type")return;
 if(k==="G"||k==="T"){c.letter=k;if(c.typed==="NONE")c.typed=""}
@@ -477,7 +781,7 @@ else if(k==="del"){if(c.typed==="NONE")c.typed="";else if(c.typed)c.typed=c.type
 else if(k==="ok"){const v=c.typed==="NONE"?"NONE":c.letter+c.typed;if(v==="NONE"||/^[GT]\d{3}$/.test(v))answer(v);else flash("Enter G or T and 3 digits, or No violation.");return}
 else if(/^\d$/.test(k)){if(c.typed==="NONE")c.typed="";if(c.typed.length<3)c.typed+=k}
 drawTyped()}
-function flash(t){let p=$("flash");if(!p){p=document.createElement("p");p.id="flash";p.className="small";p.style.color="var(--bad)";$("pad").before(p)}p.textContent=t}
+function flash(t){let p=$("flash");if(!p){p=document.createElement("p");p.id="flash";p.setAttribute("role","alert");$("pad").before(p)}p.textContent=t}
 function bindAnswer(){$("opts")?.addEventListener("click",e=>{const b=e.target.closest("button");if(b)answer(b.dataset.v)});
 $("pad")?.addEventListener("click",e=>{const b=e.target.closest("button");if(b)key(b.dataset.k)})}
 function answer(v,timeout=false){const c=sess.cur;if(!c||c.answered)return;c.answered=true;clearTimers();
@@ -490,109 +794,121 @@ else{right=q.answer;ok=v===right}
 const first=!S.meta.seen.includes(q.id),sure=!($("guess")?.checked),fast=c.timed&&!timeout;
 sess.res.push({q,fmt,ok,v,timeout,rule:it2rule(c)});
 if(sess.mode!=="mock"&&fmt!=="qbox")record(q,fmt,ok,sure,fast);
-if(sess.mode==="call"&&fmt==="mc"&&!ok){sess.res[sess.res.length-1].callMiss=true}
 if(sess.mode==="mock"&&!ok){const r=rs(keyOf(q));r.mk=true;r.miss=3;touch(keyOf(q))}
 if(!ok&&(sess.mode==="drill"||sess.mode==="section")&&sess.items.length<30){const pos=Math.min(sess.items.length,sess.i+3+(Math.random()*3|0));sess.items.splice(pos,0,{rule:c.it.rule})}
 if(sess.mode==="mock"){sess.i++;next();return}
-document.querySelectorAll("#opts button").forEach(b=>{if(b.dataset.v===right)b.classList.add("right");else if(b.dataset.v===v)b.classList.add("wrong");b.disabled=true});
+document.querySelectorAll("#opts button").forEach(b=>{if(b.dataset.v===right)b.classList.add("right");else if(b.dataset.v===v){b.classList.add("wrong");if(fmt!=="yn")b.append(": your answer")}b.disabled=true});
+tidy($("opts"),fmt);
+if(fmt==="type"){const nm=x=>x==="NONE"?"No violation":esc(x);$("ansArea").innerHTML=`<div class="opts"><button class="right" disabled>${nm(right)}</button>${ok||timeout?"":`<button class="wrong" disabled>${nm(v)}: your answer</button>`}</div>`}
 $("guess")?.closest("label")?.remove();
 feedback(c,ok,v,right,timeout,first)}
 const it2rule=c=>c.q.rules?c.q.rules[0]:keyOf(c.q);
-function feedback(c,ok,v,right,timeout,firstTime){const{q,fmt}=c;const id=fmt==="qbox"?(q.rules||[])[0]:keyOf(q),ru=RM[id];
-let big,sub="";
-if(fmt==="qbox"){big=ok?"Correct":"Not quite";sub=`Answer: ${esc(q.opts[q.correct])}`}
-else if(fmt==="meaning"){big=ok?"Correct":"Not quite";sub=`${esc(id)} · ${esc(ru.h)}`}
-else if(fmt==="pen"){big=ok?"Correct":"Not quite";sub=`${esc(id)} · Violation line`}
-else if(fmt==="yn"){big=ok?"Correct":"Not quite";sub=q.answer==="NONE"?`No violation. It looks like ${esc(q.related)}, but the manual says it isn't.`:(right==="yes"?`Yes: ${esc(q.answer)}`:`No: this is ${esc(q.answer)}, not ${esc(c.ynRule)}`)}
-else{big=q.answer==="NONE"?"No violation":esc(q.answer);sub=q.answer==="NONE"?`Looks like ${esc(q.related)} · ${esc(RM[q.related]?.h)}`:esc(ru?.h);if(!ok)sub+=` <span class="soft">· you said ${timeout?"nothing (time's up)":v==="NONE"?"No violation":esc(v)}</span>`}
-const tags=[];if(fmt==="pen")tags.push(`<span class="tag">Rule text</span>`);else if(q.basis==="note")tags.push(`<span class="tag note">Manual's note · guidance, not rule</span>`);else if(fmt!=="meaning")tags.push(`<span class="tag">Rule text</span>`);
-if(q.refcall&&fmt!=="pen")tags.push(`<span class="tag ref">Referee's call</span>`);
-if(firstTime&&fmt!=="meaning"&&fmt!=="pen")tags.push(`<span class="tag new">New to you · flag it if anything looks off</span>`);
-const callable=fmt!=="qbox"&&fmt!=="meaning"&&fmt!=="pen"&&q.answer&&q.answer!=="NONE"&&!!RM[q.answer]?.v;
-const expl=fmt==="meaning"?esc(ru.m):fmt==="pen"?`<b>${esc(ru.v)}</b><br><span class="soft small">Which level applies in a real MATCH depends on the situation and the REFEREE, for example whether the action is STRATEGIC or REPEATED.</span>`:esc(q.explain);
-$("fbArea").innerHTML=`<div class="fb ${ok?"ok":"no"}" role="status"><div class="big">${ok?"✓ ":"✕ "}${big}</div><p style="font-weight:700">${sub}</p>${timeout?`<p class="soft small">Time's up.</p>`:""}<p>${expl}</p><div class="tags">${tags.join("")}</div>
-<div class="fbact">${callable?`<button class="small" id="fbCall">What's the call?</button>`:""}${id&&RM[id]?`<button class="small" id="fbRule">Rule page ${esc(id)}</button>`:""}<button class="small ghost" id="fbFlag">⚑ I think this is wrong</button></div></div>
-<button class="pri next" id="nextBtn">Next</button>`;
-$("fbRule")?.addEventListener("click",()=>{returnTo="play";go("rule-"+id.toLowerCase())});
+
+function feedback(c,ok,v,right,timeout,firstTime){const{q,fmt}=c,id=fmt==="qbox"?(q.rules||[]).find(x=>RM[x]):keyOf(q),ru=RM[id],gov=q.kind==="situation",none=q.answer==="NONE";
+let sub;
+if(fmt==="qbox")sub=ok?"That’s how it works.":"The right answer is marked in green.";
+else if(fmt==="meaning")sub=ok?`That’s ${id}.`:`${id}: ${ru.h}.`;
+else if(fmt==="yn")sub=none?`No violation. It only looks like ${q.related}.`:right==="yes"?(gov?`Yes, ${q.answer} covers this.`:`Yes, this breaks ${q.answer}.`):`No, this one is ${q.answer}, not ${c.ynRule}.`;
+else sub=none?`This is not a violation. It only looks like ${q.related}.`:ok?`It’s ${q.answer}.`:`The correct rule is ${q.answer}.`;
+const tags=[];
+if(fmt!=="meaning"){tags.push(q.basis==="note"?`<span class="tag note">Manual’s note, guidance only</span>`:`<span class="tag">Rule text</span>`);if(q.refcall)tags.push(`<span class="tag ref">Referee’s call</span>`);if(firstTime)tags.push(`<span class="tag">New to you</span>`)}
+const callable=fmt!=="qbox"&&fmt!=="meaning"&&!none&&!!RM[q.answer]?.v;
+$("fbArea").innerHTML=`<div class="verdict" role="status">${bee(ok?mood("right"):timeout?"timeout":mood("wrong"),112,c.side)}<p class="big">${ok?"Correct!":timeout?"Time’s up!":"Not quite!"}</p><p>${esc(sub)}</p></div>
+<div class="card why">${ru&&fmt!=="qbox"?`<h3>${none?"Looks like ":""}${id}: ${esc(ru.h)}</h3>`:`<h3>Why</h3>`}<p>${esc(fmt==="meaning"?ru.m:q.explain)}</p><div class="tags">${tags.join("")}</div>
+<div class="acts">${callable?`<button class="pill" id="fbCall">What’s the call?</button>`:""}${ru?`<button class="pill line" id="fbRule">Rule page</button>`:""}<button class="link" id="fbFlag">Something’s wrong</button></div><div id="callBox"></div></div>
+<div class="foot"><button class="main" id="nextBtn">${sess.i+1<sess.items.length?"Next question":"See results"}</button></div>`;
+$("fbRule")?.addEventListener("click",()=>openRule(id));
 $("fbFlag").addEventListener("click",()=>openFlag(q,fmt));
-$("fbCall")?.addEventListener("click",()=>{const a=q.answer,box=document.createElement("div");$("fbCall").remove();
-box.className="fb";box.innerHTML=`<div class="qlabel">What does ${esc(a)}'s Violation line say?</div><div class="opts text" id="callOpts">${penOpts(a).map(x=>`<button data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div><div id="callFb"></div>`;
-$("nextBtn").before(box);box.scrollIntoView({block:"nearest"});
-$("callOpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const right=RM[a].v,ok=b.dataset.v===right;
-$("callOpts").querySelectorAll("button").forEach(x=>{if(x.dataset.v===right)x.classList.add("right");else if(x===b)x.classList.add("wrong");x.disabled=true});
-$("callFb").innerHTML=`<p style="font-weight:800;margin:10px 0 0;color:${ok?"var(--ok)":"var(--bad)"}">${ok?"✓ Correct":"✕ Not quite"}</p><p class="small soft" style="margin:4px 0 0">Which level applies in a real MATCH depends on the situation and the REFEREE, for example whether the action is STRATEGIC or REPEATED. This doesn't count toward your rule progress.</p>`;$("nextBtn").focus({preventScroll:true})})});
+$("fbCall")?.addEventListener("click",()=>{const a=q.answer;$("fbCall").remove();
+$("callBox").innerHTML=`<h3 style="margin:16px 0 10px">What’s the penalty for ${a}?</h3><div class="opts text" id="callOpts">${penOpts(a).map(x=>`<button data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div><div id="callFb"></div>`;
+reveal($("callBox"));
+$("callOpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const rt=RM[a].v,good=b.dataset.v===rt;
+$("callOpts").querySelectorAll("button").forEach(x=>{if(x.dataset.v===rt)x.classList.add("right");else if(x===b)x.classList.add("wrong");x.disabled=true});tidy($("callOpts"),"pen");
+$("callFb").innerHTML=`<p style="margin-top:10px"><b>${good?"Correct!":"Not quite!"}</b> That’s the full Violation line for ${a}. Which level applies depends on the situation and the REFEREE. This doesn’t count toward your hive.</p>`;$("nextBtn").focus({preventScroll:true})})});
 $("nextBtn").addEventListener("click",()=>{sess.i++;next()});
-$("nextBtn").focus({preventScroll:true});$("fbArea").scrollIntoView({block:"nearest"})}
-let returnTo=null;
+$("pProg").style.width=((sess.i+1)/sess.items.length*100)+"%";
+$("nextBtn").focus({preventScroll:true});reveal(document.querySelector("#fbArea .why"))}
+/* scroll just enough to show el above the sticky button, without hiding its top */
+function reveal(el){if(wide()){const r=el.getBoundingClientRect();if(r.bottom>innerHeight)el.scrollIntoView({block:"nearest",behavior:"smooth"});return}const r=el.getBoundingClientRect(),room=innerHeight-90,by=Math.min(r.bottom-room,r.top-190);if(by>4)scrollBy({top:by,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function countUp(el){if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const m=el.textContent.match(/^(\d+) \/ (\d+)$/);if(!m)return;
 const end=+m[1],tot=m[2],t0=performance.now(),dur=Math.min(700,200+end*25);el.textContent=`0 / ${tot}`;
-const f=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(end*(1-(1-k)**3));el.textContent=`${v} / ${tot}`;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur)),v=Math.round(end*(1-(1-k)**3));el.textContent=`${v} / ${tot}`;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{el.textContent=`${end} / ${tot}`},dur+120)}
+const modeName={drill:"Today’s drill",mock:"Mock exam",twins:"Twins",quick:"Quick 5",mist:"Mistakes",qbox:"Question Box prep",section:"Section practice",rule:"Rule practice",list:"Practice"};
 function finish(){clearTimers();const s=sess;sess=null;
-const ok=s.res.filter(r=>r.ok).length,n=s.res.length;
-let html="";
-if(s.mode==="mock"){const total=s.items.length,pass=ok>=22;S.meta.mocks=[...(S.meta.mocks||[]),{d:today(),s:ok,n:total}].slice(-10);touch("meta");
-const bySec={};s.res.forEach(r=>{const sec=RM[keyOf(r.q)].s;(bySec[sec]=bySec[sec]||[0,0])[1]++;if(r.ok)bySec[sec][0]++});
-html=`<div class="big-score">${ok} / ${total}</div><span class="pass ${pass?"y":"n"}">${pass?"Passed":"Not passed"} · pass mark 22</span>
-${n<total?`<p class="soft small" style="text-align:center">${total-n} unanswered when time ran out</p>`:""}
-<p class="small soft" style="text-align:center">${Math.round((Date.now()-s.start)/60e3)} min</p>
-<h3 style="margin:18px 0 8px">By section</h3><div class="bars">${SEC.filter(x=>bySec[x.k]).map(x=>`<div class="br"><span>${esc(x.t)}</span><i><s style="width:${bySec[x.k][0]/bySec[x.k][1]*100}%"></s></i><span>${bySec[x.k][0]}/${bySec[x.k][1]}</span></div>`).join("")}</div>`}
-else html=`<div class="big-score">${ok} / ${n}</div><p class="soft" style="text-align:center">${s.mode==="qbox"?"Question Box prep":"correct this session"}</p>`;
-const wrong=s.res.filter(r=>!r.ok);
-if(wrong.length){html+=`<h3 style="margin:18px 0 8px">Your mistakes</h3><div class="list">${wrong.map(r=>{const q=r.q,id=r.fmt==="qbox"?"":keyOf(q);
-return `<div class="mist"><b>${r.fmt==="pen"?"Penalty for "+esc(q.answer)+": "+esc(RM[q.answer]?.v):r.fmt==="qbox"?esc(q.opts[q.correct]):q.answer==="NONE"?"No violation ("+esc(q.related)+")":esc(q.answer)+" · "+esc(RM[q.answer]?.h)}</b><p class="small">${esc(q.text)}</p><p class="small soft">${esc(q.explain)}</p></div>`}).join("")}</div>`;
+const ok=s.res.filter(r=>r.ok).length,mock=s.mode==="mock",n=mock?s.items.length:s.res.length,pass=mock?ok>=22:ok/n>=.7,wrong=s.res.filter(r=>!r.ok);
+const face=s.mode==="qbox"&&wrong.length?"ask":mock?(pass?"trophy":"oops"):!wrong.length?"star":mood(pass?"good":"more");
+let html=`<div class="rl"><div class="verdict" style="padding-top:20px"><b>${modeName[s.mode]}</b>${bee(face,140)}<p class="score">${ok} / ${n}</p>`;
+if(mock){S.meta.mocks=[...(S.meta.mocks||[]),{d:today(),s:ok,n}].slice(-10);touch("meta");
+html+=`<span class="stamp ${pass?"y":"n"}">${pass?"Passed":"Not passed"}, 22 needed</span>${s.res.length<n?`<p class="small" style="margin-top:6px">${n-s.res.length} unanswered when time ran out</p>`:""}`}
+else html+=`<p>${wrong.length?`${wrong.length} to look at again`:"No mistakes!"}</p>`;
+html+=`<button class="pill line" id="shareBtn" style="margin-top:12px">Share picture</button></div>`;
+if(mock){const by={};s.res.forEach(r=>{const k=RM[keyOf(r.q)].s;(by[k]=by[k]||[0,0])[1]++;if(r.ok)by[k][0]++});
+html+=`<h2 class="sub">By section</h2><div class="bars">${SEC.filter(x=>by[x.k]).map(x=>`<div class="br"><span>${esc(x.t)}</span><i><s style="width:${by[x.k][0]/by[x.k][1]*100}%"></s></i><span>${by[x.k][0]}/${by[x.k][1]}</span></div>`).join("")}</div>`}
+html+=`</div>`;
 const ids=[...new Set(wrong.filter(r=>r.fmt!=="qbox").map(r=>keyOf(r.q)))];
-if(ids.length)html+=`<button class="pri next" id="practWrong">Practise these ${ids.length}</button>`;
-lastRes={html,ids}}else lastRes={html,ids:[]};
-if(!wrong.length)html+=`<p style="text-align:center;font-weight:800">No mistakes.</p>`;
-lastRes.html=html;
-$("resTitle").textContent={drill:"Today's drill",mock:"Mock exam",twins:"Twins",quick:"Quick 5",mist:"Mistakes",call:"What's the call?",qbox:"Question Box prep",section:"Section drill",rule:"Rule practice",list:"Practice"}[s.mode];
-$("resBox").innerHTML=html+`<button class="next" id="resHome2">Back to home</button>`;
-$("practWrong")?.addEventListener("click",()=>start("list",{ids:lastRes.ids}));
-countUp(document.querySelector("#resBox .big-score"));
-$("resHome2").addEventListener("click",()=>go("home"));
-go("results")}
-$("quit").addEventListener("click",()=>{clearTimers();if(sess&&sess.res.length&&sess.mode!=="mock")finish();else{sess=null;go("home")}});
+if(wrong.length)html+=`<div class="rr"><h2 class="sub">Your mistakes</h2><div class="list">${wrong.map(r=>{const q=r.q;return `<div class="card" style="margin:0"><h3>${r.fmt==="qbox"?esc(q.opts[q.correct]):q.answer==="NONE"?`No violation (looks like ${esc(q.related)})`:`${esc(q.answer)}: ${esc(RM[q.answer]?.h)}`}</h3><p class="small">${esc(q.text)}</p><p class="small soft">${esc(q.explain)}</p></div>`}).join("")}</div></div>`;
+html+=`<div class="foot" style="display:flex;gap:10px">${ids.length?`<button class="main" id="practWrong" style="flex:2">Practice ${ids.length===1?"it again":`these ${ids.length}`}</button>`:""}<button class="main${ids.length?" alt":""}" id="resHome" style="flex:1">Done</button></div>`;
+lastRes={ids,ok,n,mode:s.mode,pass,mock,face};$("resBox").innerHTML=html;$("resBox").classList.toggle("solo",!wrong.length&&!mock);
+$("practWrong")?.addEventListener("click",()=>start("list",{ids}));
 $("resHome").addEventListener("click",()=>go("home"));
-$("goDrill").addEventListener("click",()=>start("drill"));
-$("goMock").addEventListener("click",()=>start("mock"));
-$("goTwins").addEventListener("click",()=>start("twins"));
-$("goQuick").addEventListener("click",()=>start("quick"));
-$("goMist").addEventListener("click",()=>{if(!AR().some(r=>S.rules[r.id]?.mk)){$("mistTxt").textContent="none yet: wrong answers land here";return}start("mist")});
-$("goQbox").addEventListener("click",()=>start("qbox"));
-$("goWeak").addEventListener("click",()=>go("weak"));
-const weakIds=()=>AR().filter(r=>(S.rules[r.id]?.wrong||0)>0).sort((a,b)=>(S.rules[b.id].wrong-S.rules[a.id].wrong)||a.id.localeCompare(b.id));
-function drawWeak(){const w=weakIds();
-$("weakList").innerHTML=w.length?w.map(r=>{const st=status(r.id);return `<div class="weak"><b>${r.id}</b><button class="ghost" data-rule="${r.id}" style="text-align:left;padding:0;min-height:44px;font-weight:600"><span class="h">${esc(r.h)}</span><br><span class="small soft">missed ${S.rules[r.id].wrong}× · ${stLabel[st]}</span></button><button class="small" data-pr="${r.id}">Practise</button></div>`}).join(""):`<div class="card"><h3>No weak spots yet</h3><p class="small soft">Rules you answer wrong show up here, most-missed first.</p></div>`}
-$("weakList").addEventListener("click",e=>{const p=e.target.closest("[data-pr]");if(p){start("rule",{id:p.dataset.pr});return}const r=e.target.closest("[data-rule]");if(r){returnTo="weak";go("rule-"+r.dataset.rule.toLowerCase())}});
-$("goRules").addEventListener("click",()=>go("rules"));
-$("goPrefs").addEventListener("click",()=>go("prefs"));
+$("shareBtn").addEventListener("click",openShare);
+countUp(document.querySelector("#resBox .score"));go("results")}
 
-addEventListener("keydown",e=>{if(!cur("play")||!sess?.cur||e.target.matches("input,textarea"))return;const c=sess.cur;
+/* ---------- share picture (1080 x 1920, drawn on this device) ---------- */
+const LOOKS=[["honey","Honey","#ffc627"],["night","Night","#2a1a06"],["cream","Cream","#fff8e6"],["ref","Referee stripes","repeating-linear-gradient(90deg,#2a1a06 0 7px,#fff 7px 14px)"]];
+let look="honey",shareBlob=null;
+const loadImg=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});
+const svgImg=(s,w,h)=>loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ').replace(/ width="\d+" height="\d+"/,` width="${w}" height="${h}"`)));
+async function drawShare(r,lk){await Promise.all([500,600,700].map(w=>document.fonts.load(w+" 40px Poppins")));
+const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d"),ink="#2a1a06",dark=lk==="night",fg=dark?"#fff8e6":ink;
+const box=(a,b,w,h,q)=>{x.beginPath();x.roundRect(a,b,w,h,q)};
+const say=(t,y,size,wt=700,col=fg,al="center",px=540)=>{x.font=`${wt} ${size}px Poppins, sans-serif`;x.fillStyle=col;x.textAlign=al;x.fillText(t,px,y)};
+const hexa=(cx,cy,q)=>{x.beginPath();for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-90);x[i?"lineTo":"moveTo"](cx+q*Math.cos(a),cy+q*Math.sin(a))}x.closePath()};
+/* background */
+x.fillStyle={honey:"#ffc627",night:ink,cream:"#fff8e6",ref:"#fff"}[lk];x.fillRect(0,0,1080,1920);
+if(lk==="ref"){x.fillStyle=ink;for(let i=0;i<1080;i+=240)x.fillRect(i,0,120,1920)}
+else{x.lineWidth=5;x.strokeStyle=lk==="night"?"#4a3110":lk==="cream"?"#f3dfae":"#f0b30f";for(let ro=0;ro<16;ro++)for(let co=0;co<8;co++){hexa(co*158+(ro%2?79:0),ro*137-20,82);x.stroke()}}
+/* card */
+const X=110,Y=250,W=860,H=1420;x.save();box(X,Y,W,H,64);x.fillStyle=dark?"#3b260a":lk==="cream"?"#fff":"#fff8e6";x.shadowColor="rgba(42,26,6,.28)";x.shadowBlur=60;x.shadowOffsetY=18;x.fill();x.restore();
+x.save();box(X,Y,W,H,64);x.clip();for(let i=0;i<W/43+1;i++){x.fillStyle=(i%2===0)===dark?"#fff":ink;x.fillRect(X+i*43,Y,43,36)}x.restore();
+say(modeName[r.mode],Y+122,46);
+hexa(540,Y+360,204);x.fillStyle="#ffe9a8";x.fill();
+x.drawImage(await svgImg(bee(r.face,200),370,370),365,Y+176,350,350);
+say(`${r.ok} / ${r.n}`,Y+738,158);
+const line=r.mock?(r.pass?"Passed":`Not passed yet`):r.ok===r.n?"Perfect score":r.pass?"Nice work":"Still learning";
+x.font="700 42px Poppins, sans-serif";const pw=x.measureText(line).width+84;box(540-pw/2,Y+796,pw,78,39);x.fillStyle=r.mock&&!r.pass?"#fde3df":"#e3f4d8";x.fill();x.lineWidth=5;x.strokeStyle=r.mock&&!r.pass?"#b3362a":"#3d7a22";x.stroke();say(line,Y+850,42,700,ink);
+/* the hive */
+const rr=AR(),cols=rr.length>45?9:8,rows=Math.ceil(rr.length/cols),vw=cols*46+25,vh=rows*40+12,hw=rr.length>45?430:470,hh=hw*vh/vw;
+const hv=`<svg width="1" height="1" viewBox="0 0 ${vw} ${vh}">${rr.map((q,i)=>{const ro=i/cols|0;return cell(24+(i%cols)*46+(ro%2?23:0),26+ro*40,24,level(q.id),"z"+i,level(q.id)===1)}).join("")}</svg>`;
+x.drawImage(await svgImg(hv,Math.round(hw*2),Math.round(hh*2)),540-hw/2,Y+906,hw,hh);
+const full=rr.filter(q=>level(q.id)===1).length,st=S.meta.streak;
+say(`${full} of ${rr.length} rules learned${st>1?`, ${st} day streak`:""}`,Y+906+hh+52,32,600);
+/* brand */
+const by=Y+H-140;x.strokeStyle=dark?"#6a4a1c":"#efd9a4";x.lineWidth=4;x.setLineDash([14,12]);x.beginPath();x.moveTo(X+56,by-24);x.lineTo(X+W-56,by-24);x.stroke();x.setLineDash([]);
+x.save();box(X+56,by+2,96,96,24);x.clip();x.drawImage(await loadImg("icon-192.png"),X+56,by+2,96,96);x.restore();
+say("BuzzRef",by+48,46,700,fg,"left",X+176);say("Learn the BIOBUZZ rules",by+88,26,500,fg,"left",X+176);
+x.font="700 34px Poppins, sans-serif";const tw=x.measureText("B-Robo 19115").width+52;box(X+W-56-tw,by+18,tw,64,18);x.fillStyle=dark?"#ffc627":ink;x.fill();say("B-Robo 19115",by+62,34,700,dark?ink:"#fff8e6","center",X+W-56-tw/2);
+return new Promise(res=>c.toBlob(res,"image/png"))}
+async function paintShare(){$("swatches").innerHTML=LOOKS.map(([k,t,b])=>`<button data-l="${k}" aria-label="${t}" aria-pressed="${k===look}" style="background:${b}"></button>`).join("");
+$("shareGo").disabled=true;const want=look;try{const b=await drawShare(lastRes,want);if(want!==look)return;shareBlob=b;const old=$("shareImg").src;$("shareImg").src=URL.createObjectURL(b);if(old.startsWith("blob:"))URL.revokeObjectURL(old)}catch(e){$("shareMsg").textContent="Couldn’t draw the picture. Try again."}
+$("shareGo").disabled=false}
+function openShare(){$("shareMsg").textContent=window.claude?.use?"Press and hold the picture to save it.":"";$("shareGo").hidden=!!window.claude?.use;$("shareDlg").showModal();paintShare()}
+$("swatches").addEventListener("click",e=>{const b=e.target.closest("button");if(b){look=b.dataset.l;paintShare()}});
+$("shareX").addEventListener("click",()=>$("shareDlg").close());
+$("shareDlg").addEventListener("click",e=>{if(e.target===$("shareDlg"))$("shareDlg").close()});
+/* phones: the system sheet has Save Image. computers: a normal download */
+$("shareGo").addEventListener("click",async()=>{if(!shareBlob)return;const name=`buzzref-${lastRes.mode}-${lastRes.ok}-of-${lastRes.n}.png`,f=new File([shareBlob],name,{type:"image/png"});
+if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
+const a=document.createElement("a");a.href=URL.createObjectURL(shareBlob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);$("shareMsg").textContent="Saved to your downloads"});
+$("quit").addEventListener("click",()=>{clearTimers();if(sess&&sess.res.length&&sess.mode!=="mock")finish();else{const f=sess?.from||"home";sess=null;go(f)}});
+
+addEventListener("keydown",e=>{if(!cur("play")||!sess?.cur||e.target.matches("input:not([type=checkbox]),textarea")||$("flagDlg").open)return;const c=sess.cur;
 if(c.answered){if(e.key==="Enter"){e.preventDefault();$("nextBtn")?.click()}return}
+if(e.key==="?"){$("guess")?.click();return}
+if(e.ctrlKey||e.metaKey||e.altKey)return;
 if(c.fmt==="type"){const k=e.key.toUpperCase();if(k==="G"||k==="T"||/^\d$/.test(k))key(k);else if(e.key==="Backspace")key("del");else if(e.key==="Enter")key("ok");else if(k==="N")key("NONE");return}
 const btns=[...document.querySelectorAll("#opts button")];const n=parseInt(e.key,10);if(n>=1&&n<=btns.length)btns[n-1].click();
 if(c.fmt==="yn"){if(e.key.toLowerCase()==="y")btns[0]?.click();if(e.key.toLowerCase()==="n")btns[1]?.click()}});
-
-/* ---------- rules list & rule page ---------- */
-const stLabel={new:"new",learning:"learning",drilled:"drilled",ready:"⚡ ready"};
-function drawRules(){const q=$("search").value.trim().toLowerCase();
-$("ruleList").innerHTML=SEC.map(s=>{const rr=AR().filter(r=>r.s===s.k&&(!q||(r.id+" "+r.h+" "+r.m).toLowerCase().includes(q)));if(!rr.length)return"";
-return `<div class="sec"><h3>${esc(s.t)}</h3>${q?"":`<button class="small" data-sec="${s.k}">Drill section</button>`}</div><div class="list">${rr.map(r=>{const st=status(r.id);return `<button class="ri" data-id="${r.id}"><b>${r.id}</b><span>${esc(r.h)}</span><span class="st ${st==="drilled"||st==="ready"?"d":""}">${stLabel[st]}</span></button>`}).join("")}</div>`}).join("")||`<p class="soft">No rules match.</p>`}
-$("search").addEventListener("input",drawRules);
-$("ruleList").addEventListener("click",e=>{const s=e.target.closest("[data-sec]");if(s){start("section",{sec:s.dataset.sec});return}const b=e.target.closest("[data-id]");if(b){returnTo="rules";go("rule-"+b.dataset.id.toLowerCase())}});
-function drawRule(id){const r=RM[id],s=SEC.find(x=>x.k===r.s),st=S.rules[id],stt=status(id);
-$("rpSec").textContent=s.t;
-$("rpBack").textContent=returnTo==="play"&&sess?"← Back to question":returnTo==="home"?"← Home":returnTo==="weak"?"← Weak spots":"← Rules";
-const nq=qsFor(id).length;
-$("rpBox").innerHTML=`<div class="rp-num">${id}</div><h2 style="margin-top:4px">${esc(r.h)}</h2>
-<div class="row small" style="margin-top:8px"><span class="st ${stt==="drilled"||stt==="ready"?"d":""}">${stLabel[stt]}</span><span class="soft">Manual page ${r.p} · ${nq} practice questions${st?.wrong?` · missed ${st.wrong}×`:""}</span></div>
-<div class="card"><h3>What it means</h3><p>${esc(r.m)}</p>${r.v?`<p class="small"><b>Violation:</b> ${esc(r.v)}</p>`:""}<p class="small soft">Summary in plain words. The manual's text is the authority.</p></div>
-<div class="card"><h3>In the manual</h3><div id="cropWrap"><p class="small soft">Loading…</p></div>
-<div class="row" style="margin-top:10px"><a href="${MANUAL}" target="_blank" rel="noopener">Open the manual PDF</a><span class="soft small">then go to page ${r.p}</span></div></div>
-${nq?`<button class="pri next" id="rpPractise">Practise ${id}</button>`:""}`;
-$("rpPractise")?.addEventListener("click",()=>start("rule",{id}));
-showCrop(id)}
-$("rpBack").addEventListener("click",()=>{if(returnTo==="play"&&sess){go("play");return}history.length>1?history.back():go("rules")});
 
 /* ---------- manual: IndexedDB + pdf.js crop ---------- */
 const idb=()=>new Promise((res,rej)=>{try{const o=indexedDB.open("bbz-manual",1);o.onupgradeneeded=()=>o.result.createObjectStore("f");o.onsuccess=()=>res(o.result);o.onerror=()=>rej(o.error)}catch(e){rej(e)}});
@@ -620,7 +936,7 @@ const out=document.createElement("canvas");out.width=Math.ceil((right-left)*sc);
 out.getContext("2d").drawImage(cv,left*sc,y0,out.width,out.height,0,0,out.width,out.height);return out}
 async function showCrop(id){const wrap=$("cropWrap");if(!wrap)return;
 let doc=null;try{doc=await getPdf()}catch(e){wrap.innerHTML=`<p class="small soft">Couldn't open the manual on this device. Try loading it again in Settings.</p>`;return}
-if(!doc){wrap.innerHTML=`<p class="small">To see this rule exactly as printed, load the manual PDF once on this device.</p><button class="small" id="toPrefs" style="margin-top:8px">Load manual</button>`;$("toPrefs").onclick=()=>go("prefs");return}
+if(!doc){wrap.innerHTML=`${bee("book",96)}<p class="small">To see this rule exactly as printed, load the manual PDF once on this device.</p><button class="pill" id="toPrefs" style="margin-top:10px">Load manual</button>`;$("toPrefs").onclick=()=>go("prefs");return}
 try{const pn=await findRule(id,RM[id].p);if(!pn){wrap.innerHTML=`<p class="small soft">Couldn't find ${id} in this PDF. It may be a different version of the manual.</p>`;return}
 const{p,items}=await pageItems(pn),vh=p.getViewport({scale:1}).height;
 const start=items.find(i=>{const m=i.s.match(RULE_RE);return m&&m[1]===id&&i.x<60});const top=start.y+start.h+4;
@@ -633,76 +949,86 @@ const canv=[];for(const [pg,t,bt] of parts)if(t-bt>4)canv.push(await renderSlice
 if(!$("cropWrap"))return;wrap.innerHTML="";const box=document.createElement("div");box.style.cssText="overflow-x:auto;border-radius:12px";
 canv.forEach(c=>{c.style.cssText="width:100%;border-radius:12px;border:2px solid var(--line);background:#fff;display:block;margin-top:8px;cursor:zoom-in";box.appendChild(c)});
 box.addEventListener("click",()=>{const z=box.dataset.z!=="1";box.dataset.z=z?"1":"0";box.querySelectorAll("canvas").forEach(c=>{c.style.width=z?"210%":"100%";c.style.cursor=z?"zoom-out":"zoom-in"})});
-wrap.appendChild(box);const zt=document.createElement("p");zt.className="small soft";zt.textContent="Tap the image to zoom in; swipe sideways to read.";wrap.appendChild(zt);
+wrap.appendChild(box);const zt=document.createElement("p");zt.className="small soft";zt.textContent=matchMedia("(hover:hover)").matches?"Click the image to zoom in.":"Tap the image to zoom in; swipe sideways to read.";wrap.appendChild(zt);
 const ver=items.find(i=>/Version:\s*TU\d+/i.test(i.s));if(ver&&!/TU14/.test(ver.s)){const pv=document.createElement("p");pv.className="small soft";pv.textContent=`Your PDF is ${ver.s.match(/TU\d+/)[0]}; the app's questions were written from TU14.`;wrap.appendChild(pv)}
 const pp=document.createElement("p");pp.className="small soft";pp.textContent=`From your copy of the manual, page ${pn}${parts.length>1?"–"+parts[parts.length-1][0]:""}.`;wrap.appendChild(pp)}
 catch(e){wrap.innerHTML=`<p class="small soft">Couldn't draw this page. Open the manual PDF and go to page ${RM[id].p}.</p>`}}
 
-/* ---------- prefs ---------- */
-async function offlineStatus(){const dot=$("offDot"),t=$("offTxt"),sub=$("offSub"),btn=$("checkUpd");
-if(window.claude?.use){dot.className="dot";t.textContent="Offline mode isn't available inside Claude";sub.textContent="The GitHub Pages version installs on your Home Screen and works without internet.";btn.hidden=true;return}
-if(!("serviceWorker" in navigator)){dot.className="dot";t.textContent="This browser can't save the app for offline use";sub.textContent="";btn.hidden=true;return}
+
+/* ---------- settings ---------- */
+async function offlineStatus(){const t=$("offTxt"),sub=$("offSub"),btn=$("checkUpd");
+if(window.claude?.use){t.textContent="Offline";sub.textContent="Only the Home Screen version works without internet";btn.hidden=true;return}
+if(!("serviceWorker" in navigator)){t.textContent="Offline isn't supported in this browser";sub.textContent="";btn.hidden=true;return}
 const reg=await navigator.serviceWorker.getRegistration().catch(()=>null),keys=await caches.keys().catch(()=>[]),v=keys.find(k=>k.startsWith("biobuzz-"));
 const ver=v?v.replace("biobuzz-",""):"?";
-if(reg?.active&&v){dot.className="dot ok";t.textContent=`Ready offline · version ${ver}`;sub.textContent="The app and all questions are saved on this device. Your loaded manual is saved separately below."}
-else{dot.className="dot";t.textContent="Not saved for offline use yet";sub.textContent="Open the app once with internet and wait a few seconds."}
+if(reg?.active&&v){t.textContent=`Ready offline, ${ver}`;sub.textContent="Everything is saved on this device"}
+else{t.textContent="Not saved offline yet";sub.textContent="Open the app with internet, then wait a few seconds"}
 return{reg,ver}}
 $("checkUpd").addEventListener("click",async()=>{const b=$("checkUpd"),sub=$("offSub");
 if(!navigator.onLine){sub.textContent="You're offline. Connect to the internet and try again.";return}
-b.disabled=true;b.textContent="Checking…";
+b.disabled=true;b.textContent="Checking";
 try{const reg=await navigator.serviceWorker.getRegistration();if(!reg){location.reload();return}
 const before=(await caches.keys()).find(k=>k.startsWith("biobuzz-"));await reg.update();
 const nw=reg.installing||reg.waiting;
 if(nw){sub.textContent="Downloading the new version…";nw.addEventListener("statechange",()=>{if(nw.state==="activated")location.reload()});setTimeout(()=>location.reload(),8000);return}
-sub.textContent=`You have the newest version (${(before||"").replace("biobuzz-","")}). Questions and pages always load fresh when you're online.`}
+sub.textContent="You have the newest version"}
 catch(e){sub.textContent="Couldn't check right now. Try again in a moment."}
-b.disabled=false;b.textContent="Check for update"});
-async function drawPrefs(){offlineStatus();const has=await idbGet("manual").catch(()=>null);
-$("manTxt").textContent=has?`Loaded (${(has.byteLength/1048576).toFixed(1)} MB). "Show in manual" works on rule pages.`:"Not loaded on this device yet.";
-$("flagList").innerHTML=S.flags.length?S.flags.map(f=>`<div class="flag"><b>${esc(f.ans)}</b> · ${esc(f.d)}<p>${esc(f.text)}</p><p class="soft">Your note: ${esc(f.note||"(none)")}</p><button class="small ghost" data-del="${esc(f.id)}">Delete</button></div>`).join(""):`<p class="small soft">No flags yet. Use "I think this is wrong" on any answer.</p>`}
+b.disabled=false;b.textContent="Update"});
+async function drawPrefs(){offlineStatus();drawSeg();
+$("flagTxt").textContent=S.flags.length?`${S.flags.length} saved`:"Report what looks wrong";
+$("flagList").innerHTML=S.flags.length?S.flags.map(f=>`<div class="flag"><b>${esc(f.ans)}</b><p>${esc(f.text)}</p><p class="soft">Your note: ${esc(f.note||"none")}</p><button class="link" data-del="${esc(f.id)}">Delete</button></div>`).join(""):`<p class="small" style="margin-top:8px">No flags yet. Tap “Something’s wrong” after any answer.</p>`;
+$("copyFlags").hidden=!S.flags.length;
+const has=await idbGet("manual").catch(()=>null);$("manTxt").textContent=has?"Loaded on this device":"See the exact rule page";$("manLbl").textContent=has?"Replace":"Load";$("manDel").hidden=!has}
+function drawSeg(){document.querySelectorAll("#pace button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===S.meta.pace));
+document.querySelectorAll("#scope button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.g==="1")===!!S.meta.gonly));
+$("paceTxt").textContent={off:"No clock. Right answers still fill your hive.",relaxed:"Extra time to read, then a countdown to answer.",normal:"Time to read, then 5 seconds to pick. Counts toward match-ready.",match:"As fast as a real match. Counts toward match-ready."}[S.meta.pace]}
+$("scope").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.meta.gonly=b.dataset.g==="1";touch("meta");hiveSeen=null;drawSeg()});
+$("pace").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.meta.pace=b.dataset.p;touch("meta");drawSeg()});
+$("viewFlags").addEventListener("click",()=>{const w=$("flagWrap");w.hidden=!w.hidden;$("viewFlags").textContent=w.hidden?"View":"Hide";$("viewFlags").setAttribute("aria-expanded",!w.hidden)});
 $("manFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;$("manTxt").textContent="Saving…";
-try{const buf=await f.arrayBuffer();await idbSet("manual",buf);pdfDoc=null;drawPrefs()}catch(err){$("manTxt").textContent="Couldn't save the file on this device."}e.target.value=""});
+try{const buf=await f.arrayBuffer();await idbSet("manual",buf);pdfDoc=null;drawPrefs()}catch(err){$("manTxt").textContent="Couldn’t save the file on this device"}e.target.value=""});
 $("manDel").addEventListener("click",async()=>{await idbDel("manual").catch(()=>{});pdfDoc=null;drawPrefs()});
 $("flagList").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;S.flags=S.flags.filter(f=>f.id!==b.dataset.del);dirty.add("f_"+b.dataset.del);saveLocal();queueSync();drawPrefs()});
 $("copyFlags").addEventListener("click",async()=>{const t=S.flags.map(f=>`[${f.qid}] Answer given by app: ${f.ans}\nQuestion: ${f.text}\nMy note: ${f.note||"-"}`).join("\n\n")||"No flags.";
 try{await navigator.clipboard.writeText(t);$("copyMsg").textContent="Copied."}catch(e){$("copyMsg").textContent="Couldn't copy here. Select and copy the text above instead."}});
-let armed=false;$("reset").addEventListener("click",()=>{if(!armed){armed=true;$("resetMsg").hidden=false;return}
-const flags=S.flags,keys=Object.keys(S.rules);S=blank();S.flags=flags;
-keys.forEach(k=>{S.rules[k]={st:1,days:[],dr:false,mr:false,due:0,iv:0,mk:false,miss:0,seen:false,wrong:0,t:Date.now()};dirty.add(k)});touch("meta");armed=false;$("resetMsg").hidden=true;go("home")});
+let armed=false;$("reset").addEventListener("click",()=>{if(!armed){armed=true;$("resetMsg").textContent="This can’t be undone. Tap again to erase";$("reset").textContent="Erase";setTimeout(()=>{armed=false;$("resetMsg").textContent="Empty every cell and start over";$("reset").textContent="Reset"},6000);return}
+const flags=S.flags,keys=Object.keys(S.rules),{pace,gonly}=S.meta;S=blank();S.flags=flags;Object.assign(S.meta,{pace,gonly});
+keys.forEach(k=>{S.rules[k]={st:1,days:[],dr:false,mr:false,due:0,iv:0,mk:false,miss:0,seen:false,wrong:0,t:Date.now()};dirty.add(k)});touch("meta");armed=false;hiveSeen=null;go("home")});
 
 /* ---------- backup ---------- */
 const backup=()=>JSON.stringify({app:"biobuzz-rules",v:1,saved:new Date().toISOString(),rules:S.rules,meta:S.meta,flags:S.flags});
-$("expBtn").addEventListener("click",async()=>{const name=`biobuzz-rules-backup-${today()}.json`,blob=new Blob([backup()],{type:"application/json"});
+const copyBak=async()=>{try{await navigator.clipboard.writeText(backup());$("bakMsg").textContent="Backup copied. Paste it into a note to keep it."}catch(e){$("bakMsg").textContent="Couldn't copy here."}};
+$("expBtn").addEventListener("click",async()=>{if(window.claude?.use)return copyBak();const name=`buzzref-backup-${today()}.json`,blob=new Blob([backup()],{type:"application/json"});
 try{const file=new File([blob],name,{type:"application/json"});if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:name});$("bakMsg").textContent="Backup ready. Choose Save to Files.";return}}catch(e){if(e.name==="AbortError")return}
 try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);$("bakMsg").textContent="Backup saved as "+name+"."}catch(e){$("bakMsg").textContent="Couldn't save a file here. Use Copy backup as text instead."}});
-$("expCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(backup());$("bakMsg").textContent="Backup copied. Paste it into a note to keep it."}catch(e){$("bakMsg").textContent="Couldn't copy here."}});
-if(window.claude?.use)$("expBtn").hidden=true;
+$("expCopy").addEventListener("click",()=>{copyBak();scrollTo({top:0,behavior:"smooth"})});
+if(window.claude?.use)$("expLbl").textContent="Copy backup";
 let impArmed=null;
 $("impFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
 try{const d=JSON.parse(await f.text());if(d.app!=="biobuzz-rules"||!d.rules||!d.meta)throw 0;
 const n=Object.values(d.rules).filter(r=>r&&r.seen).length;
-impArmed=d;$("bakMsg").innerHTML=`Backup from ${esc((d.saved||"").slice(0,10))} with ${n} rules practised. <button class="small pri" id="impGo">Replace my progress with it</button>`;
+impArmed=d;$("bakMsg").innerHTML=`Backup from ${esc((d.saved||"").slice(0,10))} with ${n} rules practiced. <button class="pill" id="impGo" style="margin-top:8px">Replace my progress with it</button>`;scrollTo({top:0,behavior:"smooth"});
 $("impGo").onclick=()=>{const d2=impArmed;if(!d2)return;S.rules=d2.rules;S.meta=Object.assign(blank().meta,d2.meta);S.flags=Array.isArray(d2.flags)?d2.flags:[];
 const now=Date.now();Object.keys(S.rules).forEach(k=>{if(S.rules[k])S.rules[k].t=now;dirty.add(k)});S.flags.forEach(fl=>dirty.add("f_"+fl.id));touch("meta");impArmed=null;$("bakMsg").textContent="Backup restored.";drawPrefs()}}
-catch(err){$("bakMsg").textContent="That file isn't a BIOBUZZ rules backup."}});
+catch(err){$("bakMsg").textContent="That file isn't a BuzzRef backup."}});
 
 /* ---------- flags ---------- */
 let flagQ=null;
-function openFlag(q,fmt){flagQ=q;$("flagQ").textContent=q.text;$("flagNote").value="";$("flagDlg").showModal()}
+function openFlag(q,fmt){flagQ=q;$("flagQ").textContent=q.text;$("flagNote").value="";$("flagBee").innerHTML=bee("flag",72);$("flagDlg").showModal()}
 $("flagCancel").addEventListener("click",()=>$("flagDlg").close());
 $("flagSave").addEventListener("click",()=>{if(!flagQ)return;const f={id:Date.now().toString(36),qid:flagQ.id,text:flagQ.text,ans:flagQ.kind==="qbox"?flagQ.opts[flagQ.correct]:flagQ.answer==="NONE"?"No violation ("+flagQ.related+")":flagQ.answer,note:$("flagNote").value.trim(),d:today()};
-S.flags.push(f);dirty.add("f_"+f.id);saveLocal();queueSync();$("flagDlg").close();const b=$("fbFlag");if(b){b.textContent="⚑ Flagged";b.disabled=true}});
+S.flags.push(f);dirty.add("f_"+f.id);saveLocal();queueSync();$("flagDlg").close();const b=$("fbFlag");if(b){b.textContent="Flagged";b.disabled=true}});
 
 /* ---------- export ---------- */
-addEventListener("claude:export",e=>e.detail.setRows("#ruleList",R.map(r=>({Rule:r.id,Headline:r.h,Section:SEC.find(s=>s.k===r.s).t,Meaning:r.m,Violation:r.v,Page:r.p,Status:status(r.id)}))));
+addEventListener("claude:export",e=>e.detail.setRows("#found",R.map(r=>({Rule:r.id,Headline:r.h,Section:SEC.find(s=>s.k===r.s).t,Meaning:r.m,Violation:r.v,Page:r.p,Status:status(r.id)}))));
 
 /* ---------- boot ---------- */
 async function boot(){try{
 const [rj,qj]=await Promise.all([fetch("rules.json").then(r=>r.json()),fetch("questions.json").then(r=>r.json())]);
 R=rj.rules;SEC=rj.sections;TW=rj.twins;R.forEach(r=>RM[r.id]=r);
 Q=qj.filter(q=>q.kind!=="qbox"&&RM[q.answer==="NONE"?q.related:q.answer]);QB=qj.filter(q=>q.kind==="qbox");
-$("loading").remove();route();startSync()}
-catch(e){$("loading").textContent="Couldn't load the questions. Check your connection and reload."}}
+$("loading").remove();$("tabs").hidden=false;$("saveBee").innerHTML=bee("cheer",56);route();startSync()}
+catch(e){$("loading").innerHTML=bee("lost",140)+"<p>Couldn’t load the questions.<br>Check your connection and reload.</p>"}}
 boot();
 if("serviceWorker" in navigator&&!window.claude?.use&&(location.protocol==="https:"||location.hostname==="localhost")){try{
 const hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;

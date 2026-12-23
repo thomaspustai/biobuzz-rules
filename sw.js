@@ -1,6 +1,6 @@
 // BIOBUZZ rules: offline support.
 // Bump VERSION whenever you upload changed files.
-const VERSION = "biobuzz-v12";
+const VERSION = "biobuzz-v13";
 const SHELL = [
   "./",
   "index.html",
@@ -74,6 +74,17 @@ self.addEventListener("fetch", e => {
         const res = await Promise.race([fresh, slow]);
         return res.ok || !cached ? res : cached;
       } catch (err) {
+        if (cached) {
+          const old = cached.clone();
+          e.waitUntil(fresh.then(async res => {
+            if (!res.ok || await old.text() === await res.clone().text()) return;
+            for (let i = 0; i < 20; i++) {
+              const page = await self.clients.get(e.resultingClientId || e.clientId);
+              if (page) return page.postMessage("newer");
+              await new Promise(r => setTimeout(r, 250));
+            }
+          }).catch(() => {}));
+        }
         return cached || new Response("You're offline and the app isn't saved yet. Open it once with internet.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
     })());

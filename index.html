@@ -1227,9 +1227,11 @@ $("loading").remove();$("tabs").hidden=false;$("saveBee").innerHTML=bee("cheer",
 catch(e){$("loading").innerHTML=bee("lost",140)+"<p>Couldn’t load the questions.<br>Check your connection and reload.</p>"}}
 boot();
 if("serviceWorker" in navigator&&!window.claude?.use&&(location.protocol==="https:"||location.hostname==="localhost")){try{
-const VERSION="biobuzz-v12",hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;
+const VERSION="biobuzz-v13",hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;
+const newer=()=>{const go=()=>{if(!sess&&curView!=="results")doReload();else pendingReload=true};if($("splash"))addEventListener("opened",go,{once:true});else go()};
 const doReload=()=>{if(reloaded)return;reloaded=true;try{sessionStorage.setItem("bz-upd","1")}catch(e){}location.reload()};
-navigator.serviceWorker.addEventListener("controllerchange",async()=>{const num=k=>+k.replace("biobuzz-v","")||0,ks=await caches.keys().catch(()=>[]);if(!hadSW||Math.max(...ks.map(num),0)<=num(VERSION))return;const go=()=>{if(!sess&&curView!=="results")doReload();else pendingReload=true};if($("splash"))addEventListener("opened",go,{once:true});else go()});
+navigator.serviceWorker.addEventListener("controllerchange",async()=>{const num=k=>+k.replace("biobuzz-v","")||0,ks=await caches.keys().catch(()=>[]);if(!hadSW||Math.max(...ks.map(num),0)<=num(VERSION))return;newer()});
+navigator.serviceWorker.addEventListener("message",e=>{if(e.data==="newer")newer()});navigator.serviceWorker.startMessages();
 addEventListener("hashchange",()=>{if(pendingReload&&!sess&&curView!=="results")doReload()});
 navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}}
 }

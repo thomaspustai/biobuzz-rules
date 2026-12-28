@@ -4,12 +4,12 @@
 
 <p align="center"><a href="https://thomaspustai.github.io/biobuzz-rules/"><img src="images/readme/button.png" width="260" alt="Open BuzzRef"></a></p>
 
-<p align="center"><img src="images/readme/phones.png" alt="Three phone screens: the hive, a question, and the explanation after answering"></p>
+<p align="center"><img src="images/readme/phones.png" alt="Three phone screens: the honey jar with your streak, a question, and the explanation after answering"></p>
 
 ## How it works
 
 - **Make the call.** Read what happened on the field, then pick or type the rule number.
-- **Fill your hive.** 61 rules, one honey cell each. A cell is only full once you've typed its number right on 3 different days.
+- **Fill the jar.** 61 rules, one honey cell each. The more cells are full, the higher the honey in the jar. A cell is only full once you've typed its number right on 3 different days.
 - **Keep your streak.** Miss a day and a honey jar breaks to save it. You get 3 jars a month.
 - **Take the mock exam.** 25 questions, 22 to pass.
 - **Learn why.** Every answer explains the rule and says when it's the referee's call.

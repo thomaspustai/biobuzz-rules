@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="images/icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png">
-<meta name="theme-color" content="#fff8e6">
+<meta name="theme-color" content="#2a1a06">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BuzzRef">
@@ -63,8 +63,8 @@ html.opening{overflow:hidden}
 #swatches button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--ink)}
 
 /* brand row, back row */
-.brand{display:flex;align-items:center;gap:0.5rem;font-weight:700}
-.brand img{width:2.25rem;height:2.25rem;border-radius:0.5625rem}
+
+
 .back{display:inline-flex;align-items:center;gap:0.375rem;min-height:2.75rem;padding:0 0.875rem 0 0.5rem;margin:-0.375rem 0 0.25rem -0.5rem;font-weight:700;align-self:flex-start;border-radius:0.875rem}
 
 /* tab bar */
@@ -90,14 +90,14 @@ body.focus .view{padding-bottom:1.5rem}
 .card{background:#fff;border:2px solid var(--line);border-radius:1.125rem;padding:0.875rem 1rem}
 
 /* home */
-.checks{position:absolute;left:0;right:0;top:0;height:calc(0.875rem + env(safe-area-inset-top));background:repeating-linear-gradient(90deg,var(--ink) 0 1.125rem,#fff 1.125rem 2.25rem)}
-#v-home{position:relative;padding-top:calc(1.75rem + env(safe-area-inset-top))}
-.top{display:flex;align-items:center;gap:0.625rem}
-.top img{width:4rem;height:4rem;border-radius:1rem;flex:none}
-.top h1{font-size:2.125rem;line-height:1.1}
+
+
+
+
+
 .sq{width:3rem;height:3rem;border-radius:0.875rem;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}
-.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;padding:0.875rem 0 1.375rem;text-align:center}
-.hero .streak{font-size:1.5rem;line-height:1.1;font-weight:700}
+
+
 .sj{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 0.625rem;vertical-align:top}
 #jars{all:unset;cursor:pointer;padding:0.625rem 0.375rem;margin:-0.625rem -0.375rem;-webkit-tap-highlight-color:transparent}#jars[hidden]{display:none}#jars:focus-visible{outline:3px solid var(--ink);border-radius:0.625rem}#jars svg{display:block;height:1.2em;width:auto;aspect-ratio:300/94}#streak.msg{font-size:.84em;line-height:1.31;white-space:nowrap}
 #week .froz path{fill:#d9eef8;stroke:#3c86ad;stroke-dasharray:none}#week .froz .tk{fill:none;stroke-width:2.200;stroke-linecap:round}
@@ -113,9 +113,9 @@ body.focus .view{padding-bottom:1.5rem}
 #week .next path{stroke:#dcc48a}#week .now path{stroke-dasharray:5 4}#week .now text{font-weight:700;fill:var(--ink)}
 #week .full path{fill:var(--amber);stroke-dasharray:none}#week .full .tk{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
 #week .pop{transform-box:fill-box;transform-origin:50% 35%;animation:dayPop .5s .25s ease-out both}@keyframes dayPop{from{transform:scale(.4)}60%{transform:scale(1.18)}to{transform:none}}
-#hive{display:block;margin-top:2px;max-width:100%}
+
 #hive g{cursor:pointer}
-#hiveTxt{font-weight:700;min-height:2.8em;margin-top:0.25rem}
+
 
 /* practice */
 .phead{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem}
@@ -126,12 +126,12 @@ body.focus .view{padding-bottom:1.5rem}
 .stack{display:grid;gap:0.875rem;flex:1;grid-auto-rows:minmax(4.125rem,5.125rem);align-content:start}
 
 /* rules */
-#v-rules{padding-top:0}
-.drip{position:relative;margin:0 -1rem 0.375rem;height:calc(10.625rem + env(safe-area-inset-top));padding:calc(1.125rem + env(safe-area-inset-top)) 1.125rem 0;background:linear-gradient(var(--amber),var(--amber)) 0 0/100% env(safe-area-inset-top) no-repeat}
-.drip>svg{position:absolute;left:0;top:env(safe-area-inset-top);width:100%;height:10.75rem}
-.drip>div,.drip>h1,.drip>p{position:relative}
-.drip h1{font-size:2rem;line-height:1.15;margin-top:0.625rem}
-.drip p{font-weight:600}
+
+
+
+
+
+
 #search{width:100%;min-height:3rem;padding:0 1.125rem;border-radius:1.5rem;border:2px solid var(--line);background:#fff;font-size:max(1rem,16px);margin-bottom:0.625rem;-webkit-appearance:none;appearance:none}
 #combs{width:100%;height:auto;margin:0 auto}
 #combs g{cursor:pointer}#combs text{font-weight:700;fill:var(--ink)}
@@ -247,7 +247,7 @@ textarea{width:100%;min-height:6rem;border-radius:0.875rem;border:2px solid var(
 .opts button.right{animation:pop .28s ease-out}.opts button.wrong{animation:shake .28s ease-out}
 #hive g.pulse{transform-box:fill-box;transform-origin:center;animation:pulse .35s ease-out .2s both}
 .lhs,.rl,.rr{display:contents}.idle,.dk{display:none}
-#hive{overflow:visible}#hive .no{font-size:0.7812rem;font-weight:700;fill:var(--ink);opacity:0;pointer-events:none}
+#hive .no{font-size:0.7812rem;font-weight:700;fill:var(--ink);opacity:0;pointer-events:none}
 #hive g{transform-box:fill-box;transform-origin:center;transition:transform .14s ease-out}
 #hive g.sel{transform:scale(1.55)}#hive g.sel .no{opacity:1}#hive g.sel .sh{opacity:0}
 #fbArea{display:contents}
@@ -266,7 +266,7 @@ body.focus{--bar:0px}
 html:has(body.focus){overflow-y:scroll}
 .dk{display:block}
 .view{width:min(100% - 2*var(--gut),var(--max));margin:0 auto;padding:calc(var(--bar) + 1.875rem) 0 2.25rem}
-.brand,#v-home .top,.checks{display:none}
+
 h1{font-size:2rem}h2{font-size:1.375rem}
 /* top bar */
 #tabs{top:0;bottom:auto;height:var(--bar);border-top:0;border-bottom:2px solid var(--line)}
@@ -281,19 +281,19 @@ h1{font-size:2rem}h2{font-size:1.375rem}
 .sp-hive{width:min(20.625rem,46vh)}#spName{font-size:min(5.5rem,14vh)}#spBy{font-size:1.25rem;padding:0.5rem 1.5rem;border-radius:1.625rem}.sp-in{margin-top:min(5.625rem,12vh)}
 #spDrip svg{width:50.6%}#spDrip .d2{display:block;left:49.400%;transform:scaleX(-1)}
 /* home */
-#v-home{padding-top:calc(var(--bar) + 1.5rem)}#v-home.on{display:grid}.hero{display:contents}
-#hive{margin:0}
-#hiveTxt{min-height:1.5em;margin-top:0.625rem}
-#more{display:flex;gap:0.625rem}#more button{flex:1}
+
+
+
+
 /* practice */
 .phead{margin-bottom:1.25rem}.phead h1{margin:0;font-size:2.25rem}#pracBee svg{width:8.75rem;height:8.75rem}
 .tiles{gap:1.125rem}.tiles button{padding:1.5rem 0.625rem 1.25rem;gap:0.75rem;font-size:1.1875rem;border-radius:1.625rem}.tiles svg{width:min(8.25rem,70%)}
 #v-practice .rowbtn{min-height:5.25rem}
 /* rules */
-#v-rules{padding-top:var(--bar);width:100%}#v-rules>*{width:min(100% - 2*var(--gut),var(--max));margin-left:auto!important;margin-right:auto!important}
-#v-rules>.drip{width:100%;margin:0 0 1.375rem;height:10.625rem;padding:1.75rem max(var(--gut),(100% - var(--max))/2) 0;background:linear-gradient(var(--amber),var(--amber)) 0 0/100% 60% no-repeat}
-.drip>svg{width:50.6%;height:11.125rem;top:0}.drip>svg.d2{display:block;left:49.400%;transform:scaleX(-1)}
-.drip h1{font-size:2.625rem;margin:0}
+
+
+
+
 #search{min-height:3.25rem;margin-bottom:1.25rem}
 #combs{max-width:none;margin:0}
 .list{grid-template-columns:repeat(auto-fill,minmax(min(100%,18.75rem),1fr));gap:0.75rem}
@@ -324,14 +324,14 @@ h1{font-size:2rem}h2{font-size:1.375rem}
 /* ---------- tall and roomy: half-screen windows, tablets upright, fridge doors ---------- */
 @media (min-width:520px) and (max-aspect-ratio:1099/1000){
 html{font-size:clamp(14px,calc(var(--z,1)*min(2.35vw,1.8vh)),46px)}
-#v-home.on{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:1.75rem;align-content:start;padding-bottom:1.75rem}
-#v-home>.dk.t{display:none}
-#homeBee{grid-area:1/1/4/2;align-self:center}#homeBee svg{width:11rem;height:11rem}
-.hero .streak{grid-area:1/2;font-size:1.875rem;align-self:end;text-align:left;margin:0.375rem 0 0.75rem}#week{margin:0.625rem 0 0}
-#goDrill{grid-area:2/2;min-height:5.25rem}#goDrill b{font-size:1.375rem}
-#more{grid-area:3/2;margin-top:0.875rem}
-#hive{grid-area:4/1/5/3;justify-self:center;align-self:center;margin:1.375rem 0 0}
-#hiveTxt{grid-area:5/1/6/3;text-align:center}
+
+
+
+#week{margin:0.625rem 0 0}
+
+
+
+
 #v-practice .stack{gap:1.125rem;flex:1;grid-auto-rows:minmax(5.75rem,8.25rem);align-content:start}
 #v-prefs>*{width:100%}#scope button{min-height:5.25rem}#pace button{padding:0.875rem 0}
 .side{margin-top:1.25rem}
@@ -344,17 +344,17 @@ html{font-size:clamp(14px,calc(var(--z,1)*min(2.35vw,1.8vh)),46px)}
 @media (min-width:520px) and (min-aspect-ratio:11/10){
 html{font-size:clamp(13.500px,calc(var(--z,1)*min(1.18vw,2.1vh)),48px)}
 #spDrip svg{width:33.900%}#spDrip .d2{left:33.050%}#spDrip .d3{display:block;left:66.100%}
-.drip>svg{width:33.900%}.drip>svg.d2{left:33.050%}.drip>svg.d3{display:block;left:66.100%}
+
 /* home */
-#v-home.on{grid-template-columns:minmax(0,1fr) minmax(14.375rem,18.75rem);column-gap:3rem;grid-template-rows:auto auto 1fr auto auto auto 1fr auto;align-content:center;padding-top:calc(var(--bar) + 1.125rem);padding-bottom:1.25rem}
-#v-home>.dk.t{grid-area:1/1;margin-bottom:0.625rem}
-#hive{grid-area:2/1/8/2;align-self:center;justify-self:start}
-#hiveTxt{grid-area:8/1;text-align:left}
-#homeBee{grid-area:4/2;justify-self:center}#homeBee svg{width:11.25rem;height:11.25rem}
-.hero .streak{grid-area:5/2;font-size:1.5rem;text-align:center;margin:0.25rem 0 1.25rem}
-#side{display:contents}
-#goDrill{grid-area:6/2;min-height:5.25rem;align-self:start}#goDrill b{font-size:1.3125rem}
-#more{grid-area:7/2;margin-top:1rem;align-self:start}
+
+
+
+
+
+
+
+
+
 /* practice */
 #v-practice .stack{grid-template-columns:repeat(auto-fit,minmax(15.625rem,1fr));gap:1.125rem;flex:0 1 auto;grid-auto-rows:minmax(5.25rem,auto)}
 #v-practice .tiles{flex:1;max-height:20.625rem}#v-practice .tiles button{justify-content:center}#v-practice .tiles svg{width:min(10.5rem,62%)}
@@ -390,7 +390,7 @@ html{font-size:clamp(13.500px,calc(var(--z,1)*min(1.18vw,2.1vh)),48px)}
 @media (min-width:520px) and (max-width:860px) and (min-aspect-ratio:11/10){.team{flex-direction:column;text-align:center;gap:0.625rem;padding:1.125rem}.team img{width:60%}}
 /* small window, still two columns of tabs and logo */
 @media (min-width:520px) and (max-width:599px){
-.hero .streak{font-size:1.625rem}#tabs button{padding:0 0.6875rem}#tabs .logo span,#tabs .logo small{display:none}}
+#tabs button{padding:0 0.6875rem}#tabs .logo span,#tabs .logo small{display:none}}
 /* very wide screens */
 @media (min-aspect-ratio:21/10) and (min-width:1100px){
 :root{--max:92.5rem}
@@ -401,13 +401,13 @@ html{font-size:clamp(13.500px,calc(var(--z,1)*min(1.18vw,2.1vh)),48px)}
 #tabs::before{height:0.5rem}#tabs div{height:calc(var(--bar) - 0.625rem)}#tabs button{min-height:2.5rem;font-size:0.9375rem;padding:0 0.875rem}
 #tabs .logo img{width:2.375rem;height:2.375rem;border-radius:0.625rem}#tabs .logo b{font-size:1.125rem}#tabs .logo{font-size:0.7188rem}
 .view{padding-top:calc(var(--bar) + 1rem);padding-bottom:1.125rem}
-#v-home>.dk.t,#more{display:none}
-#v-home.on{padding-top:calc(var(--bar) + 0.625rem);padding-bottom:0.5rem;column-gap:1.875rem}
-#homeBee svg{width:5.75rem;height:5.75rem}.hero .streak{font-size:1.1875rem;margin:2px 0 0.625rem}#week{width:11.5rem;height:2.8125rem;margin-top:0.375rem}#goDrill{min-height:4rem}#goDrill b{font-size:1.125rem}
-#hiveTxt{margin-top:0.25rem;font-size:0.8125rem}#hive{justify-self:center}
+
+
+#week{width:11.5rem;height:2.8125rem;margin-top:0.375rem}
+
 .phead{margin-bottom:0.625rem}.phead h1{font-size:1.625rem}#pracBee svg{width:4.75rem;height:4.75rem}
 .tiles button{padding:0.75rem 0.5rem;gap:0.25rem;font-size:1rem}#v-practice .tiles svg{width:4.625rem}#v-practice .tiles{flex:none}
-#v-rules>.drip{height:7rem;padding-top:0.875rem;margin-bottom:0.875rem}.drip>svg{height:7.5rem}.drip h1{font-size:1.75rem}
+
 .ptop{margin-bottom:0.375rem}.sit{font-size:1.1875rem;margin-bottom:0.75rem}.opts{gap:0.5rem}.opts button{min-height:2.75rem;font-size:0.9375rem;padding:0.4375rem 0.875rem}
 #qBox{padding-top:0}.idle{padding:0.75rem 1.125rem}.idle svg{width:5.25rem;height:5.25rem}
 .typed{margin-bottom:0.5rem}.typed span{width:2.875rem;height:3.1875rem;font-size:1.3125rem}.pad button{min-height:2.5rem;font-size:1.0625rem}.pad{gap:0.375rem}
@@ -423,7 +423,7 @@ html{font-size:clamp(13.500px,calc(var(--z,1)*min(1.18vw,2.1vh)),48px)}
 }
 @media (hover:none){.keys{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media (max-width:519.98px) and (min-aspect-ratio:53/100){.hero{gap:0.25rem;padding:0.25rem 0 0.625rem}#homeBee svg{width:5.5rem;height:5.5rem}.hero .streak{font-size:1.3125rem}#week{width:12.25rem;height:3rem;margin-top:0.3125rem}#hiveTxt{min-height:1.5em;margin-top:0}}
+@media (max-width:519.98px) and (min-aspect-ratio:53/100){#week{width:12.25rem;height:3rem;margin-top:0.3125rem}}
 @media (max-width:300px), (min-width:520px) and (max-width:640px) and (min-aspect-ratio:11/10){#saveBee{display:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.pk{margin-top:0.5rem}.small.pk{margin-top:0.25rem;font-weight:600}
 h1:focus,.sit:focus,.verdict:focus{outline:none}
@@ -433,7 +433,7 @@ h1:focus,.sit:focus,.verdict:focus{outline:none}
 @media (max-width:519px){#fbArea .verdict{display:grid;grid-template-columns:auto 1fr;column-gap:0.75rem;text-align:left;align-items:center;padding:0.75rem 0 0.625rem}#fbArea .verdict svg{width:4.25rem;height:4.25rem;grid-row:1/3}#fbArea .verdict .big{align-self:end}#fbArea .verdict p:last-child{align-self:start}}
 @media (min-width:520px){#prBack{display:none}}
 .bigtext .team{flex-wrap:wrap}
-.hero .streak{position:relative}
+
 #jarPop{position:absolute;z-index:6;width:17.5rem;max-width:calc(100vw - 2rem);margin-top:0.4375rem;padding:0.625rem 0.875rem 0.6875rem;border-radius:1.125rem;background:#fff;border:0.1875rem solid var(--ink);font-size:0.9375rem;line-height:1.4;font-weight:500;text-align:left;box-shadow:0 0.25rem 0 var(--ink);transform-origin:var(--tip) 0;animation:jarPop .32s cubic-bezier(.34,1.56,.64,1)}
 #jarPop b{display:block;font-size:1.0625rem}
 #jarPop::before{content:"";position:absolute;left:var(--tip);top:-0.6875rem;width:1rem;height:1rem;margin-left:-0.6875rem;background:#fff;border:solid var(--ink);border-width:0.1875rem 0 0 0.1875rem;border-radius:0.1875rem 0 0;transform:rotate(45deg)}
@@ -445,6 +445,171 @@ h1:focus,.sit:focus,.verdict:focus{outline:none}
 #hive .up .hn{animation:hnUp 1s calc(.35s + min(var(--n),14)*70ms) cubic-bezier(.3,1.2,.5,1) both}@keyframes hnUp{from{transform:translateY(var(--d))}}
 #hive .pulse.up{animation-delay:calc(1.05s + min(var(--n),14)*70ms)}
 #hive .slosh .hn{animation:hnSlosh .9s ease-in-out}@keyframes hnSlosh{18%{transform:translateX(-3px) rotate(-8deg)}40%{transform:translateX(2.5px) rotate(6deg)}62%{transform:translateX(-1.5px) rotate(-3.5deg)}82%{transform:rotate(1.5deg)}}
+
+:root{--tile:12.5rem;--wv:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%2244%22 viewBox=%220 0 200 44%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M-100 22q50 20 100 0t100 0t100 0t100 0V46H-100z%22 fill=%22%23ffc627%22/%3E%3Cpath d=%22M-100 22q50 20 100 0t100 0t100 0t100 0%22 fill=%22none%22 stroke=%22%232a1a06%22 stroke-width=%224%22/%3E%3C/svg%3E");--wb:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%2244%22 viewBox=%220 0 200 44%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M-100 22q50 24 100 0t100 0t100 0t100 0V46H-100z%22 fill=%22%23e89a00%22/%3E%3Cpath d=%22M-100 22q50 24 100 0t100 0t100 0t100 0%22 fill=%22none%22 stroke=%22%232a1a06%22 stroke-width=%224%22/%3E%3C/svg%3E");--wvL:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%2244%22 viewBox=%220 0 420 44%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M-210 22q105 20 210 0t210 0t210 0t210 0V46H-210z%22 fill=%22%23ffc627%22/%3E%3Cpath d=%22M-210 22q105 20 210 0t210 0t210 0t210 0%22 fill=%22none%22 stroke=%22%232a1a06%22 stroke-width=%224%22/%3E%3C/svg%3E");--wbL:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%2244%22 viewBox=%220 0 420 44%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M-210 22q105 24 210 0t210 0t210 0t210 0V46H-210z%22 fill=%22%23e89a00%22/%3E%3Cpath d=%22M-210 22q105 24 210 0t210 0t210 0t210 0%22 fill=%22none%22 stroke=%22%232a1a06%22 stroke-width=%224%22/%3E%3C/svg%3E")}
+/* ---------- the honey jar look (v14). Written in design pixels like the rest; build.py turns them into rem ---------- */
+:root{--glass:#e3f1f2;--deep:#a86a00;--line:var(--ink);--dash:#d9bd7a;--lid:4rem;--ph:1rem}
+html,body{background:var(--honey)}#app{overflow-x:clip}html{scrollbar-color:var(--deep) var(--honey)}
+body[data-v=play],html:has(body[data-v=play]){background:var(--glass)}
+.view{padding:0 var(--ph) calc(var(--nav) + 1.625rem);min-height:calc(100dvh - var(--lid) - env(safe-area-inset-top))}
+body.focus .view{min-height:100dvh}
+/* the lid: top bar on phones, tab bar at the bottom */
+#lid{position:sticky;top:0;z-index:5;height:calc(var(--lid) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 0.5rem 0.4375rem 1rem;display:flex;align-items:center;gap:0.625rem;background:var(--ink);color:var(--bg);border-radius:0 0 0.875rem 0.875rem}
+#lid::after,.ptop::after{content:"";position:absolute;left:0.875rem;right:0.875rem;bottom:0;height:0.4375rem;border-radius:0 0 0.5rem 0.5rem;background:repeating-linear-gradient(90deg,#5a4017 0 3px,transparent 3px 0.8125rem)}
+#lid img{width:2.375rem;height:2.375rem;border-radius:0.625rem}#lid b{font-size:1.3125rem}#lid small{font-size:0.8125rem;font-weight:600;color:#f3d999;white-space:nowrap}
+#lid button{margin-left:auto;width:3rem;height:3rem;display:flex;align-items:center;justify-content:center;border-radius:0.875rem}#lid path{stroke:var(--bg)}
+body.focus #lid{display:none}
+#lid :focus-visible,#tabs :focus-visible,.ptop :focus-visible{outline-color:var(--honey)}
+#tabs{background:var(--ink);border-top:0;border-radius:0.875rem 0.875rem 0 0}
+#tabs button{color:#f3d999;font-weight:600}#tabs button[aria-current]{color:var(--ink);font-weight:700}
+/* glass with honey under it: the top of every page */
+.sky{position:relative;isolation:isolate;padding:1.125rem 0 4rem}
+.sky::before{content:"";position:absolute;z-index:-2;inset:-5.625rem -100vw 0.375rem -50vw;background:var(--glass)}
+.w1,.w2{position:absolute;z-index:-1;height:2.75rem;bottom:0;left:calc(-50vw - var(--tile));right:-100vw;background:var(--wv) 0 0/var(--tile) 2.75rem repeat-x}
+.w1{background-image:var(--wb);bottom:0.6875rem;margin-left:calc(var(--tile)*-.4)}.w2{z-index:2}
+.sky .bee1{position:absolute;right:0.375rem;bottom:0.5rem;z-index:1;width:8.25rem}.bee1 svg{width:100%;height:auto;overflow:visible}
+.sky h1{font-size:1.875rem}.phead2{min-height:9.875rem}.phead2 h1{max-width:calc(100% - 8.875rem);font-size:1.6875rem}.sky p{font-weight:600}
+.back{position:relative;z-index:1;margin:0.5rem 0 -0.875rem -0.5rem}.back:hover{background:#fff}
+.pbody{padding-top:2px}
+.label{background:var(--bg);border:0.25rem solid var(--ink);border-radius:1.625rem;padding:1.125rem 0.875rem 1.25rem;margin-top:1rem}
+/* home: the jar. --p is how much of it is full; past 60% the streak sinks into the honey */
+#v-home .sky{height:calc(24.5rem - var(--p)*5rem);padding:1.25rem 0 0;transition:height 1.2s cubic-bezier(.3,1.1,.45,1)}
+#v-home.high .sky{height:calc(13.5rem - (var(--p) - .6)*8.4375rem)}
+#v-home .sky::after{content:"";position:absolute;left:-0.375rem;top:1.5rem;width:0.5rem;height:7.375rem;border-radius:0.5rem;background:linear-gradient(#fff 0 78%,transparent 78% 85%,#fff 85%)}
+#v-home.high .sky::after{height:3.25rem;background:#fff}
+.hs{position:relative;padding-left:1.125rem}.high .hs{padding-left:0}
+.sj{display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:space-between;gap:0.625rem}
+#streak{display:flex;align-items:flex-end;gap:0.625rem;font-size:1.25rem;line-height:1.1;font-weight:700}#streak b{font-size:6.5rem;line-height:.78;letter-spacing:-.05em;padding-top:0.5rem}#streak span{white-space:pre-line}
+#streak.txt{font-size:1.8125rem;line-height:1.15;min-height:5rem;align-items:center}#streak.msg{font-size:1.625rem;line-height:1.15;white-space:normal}
+#jars{padding:0.625rem 0.25rem;margin:0 -0.25rem -0.5rem 0;flex:none}#jars svg{height:2.25rem}
+#week{width:16.25rem;height:4rem;margin:0.875rem 0 0 -0.25rem}#week path{stroke:var(--ink)}#week text{fill:var(--ink)}#week .next path{stroke:#9db0b2;fill:none}#week .full path{fill:var(--honey)}#week .full .tk{stroke:var(--ink);fill:none}
+.high #week .full path{fill:var(--amber)}.high #week .full .tk{fill:none}.high #week .next path{stroke:#b8860b}
+#homeBee{position:absolute;right:0.625rem;bottom:0.5rem;z-index:1;width:9.125rem}#homeBee svg{display:block;width:100%;height:auto;overflow:visible}#homeBee:has(.smash){bottom:2.125rem;width:7rem}
+#say{position:absolute;right:9.875rem;bottom:4.875rem;z-index:3;max-width:12.25rem;padding:0.5625rem 0.9375rem;background:#fff;border:0.25rem solid var(--ink);border-radius:1.25rem;line-height:1.3}
+#say::after{content:"";position:absolute;right:-0.75rem;bottom:0.8125rem;width:1.0625rem;height:1.0625rem;background:#fff;border:solid var(--ink);border-width:0.25rem 0.25rem 0 0;border-radius:0 0.25rem 0 0;transform:rotate(45deg)}
+.high .act{padding-top:1rem}#cnt{font-size:1.125rem;font-weight:600;margin:0.25rem 0 0.5rem}#cnt b{font-size:1.875rem;line-height:1.2;letter-spacing:-.02em}.high #cnt{margin-top:0.875rem}
+.rowbtn.dark{min-height:5.125rem;padding:0.625rem 1rem 0.625rem 1.375rem;border:0;border-radius:1.5rem;box-shadow:0 0.4375rem 0 var(--deep)}.rowbtn.dark:active:not(:disabled){transform:translateY(0.3125rem);box-shadow:0 2px 0 var(--deep)}
+.rowbtn.dark b{font-size:1.375rem}.rowbtn.dark small{color:#f3d999;font-size:0.9375rem}.pl{margin-left:auto;width:3.125rem;height:3.125rem;border-radius:50%;background:var(--honey);display:flex;align-items:center;justify-content:center;flex:none}
+#hiveBox{margin-top:2rem}#hiveBox h2{font-size:1.4375rem;padding:0 0.25rem}
+#hiveTxt{min-height:2.75rem;margin:2px 0.25rem 0.625rem;font-weight:500;font-size:0.9375rem}
+#hive{--c:2.375rem;display:flex;flex-wrap:wrap;gap:0.9375rem 1.125rem;padding:0 0.25rem;margin:0}
+.hg h3{font-size:0.9375rem;padding-bottom:0.3125rem}.hg h3 span{font-weight:500}.hc{display:flex;flex-wrap:wrap;gap:3px;max-width:calc(min(var(--k),var(--cols,7))*(var(--c) + 3px))}
+.hc svg{width:var(--c);height:auto;overflow:visible}.hc svg:has(.sel){position:relative;z-index:3}
+/* rows, tiles, cards */
+.rowbtn{border:3px solid var(--ink);border-radius:1.25rem;box-shadow:0 0.3125rem 0 var(--deep)}.rowbtn:active:not(:disabled){box-shadow:0 1px 0 var(--deep)}
+.tiles button{border:3px solid var(--ink);box-shadow:0 0.3125rem 0 var(--deep);border-radius:1.375rem}.tiles button:active:not(:disabled){transform:translateY(0.25rem);box-shadow:0 1px 0 var(--deep)}
+.main{border-radius:1.25rem;box-shadow:0 0.3125rem 0 var(--deep)}.main:active:not(:disabled){transform:translateY(0.25rem);box-shadow:0 1px 0 var(--deep)}.main.alt{border:3px solid var(--ink)}
+.pill{box-shadow:inset 0 0 0 2.5px var(--ink)}.pill.line{box-shadow:inset 0 0 0 2.5px var(--ink)}.team .pill{box-shadow:none}
+.card{background:var(--bg);border:0.25rem solid var(--ink);border-radius:1.375rem}
+.ri{background:none;border:0;border-radius:0.75rem;padding:0.5625rem 0.25rem;border-bottom:2px solid var(--dash);border-bottom-left-radius:0;border-bottom-right-radius:0}.list{gap:2px}.ri:active:not(:disabled){transform:none;background:var(--shine)}
+.weak{border-bottom:2px solid var(--dash)}.weak .ri{border:0}
+.rr .list{gap:0.75rem}.sub{margin-top:1.375rem}.label>.sub:first-child{margin-top:0!important}
+#search{border:3px solid var(--ink);margin:0.75rem 0 0;min-height:3.125rem}
+#combs{margin-top:0.5rem}#found{margin-top:0.625rem}#found.label{padding-top:0.625rem}
+#v-weak .label{margin-top:0.25rem}
+.rhead{margin:0}.meta{color:var(--ink);margin:0.625rem 0 0}#v-rule .sky{padding-bottom:3.625rem}.rhead h1{font-size:2.375rem}
+/* settings */
+.save{border:3px solid var(--ink);box-shadow:0 0.3125rem 0 var(--deep);margin-top:0.25rem}.save:active:not(:disabled){transform:translateY(0.25rem);box-shadow:0 1px 0 var(--deep)}
+#scope button,#pace button{border-width:3px}#pace button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#pace button[aria-pressed=true] svg{background:var(--bg);border-radius:0.75rem}
+.data{background:var(--bg);border:0.25rem solid var(--ink);border-radius:1.625rem;padding:1rem 1rem 0.375rem;margin-top:1.5rem}.dr{border-bottom-color:var(--dash)}.data .dr:last-of-type{border-bottom:0}.flag{border-color:var(--dash)}
+.team{box-shadow:0 0.4375rem 0 var(--deep);border-radius:1.625rem}.soft{color:#5a4524}a{color:#5e3a00}
+/* questions: glass, with the lid holding the progress and honey rising under the Next button */
+.ptop{position:sticky;top:0;z-index:4;margin:0 calc(var(--ph)*-1) 1rem;height:calc(var(--lid) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 1.125rem 0.4375rem 1rem;background:var(--ink);color:var(--bg);border-radius:0 0 0.875rem 0.875rem}
+.prog{height:1.125rem;border-radius:0.5625rem;border:0;background:#5a4017}.prog i{border-radius:0.5625rem}
+.st+.st{border-top-color:var(--dash)}.back:hover,.ptop button:hover{background:#fff}.ptop button:hover{background:#402a0e}
+.opts button,.pad button{border-width:3px}.timer{border-width:3px;height:0.875rem}.timer.read i{background:#b9d3d6}
+.typed span.e{background:#fff}.ask{color:#4d4a33}.guess small{color:#4d4a33}
+#fbArea .card{margin-bottom:0.75rem}.tag{border-color:var(--dash)}
+.idle{border:3px dashed #9dbabd}
+.foot{margin:auto calc(var(--ph)*-1) 0;padding:2.125rem var(--ph) max(1rem,env(safe-area-inset-bottom));background:var(--wv) 0 0/7.375rem 1.625rem repeat-x,linear-gradient(transparent 1.5625rem,var(--honey) 1.5625rem)}
+body.focus .view{padding-bottom:0}
+/* results: the score sits in the honey */
+.rsky{height:14.75rem;padding-top:1.625rem;text-align:center}.rsky>b{font-size:1.25rem}.rsky .bee1{right:auto;left:50%;width:10.5rem;margin-left:-5.25rem;bottom:0.375rem}
+#resBox .verdict{padding:0.25rem 0 0.375rem}.score{font-size:4.75rem;letter-spacing:-.04em}#v-results .foot{background:linear-gradient(transparent,var(--honey) 0.875rem);padding-top:1.125rem}
+.br i{border-width:3px;height:1.125rem;border-radius:0.5625rem;background:#fff}.br i s{background:var(--amber)}
+dialog{border:0.25rem solid var(--ink);border-radius:1.625rem}
+@media (hover:hover){
+button:hover:not(:disabled):not(.main):not(.dark):not(.link):not(.back):not([aria-pressed=true]):not([aria-current]){border-color:var(--ink)}
+.tiles button:hover,.rowbtn:not(.dark):hover,.save:hover,.opts button:hover:not(:disabled),.pad button:hover:not(.go):not([aria-pressed=true]),#scope button:hover:not([aria-pressed=true]),#pace button:hover:not([aria-pressed=true]){background:var(--shine)}
+.pill.line:hover{box-shadow:inset 0 0 0 2.5px var(--ink);background:var(--shine)}#tabs button:hover:not([aria-current]){background:#402a0e}.ri:hover{background:var(--shine)}#lid button:hover{background:#402a0e}
+}
+@media (max-width:519.98px) and (min-aspect-ratio:53/100){
+#v-home .sky{height:calc(20.875rem - var(--p)*3.125rem)}#v-home.high .sky{height:calc(12.25rem - (var(--p) - .6)*6.875rem)}#streak b{font-size:5.5rem}#week{margin-top:0.5rem}#homeBee{width:8rem}#say{right:8.625rem;bottom:3.875rem}.high .act{padding-top:0.5rem}
+}
+/* ---------- roomy windows ---------- */
+@media (min-width:520px), (min-width:520px) and (min-aspect-ratio:11/10){
+#lid{display:none}
+:root{--ph:0px;--tile:26.25rem;--wv:var(--wvL);--wb:var(--wbL)}
+.view,body.focus .view{padding:var(--bar) 0 2.75rem;min-height:100dvh}
+#tabs{border:0;border-radius:0 0 1.125rem 1.125rem}#tabs::before{display:none}
+#tabs div{height:var(--bar);padding-bottom:0.5625rem}
+#tabs::after{content:"";position:absolute;left:1.125rem;right:1.125rem;bottom:0;height:0.5625rem;border-radius:0 0 0.625rem 0.625rem;background:repeating-linear-gradient(90deg,#5a4017 0 3px,transparent 3px 0.875rem)}
+#tabs .logo{color:#f3d999}#tabs .logo b{color:var(--bg)}
+.sky{padding:1.875rem 0 4.625rem}.sky h1{font-size:2.5rem}.sky p{font-size:1.0625rem}.sky .bee1{width:11rem;right:1.25rem}.phead2{min-height:11.875rem}.phead2 h1{max-width:calc(100% - 13.75rem);font-size:2.5rem}
+.back{margin:1.25rem 0 -1.375rem -0.5rem}
+.label{padding:1.375rem 1.5rem 1.625rem}
+#v-rules>*{width:auto!important}#v-rules{width:min(100% - 2*var(--gut),var(--max))}
+#search{max-width:35rem;margin-top:1rem}
+.list{gap:0 1.625rem}#v-weak .list{gap:0 2.5rem}
+.rhead h1{font-size:3.25rem}
+.data{padding:1.25rem 1.5rem 0.5rem;margin-top:0;border-width:0.25rem}
+.ptop{margin:0 calc(50% - 50vw) 1.625rem;padding:0 var(--gut) 0.5625rem;height:4.75rem;border-radius:0 0 1.125rem 1.125rem}.ptop::after{left:1.125rem;right:1.125rem;height:0.5625rem}
+.prog{height:1.375rem;border-radius:0.6875rem}.prog i{border-radius:0.6875rem}#pCount{font-size:1.125rem}
+body.focus .view{padding-top:0}
+.foot{margin:auto calc(50% - 50vw) 0;padding:2.5rem calc(50vw - 50%) 1.5rem;background-size:13.125rem 1.625rem,auto}
+.rsky{height:18.75rem}.rsky>b{font-size:1.625rem}.rsky .bee1{width:13.75rem;margin-left:-6.875rem;right:auto}
+.score{font-size:5.75rem}
+#hiveBox h2{font-size:1.6875rem}
+}
+@media (min-width:520px) and (max-aspect-ratio:1099/1000), (min-width:520px) and (max-width:719px), (min-width:720px) and (max-width:899px) and (min-height:541px){
+#v-home .sky{height:calc(24.5rem - var(--p)*2.125rem);padding-top:1.875rem}#v-home.high .sky{height:calc(14.875rem - (var(--p) - .6)*5.9375rem)}
+#homeBee{width:11.5rem;right:1.5rem}#say{right:13.375rem;bottom:4rem;max-width:15.625rem;font-size:1.0625rem}#streak{font-size:1.5625rem}#streak b{font-size:8.625rem}#jars svg{height:3.125rem}#week{width:19.375rem;height:4.75rem}
+#v-home .sky .sj{justify-content:flex-start;gap:2.125rem}#cnt{font-size:1.25rem}#cnt b{font-size:2.25rem}
+#hive{--c:2.5rem;--cols:10;gap:1rem 1.5rem}#more{display:flex;gap:0.75rem;margin-top:1.125rem}#hiveBox{margin-top:1.625rem}#hiveTxt{min-height:1.5rem}
+}
+@media (min-width:520px) and (max-aspect-ratio:1099/1000){
+.side{margin-top:1.5rem}
+}
+@media (min-width:900px) and (min-aspect-ratio:11/10), (min-width:720px) and (min-aspect-ratio:11/10) and (max-height:540px){
+#v-home.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,37.625rem);grid-template-rows:auto 1fr;column-gap:2.75rem}
+#v-home .sky{--xt:max(0px,(100vh - 46.25rem)*.42);height:calc(24.625rem - var(--p)*2.125rem + var(--xt));padding-top:1.625rem}#v-home.high .sky{height:calc(14.5rem - (var(--p) - .6)*4.375rem + var(--xt)*.5)}
+#v-home .sky::after{left:-1.375rem;top:1.75rem;height:9.375rem;width:0.6875rem}#v-home.high .sky::after{height:3.75rem}
+.hs{padding-left:0.75rem}#streak{font-size:1.625rem}#streak b{font-size:8.875rem}#streak.txt{min-height:7rem;font-size:2.125rem}#sj{justify-content:flex-start}.sj{justify-content:flex-start;gap:1.875rem}#jars svg{height:3.25rem}#week{width:19.875rem;height:4.875rem;margin-top:0.875rem}
+#homeBee{width:12rem;right:0;bottom:0.25rem}#say{right:12.875rem;bottom:4rem;max-width:14.75rem;font-size:1.0625rem}
+.high #streak b{font-size:7.25rem}.act{grid-column:1;align-self:start}.high .act{padding-top:0.75rem}#cnt{font-size:1.25rem}.high #cnt{margin-top:0.25rem}.high #week{margin-top:0.5rem}#cnt b{font-size:2.375rem}#goDrill{min-height:5.75rem}#goDrill b{font-size:1.5625rem}#goDrill small{font-size:1rem}#more{display:flex;gap:0.75rem;margin-top:1.25rem}#more button{min-height:3.125rem}
+#hiveBox{grid-column:2;grid-row:1/3;align-self:center;position:relative;z-index:1;margin:1.625rem 0 0;padding:1.5rem 1.5rem 1.75rem}#hive{--c:2.4375rem;--cols:10;gap:1.25rem 1.1875rem}#hiveTxt{min-height:1.4375rem;margin-bottom:0.875rem}
+}
+@media (min-width:520px) and (min-aspect-ratio:11/10){
+#v-practice .tiles button{padding:1.375rem 0.625rem}
+#rpBox{grid-template-rows:auto}#rpBox>.sky{grid-column:1/-1;margin-bottom:-0.5rem}#rpBox .card.man{grid-row:2/span 3}
+#v-prefs>.sky{grid-column:1/-1;margin-bottom:2px}
+#resBox>.rsky{grid-column:1/-1;grid-row:1}#resBox{grid-template-rows:auto auto auto auto auto 1fr}
+#resBox .verdict{grid-row:2}#resBox .foot{grid-row:3}#resBox .rl .sub{grid-row:4}#resBox .bars{grid-row:5}#resBox .rr{grid-row:2/span 5}
+#resBox.solo{align-content:start}#v-results .foot{background:none;margin:0;padding:0.75rem 0 0.375rem}
+#v-rules .sky h1{display:inline-block;margin-right:0.875rem}#v-rules .sky p{display:inline-block}#search{margin-left:2.125rem}#rpBox .meta{margin-top:0.625rem}
+}
+@media (min-width:760px) and (min-aspect-ratio:11/10){
+#v-play .foot{margin:0;padding:1.125rem 0 0;background:none}#fbArea{top:6rem}.idle{background:rgba(255,255,255,.5)}
+}
+@media (min-width:520px) and (min-aspect-ratio:11/10) and (max-height:540px){
+#tabs::before{display:none}#tabs div{height:var(--bar)}.view{padding:var(--bar) 0 1.375rem}
+.sky{padding:0.875rem 0 3.25rem}.sky h1{font-size:1.625rem}.sky .bee1{width:6.125rem}.phead2{min-height:6.5rem}.phead2 h1{font-size:1.625rem}.back{margin:0.5rem 0 -0.75rem -0.5rem}
+.ptop{height:3.375rem;margin-bottom:0.75rem}#fbArea{top:4rem}.rsky{height:10.5rem;padding-top:0.75rem}.rsky .bee1{width:7.75rem;margin-left:-3.875rem}.score{font-size:3.75rem}
+}
+@media (min-width:720px) and (min-aspect-ratio:11/10) and (max-height:540px){
+#v-home.on{padding:var(--bar) 0 0.875rem;grid-template-columns:minmax(0,1fr) minmax(0,31.25rem);column-gap:1.75rem}#v-home .sky{height:calc(14.125rem - var(--p)*1.5rem);padding-top:0.875rem}#v-home.high .sky{height:calc(8.375rem - (var(--p) - .6)*1.875rem)}
+#v-home .sky::after{display:none}.hs{padding-left:0}#streak{font-size:1.0625rem}#streak b,.high #streak b{font-size:4.5rem}#streak.txt{font-size:1.375rem;min-height:3.5rem}#streak.msg{font-size:1.3125rem}#jars svg{height:2rem}.sj{gap:0.875rem}#week{width:12.5rem;height:3.0625rem;margin-top:0.375rem}
+#homeBee{width:6.375rem;bottom:2px}#homeBee:has(.smash){width:5.25rem;bottom:1.75rem}#say{right:7rem;bottom:1.625rem;font-size:0.8125rem;padding:0.3125rem 0.6875rem;border-width:3px;max-width:10.625rem}#say::after{width:0.8125rem;height:0.8125rem;border-width:3px 3px 0 0;right:-0.5625rem;bottom:0.5625rem}
+.high .act{padding-top:2px}#cnt{margin:0 0 0.375rem;font-size:0.9375rem}#cnt b{font-size:1.5rem}#goDrill{min-height:4rem}#goDrill b{font-size:1.1875rem}#more{display:none}.pl{width:2.625rem;height:2.625rem}
+#hiveBox{margin:0.75rem 0 0;padding:0.75rem 1rem 0.875rem;align-self:start}#hiveBox h2{display:none}#hive{--c:1.875rem;gap:0.5rem 1.125rem}.hg h3{font-size:0.8125rem;padding-bottom:2px}#hiveTxt{font-size:0.8125rem;min-height:1.1875rem;margin:0 0.25rem 0.375rem}
+}
+/* movement: only where the bee floats */
+@media (prefers-reduced-motion:no-preference){
+.sky:has(.bee1,#homeBee) .w2{animation:flow 8s linear infinite}.sky:has(.bee1,#homeBee) .w1{animation:flow 13s linear infinite reverse}@keyframes flow{to{transform:translateX(var(--tile))}}
+.bee1 svg,#homeBee svg:not(.smash){animation:bob 3.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(0.3125rem) rotate(-2deg)}}
+#say{transform-origin:100% 80%;animation:sayPop .35s .25s cubic-bezier(.34,1.56,.64,1) both}@keyframes sayPop{from{transform:scale(0);opacity:0}}
+}
+#fbArea .card,#callBox{scroll-margin-top:6rem}
 </style>
 </head>
 <body>
@@ -493,7 +658,7 @@ $("spName").innerHTML=[..."BuzzRef"].map(c=>`<span>${c}</span>`).join("");
 an($("spBy"),[{clipPath:"inset(0 50% 0 50% round 20px)"},{clipPath:"inset(0 0 0 0 round 20px)"}],{duration:380,delay:1720,easing:ease});
 /* the whole screen lifts off like honey pouring upwards */
 const T=2480,out=an(s,[{transform:"none"},{transform:"translateY(-6px)",offset:.12},{transform:"translateY(calc(-100% - 12rem))"}],{duration:680,delay:T,easing:"cubic-bezier(.6,0,.25,1)"});
-let done=false,held=false;const end=()=>{if(done)return;done=true;s.remove();document.documentElement.classList.remove("opening");dispatchEvent(new Event("opened"));tc.content=document.body.dataset.tc||"#fff8e6"};
+let done=false,held=false;const end=()=>{if(done)return;done=true;s.remove();document.documentElement.classList.remove("opening");dispatchEvent(new Event("opened"));tc.content=document.body.dataset.tc||"#2a1a06"};
 out.onfinish=()=>{if(!tapped&&last&&performance.now()-last>250&&shown<T+2000)A.forEach(a=>a.currentTime=at);else end()};
 /* counted in frames that were really shown. After a freeze (or a hidden tab) it goes on where it was instead of skipping ahead. If it ever hangs, the app still opens */
 let last=0,at=0,shown=0,tapped=false,stop=false;const watch=n=>{if(done||stop)return;const d=last?n-last:0,c=out.currentTime||0;last=n;shown+=Math.min(d,100);
@@ -506,21 +671,20 @@ s.addEventListener("pointerdown",()=>{if(out.currentTime<T){tapped=true;out.curr
 s._a=A;s._stop=()=>{held=stop=true;A.forEach(a=>a.pause())};
 })();
 </script>
+<header id="lid"><img src="images/icons/icon-192.png" alt="" width="38" height="38"><b>BuzzRef</b><small>by B-Robo #19115</small><button id="goPrefs" aria-label="Settings"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M9 4v6M15 14v6" stroke="#2a1a06" stroke-width="2.5"></path></svg></button></header>
 <main id="app">
 <div id="loading" class="ld"><p>Loading the rules…</p></div>
 
 <section class="view" id="v-home">
-<div class="checks" aria-hidden="true"></div>
-<header class="top"><img src="images/icons/icon-192.png" alt="" width="64" height="64"><div style="flex:1"><h1>BuzzRef</h1><b>by B-Robo #19115</b></div><button class="sq" id="goPrefs" aria-label="Settings"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M9 4v6M15 14v6" stroke="#2a1a06" stroke-width="2.5"></path></svg></button></header>
-<h1 class="dk t">Your hive</h1>
-<div class="hero"><div id="homeBee"></div><div class="streak"><div class="sj"><p id="streak"></p><button id="jars" aria-controls="jarPop" hidden></button></div><div id="jarPop" role="status" hidden></div><svg id="week" viewBox="0 0 228 56" role="img"></svg></div><svg id="hive" role="group" aria-label="Hive: each cell fills with honey as you learn a rule"></svg><p id="hiveTxt"></p></div>
-<button class="rowbtn dark" id="goDrill"><span class="hx"><svg width="1.875rem" height="1.875rem" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l10 6v12l-10 6-10-6V9z" fill="none" stroke="#2a1a06" stroke-width="2.5" stroke-linejoin="round"></path></svg></span><span><b id="drillTxt">Today’s drill</b><small id="dueTxt"></small></span></button>
-<div class="dk" id="more"><button class="pill line" id="moreQuick">Quick 5</button><button class="pill line" id="moreMist">Mistakes</button></div>
+<h1 class="vh">Home</h1>
+<div class="sky" id="hSky"><div class="hs" id="hs"><div class="sj"><p id="streak"></p><button id="jars" aria-controls="jarPop" hidden></button></div><div id="jarPop" role="status" hidden></div><svg id="week" viewBox="0 0 228 56" role="img"></svg></div><p id="say"></p><div id="homeBee"></div><i class="w1"></i><i class="w2"></i></div>
+<div class="act" id="hAct"><p id="cnt"></p><button class="rowbtn dark" id="goDrill"><span><b id="drillTxt">Today’s drill</b><small id="dueTxt"></small></span><i class="pl"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#2a1a06" stroke="#2a1a06" stroke-width="3" stroke-linejoin="round"/></svg></i></button>
+<div class="dk" id="more"><button class="pill line" id="moreQuick">Quick 5</button><button class="pill line" id="moreMist">Mistakes</button></div></div>
+<section class="label" id="hiveBox"><h2>Your hive</h2><p id="hiveTxt"></p><div id="hive" role="group" aria-label="Hive: each cell fills with honey as you learn a rule"></div></section>
 </section>
 
 <section class="view" id="v-practice">
-<div class="brand"><img src="images/icons/icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div>
-<div class="phead"><h1>What do you want to practice?</h1><div id="pracBee"></div></div>
+<header class="sky phead2"><h1>What do you want to practice?</h1><div class="bee1" id="pracBee"></div><i class="w1"></i><i class="w2"></i></header>
 <div class="tiles"><button id="goQuick"><svg width="5.25rem" height="5.25rem" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ay" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="ad" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="aw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="ah" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="50" cy="92" rx="32" ry="5.76" fill="#000" opacity=".16"></ellipse><rect x="42" y="4" width="16" height="16" rx="5" fill="url(#ad)"></rect><circle cx="50" cy="55" r="36" fill="#a96a00"></circle><circle cx="50" cy="51" r="36" fill="url(#ay)"></circle><circle cx="50" cy="51" r="26" fill="url(#aw)"></circle><path d="M50 51V31M50 51l14 9" stroke="#3a2506" stroke-width="6" stroke-linecap="round"></path></svg>Quick 5</button><button id="goMock"><svg width="5.25rem" height="5.25rem" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="by" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="bd" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="bw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="bh" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="50" cy="93" rx="32" ry="5.76" fill="#000" opacity=".16"></ellipse><rect x="21" y="17" width="62" height="74" rx="10" fill="#a96a00"></rect><rect x="18" y="12" width="62" height="74" rx="10" fill="url(#by)"></rect><rect x="26" y="22" width="46" height="56" rx="5" fill="url(#bw)"></rect><rect x="35" y="5" width="28" height="16" rx="6" fill="url(#bd)"></rect><path d="M35 51l10 10 18-21" stroke="#e89a00" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Mock exam</button><button id="goTwins"><svg width="5.25rem" height="5.25rem" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cy" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="cd" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="cw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="ch" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="50" cy="92" rx="40" ry="7.2" fill="#000" opacity=".16"></ellipse><polygon points="4.0,52.0 19.0,35.8 49.0,35.8 64.0,52.0 49.0,68.2 19.0,68.2" fill="#a96a00"></polygon><polygon points="4.0,51.0 19.0,34.8 49.0,34.8 64.0,51.0 49.0,67.2 19.0,67.2" fill="#a96a00"></polygon><polygon points="4.0,50.0 19.0,33.8 49.0,33.8 64.0,50.0 49.0,66.2 19.0,66.2" fill="#a96a00"></polygon><polygon points="4.0,49.0 19.0,32.8 49.0,32.8 64.0,49.0 49.0,65.2 19.0,65.2" fill="#a96a00"></polygon><polygon points="4.0,48.0 19.0,31.8 49.0,31.8 64.0,48.0 49.0,64.2 19.0,64.2" fill="#a96a00"></polygon><polygon points="4.0,47.0 19.0,30.8 49.0,30.8 64.0,47.0 49.0,63.2 19.0,63.2" fill="#a96a00"></polygon><polygon points="4.0,46.0 19.0,29.8 49.0,29.8 64.0,46.0 49.0,62.2 19.0,62.2" fill="#a96a00"></polygon><polygon points="4.0,45.0 19.0,28.8 49.0,28.8 64.0,45.0 49.0,61.2 19.0,61.2" fill="#a96a00"></polygon><polygon points="4.0,44.0 19.0,27.8 49.0,27.8 64.0,44.0 49.0,60.2 19.0,60.2" fill="#a96a00"></polygon><polygon points="4.0,43.0 19.0,26.8 49.0,26.8 64.0,43.0 49.0,59.2 19.0,59.2" fill="#a96a00"></polygon><polygon points="4.0,42.0 19.0,25.8 49.0,25.8 64.0,42.0 49.0,58.2 19.0,58.2" fill="#a96a00"></polygon><polygon points="4.0,41.0 19.0,24.8 49.0,24.8 64.0,41.0 49.0,57.2 19.0,57.2" fill="#a96a00"></polygon><polygon points="4.0,40.0 19.0,23.8 49.0,23.8 64.0,40.0 49.0,56.2 19.0,56.2" fill="url(#cy)"></polygon><polygon points="13.6,40.0 23.8,29.0 44.2,29.0 54.4,40.0 44.2,51.0 23.8,51.0" fill="url(#ch)"></polygon><path d="M22.0 34.6q6.0 -4.2 13.5 -3.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path><polygon points="34.0,74.0 49.0,57.8 79.0,57.8 94.0,74.0 79.0,90.2 49.0,90.2" fill="#a96a00"></polygon><polygon points="34.0,73.0 49.0,56.8 79.0,56.8 94.0,73.0 79.0,89.2 49.0,89.2" fill="#a96a00"></polygon><polygon points="34.0,72.0 49.0,55.8 79.0,55.8 94.0,72.0 79.0,88.2 49.0,88.2" fill="#a96a00"></polygon><polygon points="34.0,71.0 49.0,54.8 79.0,54.8 94.0,71.0 79.0,87.2 49.0,87.2" fill="#a96a00"></polygon><polygon points="34.0,70.0 49.0,53.8 79.0,53.8 94.0,70.0 79.0,86.2 49.0,86.2" fill="#a96a00"></polygon><polygon points="34.0,69.0 49.0,52.8 79.0,52.8 94.0,69.0 79.0,85.2 49.0,85.2" fill="#a96a00"></polygon><polygon points="34.0,68.0 49.0,51.8 79.0,51.8 94.0,68.0 79.0,84.2 49.0,84.2" fill="#a96a00"></polygon><polygon points="34.0,67.0 49.0,50.8 79.0,50.8 94.0,67.0 79.0,83.2 49.0,83.2" fill="#a96a00"></polygon><polygon points="34.0,66.0 49.0,49.8 79.0,49.8 94.0,66.0 79.0,82.2 49.0,82.2" fill="#a96a00"></polygon><polygon points="34.0,65.0 49.0,48.8 79.0,48.8 94.0,65.0 79.0,81.2 49.0,81.2" fill="#a96a00"></polygon><polygon points="34.0,64.0 49.0,47.8 79.0,47.8 94.0,64.0 79.0,80.2 49.0,80.2" fill="#a96a00"></polygon><polygon points="34.0,63.0 49.0,46.8 79.0,46.8 94.0,63.0 79.0,79.2 49.0,79.2" fill="#a96a00"></polygon><polygon points="34.0,62.0 49.0,45.8 79.0,45.8 94.0,62.0 79.0,78.2 49.0,78.2" fill="url(#cy)"></polygon><polygon points="43.6,62.0 53.8,51.0 74.2,51.0 84.4,62.0 74.2,73.0 53.8,73.0" fill="url(#cd)"></polygon><path d="M52.0 56.6q6.0 -4.2 13.5 -3.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path></svg>Twins</button></div>
 <h2 style="margin:1.375rem 0 0.625rem">Fix your weak spots</h2>
 <div class="stack">
@@ -531,19 +695,18 @@ s._a=A;s._stop=()=>{held=stop=true;A.forEach(a=>a.pause())};
 </section>
 
 <section class="view" id="v-rules">
-<header class="drip"><svg viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="dk d2" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="dk d3" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><div class="brand"><img src="images/icons/icon-192.png" alt="" width="36" height="36">BuzzRef by B-Robo</div><h1>Rules</h1><p>Manual TU14</p></header>
-<input id="search" type="search" aria-label="Search rules" placeholder="Search: pin, NECTAR, G420" autocomplete="off">
+<header class="sky"><h1>Rules</h1><p>Manual TU14</p><input id="search" type="search" aria-label="Search rules" placeholder="Search: pin, NECTAR, G420" autocomplete="off"><i class="w1"></i><i class="w2"></i></header>
 <svg id="combs" role="group" aria-label="Rule sections, filled by progress"></svg>
 <div id="found" class="list"></div>
 </section>
 
 <section class="view" id="v-sec"><button class="back" data-go="rules"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Rules</button><div id="secBox"></div></section>
 <section class="view" id="v-rule"><button class="back" id="rpBack"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button><div id="rpBox"></div></section>
-<section class="view" id="v-weak"><button class="back" data-go="practice"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Practice</button><h1>Weak spots</h1><p style="margin:2px 0 0.875rem">The rules you miss most, worst first.</p><div id="weakList" class="list"></div></section>
+<section class="view" id="v-weak"><button class="back" data-go="practice"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Practice</button><header class="sky"><h1>Weak spots</h1><p>The rules you miss most, worst first.</p><i class="w1"></i><i class="w2"></i></header><div class="label"><div id="weakList" class="list"></div></div></section>
 
 <section class="view" id="v-prefs">
 <button class="back" id="prBack"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
-<h1 style="margin-top:0.875rem">Settings</h1>
+<header class="sky"><h1>Settings</h1><i class="w1"></i><i class="w2"></i></header>
 <button class="save" id="expBtn"><span><b>Save your hive</b><span id="expLbl">Export backup</span></span><span id="saveBee" style="margin-left:auto"></span><svg width="7.5rem" height="7.1875rem" viewBox="0 0 145 140" aria-hidden="true"><defs><radialGradient id="jy" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0a8"></stop><stop offset=".55" stop-color="#ffc627"></stop><stop offset="1" stop-color="#c77f00"></stop></radialGradient><radialGradient id="jd" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#7a5a2c"></stop><stop offset=".55" stop-color="#3a2506"></stop><stop offset="1" stop-color="#170d00"></stop></radialGradient><radialGradient id="jw" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef6ff"></stop><stop offset="1" stop-color="#b9cfe4"></stop></radialGradient><radialGradient id="jh" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#ffd36b"></stop><stop offset=".55" stop-color="#e89a00"></stop><stop offset="1" stop-color="#9a5b00"></stop></radialGradient></defs><ellipse cx="65" cy="122" rx="46" ry="8.28" fill="#000" opacity=".16"></ellipse><rect x="20" y="30" width="90" height="90" rx="30" fill="url(#jh)"></rect><rect x="32" y="14" width="66" height="24" rx="9" fill="url(#jd)"></rect><rect x="34" y="62" width="62" height="34" rx="12" fill="url(#jw)"></rect><path d="M32 56q2-14 14-16" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"></path><polygon points="52.0,83.0 58.5,76.0 71.5,76.0 78.0,83.0 71.5,90.0 58.5,90.0" fill="#a96a00"></polygon><polygon points="52.0,82.0 58.5,75.0 71.5,75.0 78.0,82.0 71.5,89.0 58.5,89.0" fill="#a96a00"></polygon><polygon points="52.0,81.0 58.5,74.0 71.5,74.0 78.0,81.0 71.5,88.0 58.5,88.0" fill="#a96a00"></polygon><polygon points="52.0,80.0 58.5,73.0 71.5,73.0 78.0,80.0 71.5,87.0 58.5,87.0" fill="#a96a00"></polygon><polygon points="52.0,79.0 58.5,72.0 71.5,72.0 78.0,79.0 71.5,86.0 58.5,86.0" fill="url(#jy)"></polygon><polygon points="56.2,79.0 60.6,74.2 69.4,74.2 73.8,79.0 69.4,83.8 60.6,83.8" fill="url(#jh)"></polygon><path d="M59.8 76.7q2.6 -1.8 5.9 -1.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path><g transform="translate(116 34) scale(0.55)"><ellipse cx="-12" cy="-30" rx="15" ry="22" transform="rotate(-30 -12 -30)" fill="url(#jw)"></ellipse><ellipse cx="14" cy="-32" rx="15" ry="22" transform="rotate(20 14 -32)" fill="url(#jw)"></ellipse><ellipse rx="36" ry="28" fill="url(#jy)"></ellipse><path d="M-12-26Q-22 0-12 26L0 28Q-10 0 0-28zM14-26Q4 0 14 26L24 21Q16 0 24-21z" fill="url(#jd)"></path><circle cx="-24" cy="-4" r="6" fill="url(#jd)"></circle><circle cx="-26" cy="-6" r="2" fill="#fff"></circle></g></svg></button>
 <p class="small" id="bakMsg" style="margin-top:0.375rem" role="status"></p>
 <section class="set"><h2>What to practice</h2><div class="seg" id="scope" role="group" aria-label="Which rules to practice"><button data-g="0"><b>G + T</b>Game and tournament</button><button data-g="1"><b>G only</b>Game rules</button></div></section>
@@ -721,7 +884,7 @@ const mood=k=>{const m=pick(MOODS[k].filter(x=>x!==lastMood[k]));lastMood[k]=m;r
 function wave(cx,y,w,k,seed,top){let h=[...String(seed)].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),0x01000193)>>>0,0x811c9dc5);h=Math.imul(h^h>>>15,0x2c1b3c6d)>>>0;h=(h^h>>>13)>>>0;const n=i=>(h>>>i*10&1023)/1023,L=w*(.68+.62*n(0)),A=(3+3.6*n(1))*Math.sqrt(k);y=Math.max(y,top+A+2*k).toFixed(1);/* not full yet: always a bit of white at the top */const x0=cx-w-2*L*(1+n(2));let x=x0,d=`M${x.toFixed(1)} ${y}q${(L/2).toFixed(1)} ${(-A).toFixed(1)} ${L.toFixed(1)} 0`;for(x+=L;x<cx+w+2*L;x+=L)d+=`t${L.toFixed(1)} 0`;return d+`v${(4*24*k).toFixed(1)}H${x0.toFixed(1)}z`}
 function cell(cx,cy,r,f,id,full,seed){const w=r*.8667,p=[[0,-r],[w,-r/2],[w,r/2],[0,r],[-w,r/2],[-w,-r/2]].map(([x,y])=>(cx+x).toFixed(1)+","+(cy+y).toFixed(1)).join(" "),y=(cy-r+(1-f)*2*r).toFixed(1),k=r/24;
 return `<clipPath id="${id}"><polygon points="${p}"/></clipPath><polygon points="${p}" fill="#fff"/>`+(f>0?`<g clip-path="url(#${id})"><path class="hn" style="transform-origin:${cx}px ${cy}px" d="${wave(cx,full?cy-r-9*k:+y,w,k,seed,full?-1e4:cy-r)}" fill="${full?"#e89a00":"#ffc627"}"/></g>`:"")
-+(full?`<path class="sh" d="M${(cx-9.6*k).toFixed(1)} ${(cy-8.4*k).toFixed(1)}q${(7.2*k).toFixed(1)} ${(-7.2*k).toFixed(1)} ${(14.4*k).toFixed(1)} ${(-4.8*k).toFixed(1)}" stroke="#fff3c4" stroke-width="3" fill="none" stroke-linecap="round"/>`:"")+`<polygon points="${p}" fill="none" stroke="#8a5a00" stroke-width="2.5"/>`}
++(full?`<path class="sh" d="M${(cx-9.6*k).toFixed(1)} ${(cy-8.4*k).toFixed(1)}q${(7.2*k).toFixed(1)} ${(-7.2*k).toFixed(1)} ${(14.4*k).toFixed(1)} ${(-4.8*k).toFixed(1)}" stroke="#fff3c4" stroke-width="3" fill="none" stroke-linecap="round"/>`:"")+`<polygon points="${p}" fill="none" stroke="#2a1a06" stroke-width="${r>40?3.5:2.8}"/>`}
 const level=id=>{const r=S.rules[id];if(!r||!r.seen)return 0;return r.dr?(stale(r)?.9:1):Math.min(.95,honey(r)/100)};
 const fillTxt=id=>{const f=level(id);return f===1?"full":f?Math.round(f*100)+" percent filled":"empty"};
 const steps=v=>v.split("; ").map(s=>{const m=s.match(/^((?:(?:VERBAL WARNING|MAJOR FOUL|MINOR FOUL|YELLOW|RED|CARD|DISABLED|DISQUALIFIED|MATCH won't start|removed|and|or)(?: |$))+)(.*)$/);return `<span class="st">${m?`<b>${esc(m[1].trim())}</b> ${esc(m[2])}`:esc(s)}</span>`}).join("");
@@ -743,10 +906,10 @@ const spot={};let lastH=null,lastRule="";if("scrollRestoration" in history)histo
 function land(v,back){const V=$("v-"+v),row=back&&lastRule&&[...V.querySelectorAll("button[data-id]")].find(b=>b.dataset.id===lastRule),e=row||(v==="play"?V.querySelector(".sit"):v==="results"?V.querySelector(".verdict"):[...V.querySelectorAll("h1")].find(h=>h.offsetParent));if(!e)return;if(e!==row)e.tabIndex=-1;e.focus({preventScroll:true})}
 function show(v){const el=$("v-"+v),was=curView,dir=curView&&curView!==v?(POS[v]>=POS[curView]?"fwd":"back2"):"";
 views.forEach(x=>{const e=$("v-"+x);e.classList.toggle("on",x===v);e.classList.remove("fwd","back2")});
-if(dir){void el.offsetWidth;el.classList.add(dir)}curView=v;
+if(dir){void el.offsetWidth;el.classList.add(dir)}curView=v;document.body.dataset.v=v;
 document.body.classList.toggle("focus",v==="play"||v==="results"||(v==="rule"&&!!sess));
 document.querySelectorAll("#tabs button").forEach(b=>b.dataset.go===(v==="prefs"&&big()?"prefs":TAB[v])?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-const tc=v==="rules"&&!big()?"#e89a00":"#fff8e6";document.body.dataset.tc=tc;if(!$("splash"))document.querySelector("meta[name=theme-color]").content=tc;const h=location.hash.slice(1),back=was==="rule"&&v==="play"||dir==="back2",moved=lastH!==null&&lastH!==h;if(was!==v||moved)scrollTo(0,back&&spot[h]||0);if(moved)land(v,back);lastH=h;if(v==="rule")lastRule=h.slice(5).toUpperCase()}
+const tc="#2a1a06";document.body.dataset.tc=tc;if(!$("splash"))document.querySelector("meta[name=theme-color]").content=tc;const h=location.hash.slice(1),back=was==="rule"&&v==="play"||dir==="back2",moved=lastH!==null&&lastH!==h;if(was!==v||moved)scrollTo(0,back&&spot[h]||0);if(moved)land(v,back);lastH=h;if(v==="rule")lastRule=h.slice(5).toUpperCase()}
 function route(){const h=location.hash.slice(1);if(lastH!==null&&lastH!==h){spot[lastH]=scrollY;document.querySelectorAll("dialog[open]").forEach(d=>d.close())}
 if(sess&&h!=="play"&&!(returnTo==="play"&&(h==="prefs"||h.startsWith("rule-")))){clearTimers();sess=null}
 if(h==="play"&&sess){show("play");return}
@@ -766,15 +929,10 @@ const openRule=id=>{returnTo=location.hash.slice(1)||"home";go("rule-"+id.toLowe
 
 /* ---------- home ---------- */
 let hiveSeen=null,lvSeen={};
-function hiveRoom(){const v=$("v-home"),h=$("hive"),u=rem();h.style.width="0";h.style.height="0";
-if(wide()){const t=v.querySelector(".t"),b=$("hiveTxt").getBoundingClientRect(),cs=getComputedStyle(v);return[b.width,innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(t.offsetHeight?t.offsetHeight+10*u:0)-b.height-14*u]}
-v.style.minHeight="0";const used=v.offsetHeight;v.style.minHeight="";const w=v.clientWidth-parseFloat(getComputedStyle(v).paddingLeft)*2;return[w,Math.max(innerHeight-used-6*u,w*.42)]}
-function drawHive(){const RR=AR(),n=RR.length,prev=hiveSeen,now={};let upN=0;const [W,H]=hiveRoom();let cols=8,k=0,best=0;
-for(let c=5;c<=20;c++){const last=n%c||c,q=Math.min(W/(c*46+25),H/(Math.ceil(n/c)*40+12)),fit=q*(last<c*.34?.92:1);if(fit>best*1.01){best=fit;k=q;cols=c}}
-const rows=Math.ceil(n/cols),vw=cols*46+25,vh=rows*40+12;k=Math.min(k,2.6*rem());
-$("hive").style.width=vw*k+"px";$("hive").style.height=vh*k+"px";$("hive").setAttribute("viewBox",`0 0 ${vw} ${vh}`);
-$("hive").innerHTML=RR.map((ru,i)=>{const row=i/cols|0,cx=24+(i%cols)*46+(row%2?23:0),cy=26+row*40,s=status(ru.id),full=s==="drilled"||s==="ready",lv=level(ru.id),d=prev&&ru.id in lvSeen?lv-lvSeen[ru.id]:0,up=Math.abs(d)>.004;now[ru.id]=s;lvSeen[ru.id]=lv;
-return `<g data-id="${ru.id}" role="img" aria-label="${ru.id}, ${fillTxt(ru.id)}" class="${prev&&full&&prev[ru.id]!=="drilled"&&prev[ru.id]!=="ready"?"pulse":""}${up?" up":""}"${up?` style="--d:${(d*48).toFixed(1)}px;--n:${upN++}"`:""}><title>${ru.id}: ${esc(ru.h)}</title>${cell(cx,cy,24,level(ru.id),"h"+i,full,ru.id)}${s==="ready"?`<path d="M${cx+3} ${cy-9}l-9 11h6l-3 9 9-11h-6z" fill="#2a1a06" class="sh"/>`:""}<text class="no" x="${cx}" y="${cy+4.5}" text-anchor="middle">${ru.id}</text></g>`}).join("");hiveSeen=now}
+/* the hive, one group of cells per section of the manual */
+function drawHive(){const prev=hiveSeen,now={};let upN=0;
+$("hive").innerHTML=GROUPS.map(([k,t])=>{const rr=inG(k);return rr.length?`<div class="hg"><h3>${k} <span>${t}</span></h3><div class="hc" style="--k:${rr.length}">${rr.map(ru=>{const s=status(ru.id),full=s==="drilled"||s==="ready",lv=level(ru.id),d=prev&&ru.id in lvSeen?lv-lvSeen[ru.id]:0,up=Math.abs(d)>.004;now[ru.id]=s;lvSeen[ru.id]=lv;
+return `<svg viewBox="0 0 45 51"><g data-id="${ru.id}" role="img" aria-label="${ru.id}, ${fillTxt(ru.id)}" class="${prev&&full&&prev[ru.id]!=="drilled"&&prev[ru.id]!=="ready"?"pulse":""}${up?" up":""}"${up?` style="--d:${(d*48).toFixed(1)}px;--n:${upN++}"`:""}><title>${ru.id}: ${esc(ru.h)}</title>${cell(22.5,25.5,24,lv,"h"+ru.id,full,ru.id)}${s==="ready"?`<path d="M25.5 16.500l-9 11h6l-3 9 9-11h-6z" fill="#2a1a06" class="sh"/>`:""}<text class="no" x="22.5" y="30" text-anchor="middle">${ru.id}</text></g></svg>`}).join("")}</div></div>`:""}).join("");hiveSeen=now}
 let hiveMsg="";
 /* redraw Home when the day, the part of the day or today's result changes while the app stays open */
 let homeKey="",weekDone=null;const homeState=()=>today()+[12,18].filter(h=>new Date().getHours()>=h).length+doneToday();
@@ -810,24 +968,32 @@ const due=AR().filter(r=>S.rules[r.id]?.seen&&S.rules[r.id].due<=now).length,ful
 freeze();const done=doneToday(),on=alive(),hr=new Date().getHours();
 if(S.meta.smash&&!document.documentElement.classList.contains("opening")){smashing=S.meta.smash;S.meta.smash=0;touch("meta");setTimeout(()=>{smashing=0;if(curView==="home")drawHome()},3200)}
 $("homeBee").innerHTML=smashing?`<svg class="smash" width="8.5rem" height="8.5rem" viewBox="0 0 100 100" role="img" aria-label="A honey jar breaks"><g class="jb"><path d="M4 88C1 80 10 78 18 78H80C92 77 99 82 97 89 95 97 82 95 70 96 52 98 40 95 26 97 12 98 6 95 4 88Z" fill="#e89a00" stroke="#2a1a06" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 50L27 62 36 44 47 64 57 55 66 68 79 54V76Q79 88 67 88H29Q17 88 17 76Z" fill="#e3f1f2" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.500 76Q34 71 48 76T76.500 76Q76.500 85.500 67 85.500H29Q19.500 85.500 19.500 76Z" fill="#e89a00"/><path d="M17 50L27 62 36 44 47 64 57 55 66 68 79 54V76Q79 88 67 88H29Q17 88 17 76Z" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 68v5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 84C40 82 58 82 64 84L68 92H30Z" fill="#e89a00"/><path d="M38 90h16" fill="none" stroke="#ffc627" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jy" style="--x:-34%;--y:-18%;--r:-136deg"><path d="M0-9l8 15-15 2z" transform="translate(24 40) rotate(-30) scale(1)" fill="#e3f1f2" stroke="#2a1a06" stroke-width="4" stroke-linejoin="round"/></g><g class="jy" style="--x:-12%;--y:-32%;--r:-48deg"><path d="M0-9l8 15-15 2z" transform="translate(42 30) rotate(10) scale(1.1)" fill="#e3f1f2" stroke="#2a1a06" stroke-width="4" stroke-linejoin="round"/></g><g class="jy" style="--x:36%;--y:-21%;--r:144deg"><path d="M0-9l8 15-15 2z" transform="translate(74 38) rotate(60) scale(1)" fill="#e3f1f2" stroke="#2a1a06" stroke-width="4" stroke-linejoin="round"/></g><g class="jy" style="--x:-46%;--y:-3%;--r:-184deg"><path d="M0-9Q-7 0-7 4a7 7 0 0 0 14 0Q7 0 0-9Z" transform="translate(30 52) rotate(-50) scale(0.9)" fill="#e89a00" stroke="#2a1a06" stroke-width="4"/></g><g class="jy" style="--x:10%;--y:-27%;--r:40deg"><path d="M0-9Q-7 0-7 4a7 7 0 0 0 14 0Q7 0 0-9Z" transform="translate(56 36) rotate(10) scale(1)" fill="#e89a00" stroke="#2a1a06" stroke-width="4"/></g><g class="jy" style="--x:44%;--y:-6%;--r:176deg"><path d="M0-9Q-7 0-7 4a7 7 0 0 0 14 0Q7 0 0-9Z" transform="translate(80 54) rotate(60) scale(0.9)" fill="#e89a00" stroke="#2a1a06" stroke-width="4"/></g><g class="jy" style="--x:22%;--y:-41%;--r:88deg"><rect x="25" y="10" width="50" height="17" rx="5" fill="#2a1a06"/></g><g class="jf"><path d="M29 28C22 34 19 40 19 48V76Q19 90 33 90H67Q81 90 81 76V48C81 40 78 34 71 28Z" fill="#e3f1f2" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.500 46Q35 39 50 45T78.500 44V76Q78.500 87.500 67 87.500H33Q21.500 87.500 21.500 76Z" fill="#e89a00"/><path d="M21.500 46Q35 39 50 45T78.500 44V52Q64 47 50 53T21.500 54Z" fill="#ffc627"/><path d="M29 28C22 34 19 40 19 48V76Q19 90 33 90H67Q81 90 81 76V48C81 40 78 34 71 28Z" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="10" width="50" height="17" rx="5" fill="#2a1a06"/><path d="M30 60v14" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="jc"><path d="M66 30l-9 13 10 9-15 9 7 10-11 18" fill="none" stroke="#2a1a06" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 43l-15 3M52 61l-17-4" fill="none" stroke="#2a1a06" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>`:bee(done?(PARTY.includes(S.meta.streak)||full===AR().length?"party":["cheer","honey","star"][new Date().getDate()%3]):!full&&!c.learning?"hello":hr>=18?"mad":!on?"sleepy":hr>=12?"worried":"hello",136);
-homeKey=homeState();$("streak").textContent=smashing?`${smashing>1?smashing+" jars":"A jar"} saved your streak!`:on?`${S.meta.streak} day streak`:"Start a streak today";$("streak").classList.toggle("msg",!!smashing);drawJars(on);drawWeek(done);
+homeKey=homeState();$("streak").innerHTML=smashing?`${smashing>1?smashing+" jars":"A jar"} saved your streak!`:on?`<b>${S.meta.streak}</b> <span>day \nstreak</span>`:"Start a streak today";$("streak").classList.toggle("txt",smashing||!on);$("streak").classList.toggle("msg",!!smashing);drawJars(on);drawWeek(done);
 hiveMsg=$("hiveTxt").textContent=full||c.learning?`${full} ${full===1?"cell":"cells"} full`+(c.ready?` (${c.ready} match-ready)`:"")+`, ${c.learning} filling`:"Answer questions to fill your hive";
 $("drillTxt").textContent=done?"Keep going":"Today’s drill";$("dueTxt").textContent=done?due?`Today is done, ${due} more due`:"Today is done, all caught up":due?`${due} due`:c.new&&newRulesLeft()?`${Math.min(newRulesLeft(),c.new)} new rules`:"All caught up, keep it fresh";
+jarLevel(full,AR().length);
+/* what the bee says */
+$("say").hidden=!!smashing;$("say").textContent=done?full===AR().length?"The jar is full!":PARTY.includes(S.meta.streak)?`${S.meta.streak} days in a row!`:"Done for today. Sweet!":!full&&!c.learning?"Hi! Let’s fill this jar.":hr>=18?on?"It’s late! Save your streak.":"There’s still time today.":!on?"Wake me up with a drill.":hr>=12?"Not done yet?":due?`Morning! ${due} ${due===1?"rule is":"rules are"} waiting.`:"Morning! Ready?";
 drawHive()}
+/* how high the honey stands: rises from the bottom after the opening animation, and from the old level after a quiz */
+let jarP=null;
+function jarLevel(full,n){const V=$("v-home"),p=full/n,hi=p>=.6,set=x=>V.style.setProperty("--p",x),hs=$("hs"),box=$(hi?"hAct":"hSky"),wait=document.documentElement.classList.contains("opening");
+$("cnt").innerHTML=`<b>${full}</b> of ${n} rules learned`;V.classList.toggle("high",hi);if(hs.parentNode!==box)box.prepend(hs);
+const from=wait?0:jarP,low=hi?.6:0;if(from!==null&&from!==p){$("hSky").style.transition="none";set(Math.max(low,Math.min(from,hi?1:.6)));void $("hSky").offsetHeight;$("hSky").style.transition=""}
+if(!wait)set(p);jarP=wait?0:p}
 const cellMsg=id=>`${id}: ${RM[id].h}`;
 /* mouse: hover shows the number, click opens. touch: first tap shows it, second tap opens */
 $("hive").addEventListener("click",e=>{const g=e.target.closest("g[data-id]");if(!g)return;const id=g.dataset.id;
 if(e.pointerType==="mouse"||g.classList.contains("sel")){openRule(id);return}
-$("hive").querySelector(".sel")?.classList.remove("sel");$("hive").append(g);void g.getBoundingClientRect();g.classList.add("sel");slosh(g);$("hiveTxt").textContent=cellMsg(id)+". Tap again to open."});
+$("hive").querySelector(".sel")?.classList.remove("sel");g.classList.add("sel");slosh(g);$("hiveTxt").textContent=cellMsg(id)+". Tap again to open."});
 document.addEventListener("click",e=>{if(!e.target.closest("#hive")){const o=$("hive").querySelector(".sel");if(o){o.classList.remove("sel");$("hiveTxt").textContent=hiveMsg}}});
 const slosh=g=>{if(g.classList.contains("up"))return;g.classList.remove("slosh");void g.getBoundingClientRect();g.classList.add("slosh")};
 $("hive").addEventListener("mouseover",e=>{const g=e.target.closest("g[data-id]");if(g&&!g.contains(e.relatedTarget)&&matchMedia("(hover:hover)").matches)slosh(g);if(g&&matchMedia("(hover:hover)").matches){const id=g.dataset.id;$("hiveTxt").textContent=`${cellMsg(id)} (${stLabel[status(id)].toLowerCase()})`}});
 $("hive").addEventListener("animationend",e=>{const g=e.target.closest("g[data-id]");if(g&&e.target.classList.contains("hn"))g.classList.remove("up","slosh")});
 $("hive").addEventListener("mouseleave",()=>{if(!$("hive").querySelector(".sel"))$("hiveTxt").textContent=hiveMsg});
 let shape=wide()+"|"+big();
-const refit=()=>{const k=wide()+"|"+big();if(k!==shape){shape=k;if(["rules","home","prefs"].includes(curView)){route();return}}if(curView==="home")drawHive()};
+const refit=()=>{const k=wide()+"|"+big();if(k!==shape){shape=k;if(["rules","home","prefs"].includes(curView)){route();return}}};
 addEventListener("resize",refit);[wideMQ,bigMQ].forEach(m=>m.addEventListener("change",refit));
-document.fonts?.ready.then(()=>{if(curView==="home")drawHive()});
 let prefsFrom="home";$("prBack").addEventListener("click",()=>go(prefsFrom));
 $("goPrefs").addEventListener("click",()=>go("prefs"));
 $("moreQuick").addEventListener("click",()=>start("quick"));
@@ -852,7 +1018,7 @@ const GROUPS=[["G1","Safety"],["G2","Conduct"],["G3","Pre-MATCH"],["G4","Match p
 const inG=k=>AR().filter(r=>r.s.startsWith(k));
 const row=r=>`<button class="ri" data-id="${r.id}">${mini(r.id)}<b>${r.id}</b> <span>${esc(r.h)}<i class="vh">, ${fillTxt(r.id)}</i></span></button>`;
 function drawRules(){const q=$("search").value.trim().toLowerCase(),gs=GROUPS.filter(g=>inG(g[0]).length);
-$("combs").toggleAttribute("hidden",!!q);$("found").hidden=!q&&!big();
+$("combs").toggleAttribute("hidden",!!q);$("found").hidden=!q&&!big();$("found").classList.add("label");
 if(q){const f=AR().filter(r=>(r.id+" "+r.h+" "+r.m).toLowerCase().includes(q));$("found").innerHTML=f.length?f.map(row).join(""):`<div class="verdict">${bee("search",110)}<p class="big">No rule matches that</p><p>Try a number like G420 or a word like pin.</p></div>`;return}
 const n=gs.length,W5=wide(),T4=!W5&&big(),rowsN=T4&&n>4?1+Math.ceil((n-4)/3):1;$("combs").setAttribute("viewBox",W5?`0 0 ${n>5?878:578} ${n>5?274:134}`:T4?`0 0 578 ${rowsN*140-6}`:`0 0 358 ${Math.ceil(n/2)*140-4}`);$("combs").style.maxWidth=W5?(n<6?"62%":"94%"):"";
 $("combs").innerHTML=gs.map(([k,t],i)=>{const cx=T4?(i<4?64+i*150:139+(i-4)%3*150):W5?64+(i<4?i:i-4)*150:n%2&&i===n-1?179:i%2?263:95,cy=T4?66+(i<4?0:1+((i-4)/3|0))*140:W5?66+(i>3?140:0):66+(i>>1)*140,rr=inG(k),f=rr.reduce((a,r)=>a+level(r.id),0)/rr.length;
@@ -863,8 +1029,8 @@ const openSec=e=>{const g=e.target.closest("g[data-k]");if(g)go("sec-"+g.dataset
 $("combs").addEventListener("click",openSec);$("combs").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSec(e)}});
 $("found").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openRule(b.dataset.id)});
 function drawSec(k){const ss=SEC.filter(s=>s.k.startsWith(k)),g=GROUPS.find(x=>x[0]===k),rr=R.filter(r=>r.s.startsWith(k)),full=rr.filter(r=>level(r.id)===1).length;
-$("secBox").innerHTML=`<h1>${k} ${esc(g[1])}</h1><p style="margin:2px 0 0.875rem">${full} of ${rr.length} cells full</p>${rr.some(r=>on(r.id))?`<button class="rowbtn dark" id="secGo"><span class="hx">${ICO.hex}</span><span><b>Practice this section</b><small>${Math.min(16,rr.length*2)} questions</small></span></button>`:`<p class="small soft">You’re practicing G rules only. You can change that in Settings.</p>`}`
-+ss.map(s=>`<h2 class="sub" style="margin-top:1.25rem">${ss.length>1?esc(s.t):"Rules"}</h2><div class="list">${rr.filter(r=>r.s===s.k).map(row).join("")}</div>`).join("");
+$("secBox").innerHTML=`<header class="sky"><h1>${k} ${esc(g[1])}</h1><p>${full} of ${rr.length} cells full</p><i class="w1"></i><i class="w2"></i></header>${rr.some(r=>on(r.id))?`<button class="rowbtn dark" id="secGo"><span><b>Practice this section</b><small>${Math.min(16,rr.length*2)} questions</small></span><i class="pl"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#2a1a06" stroke="#2a1a06" stroke-width="3" stroke-linejoin="round"/></svg></i></button>`:`<p class="small soft">You’re practicing G rules only. You can change that in Settings.</p>`}`
++`<div class="label">`+ss.map(s=>`<h2 class="sub" style="margin-top:1.25rem">${ss.length>1?esc(s.t):"Rules"}</h2><div class="list">${rr.filter(r=>r.s===s.k).map(row).join("")}</div>`).join("")+`</div>`;
 if($("secGo"))$("secGo").onclick=()=>start("section",{sec:k})}
 $("secBox").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openRule(b.dataset.id)});
 const stLabel={new:"Not started",learning:"Filling",drilled:"Full",ready:"Full and match-ready"};
@@ -872,8 +1038,7 @@ function drawRule(id){const r=RM[id],st=S.rules[id],nq=qsFor(id).length,k=r.s.sl
 if(!returnTo||returnTo.startsWith("rule-")||(returnTo==="play"&&!sess))returnTo="sec-"+k.toLowerCase();
 const nm=returnTo==="play"&&sess?"Back to question":returnTo==="home"?"Home":returnTo==="weak"?"Weak spots":returnTo.startsWith("sec-")?returnTo.slice(4).toUpperCase()+" "+GROUPS.find(g=>g[0]===returnTo.slice(4).toUpperCase())[1]:"Rules";
 $("rpBack").lastElementChild.textContent=nm;
-$("rpBox").innerHTML=`<div class="rhead"><svg width="4.25rem" height="4.875rem" viewBox="0 0 45 51" aria-hidden="true">${cell(22.5,25.5,24,f,"rp",f===1,id)}</svg><div><h1>${id}</h1><p>${esc(r.h)}</p></div></div>
-<p class="meta">${st&&stale(st)?"Full, but due for a check":stLabel[status(id)]}.${status(id)==="learning"&&!st.dr?` Typed right on ${Math.min(3,st.days.length)} of 3 days.`:""} Manual page ${r.p}.${st?.wrong?` Missed ${st.wrong} ${st.wrong===1?"time":"times"}.`:""}</p>
+$("rpBox").innerHTML=`<header class="sky"><div class="rhead"><svg width="4.25rem" height="4.875rem" viewBox="0 0 45 51" aria-hidden="true">${cell(22.5,25.5,24,f,"rp",f===1,id)}</svg><div><h1>${id}</h1><p>${esc(r.h)}</p></div></div><p class="meta">${st&&stale(st)?"Full, but due for a check":stLabel[status(id)]}.${status(id)==="learning"&&!st.dr?` Typed right on ${Math.min(3,st.days.length)} of 3 days.`:""} Manual page ${r.p}.${st?.wrong?` Missed ${st.wrong} ${st.wrong===1?"time":"times"}.`:""}</p><i class="w1"></i><i class="w2"></i></header>
 <div class="card"><h2>What it means</h2><p>${esc(r.m)}</p>${r.v?`<h3 class="vh3">Violation</h3><p class="steps">${steps(r.v)}</p>`:""}<p class="small soft">Summary in plain words. The manual’s text is the authority.</p></div>
 <div class="card man"><h2>In the manual</h2><div id="cropWrap"><p class="small soft">Loading…</p></div><p class="small"><a href="${MANUAL}" target="_blank" rel="noopener">Open the manual PDF</a> and go to page ${r.p}</p></div>
 ${nq&&!sess?on(id)?`<button class="main" id="rpGo" style="margin-top:1rem">Practice ${id}</button>`:`<p class="small soft" style="margin-top:1rem">You’re practicing G rules only. You can change that in Settings.</p>`:""}`;
@@ -1018,7 +1183,7 @@ $("nextBtn").focus({preventScroll:true});reveal(document.querySelector("#fbArea 
 /* scroll just enough to show el above the sticky button, without hiding its top */
 const twoPane=()=>matchMedia("(min-width:760px) and (min-aspect-ratio:11/10)").matches;
 function reveal(el){const r=el.getBoundingClientRect(),u=rem();if(twoPane()){if(r.bottom>innerHeight)el.scrollIntoView({block:"nearest",behavior:"smooth"});return}
-const sit=!big()&&el.matches(".why")&&document.querySelector("#qBox .sit"),by=Math.min(r.bottom-(innerHeight-90*u),r.top-190*u,sit?sit.getBoundingClientRect().top-8*u:1e4);if(by>4)scrollBy({top:by,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+const sit=!big()&&el.matches(".why")&&document.querySelector("#qBox .sit"),by=Math.min(r.bottom-(innerHeight-108*u),r.top-240*u,sit?sit.getBoundingClientRect().top-74*u:1e4);if(by>4)scrollBy({top:by,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function countUp(el){if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const m=el.textContent.match(/^(\d+) \/ (\d+)$/);if(!m)return;
 const end=+m[1],tot=m[2],t0=performance.now(),dur=Math.min(700,200+end*25);el.textContent=`0 / ${tot}`;
 const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur)),v=Math.round(end*(1-(1-k)**3));el.textContent=`${v} / ${tot}`;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{el.textContent=`${end} / ${tot}`},dur+120)}
@@ -1027,7 +1192,7 @@ const modeName={drill:"Today’s drill",mock:"Mock exam",twins:"Twins",quick:"Qu
 function finish(early){clearTimers();freeze();const s=sess;sess=null;if(s.res.length&&(early!==true||s.res.length>=s.items.length))stepStreak();
 const ok=s.res.filter(r=>r.ok).length,mock=s.mode==="mock",n=mock?s.items.length:s.res.length,pass=mock?ok>=22:ok/n>=.7,wrong=s.res.filter(r=>!r.ok);
 const face=s.mode==="qbox"&&wrong.length?"ask":mock?(pass?"trophy":"oops"):!wrong.length?"star":mood(pass?"good":"more");
-let html=`<div class="rl"><div class="verdict" role="group" aria-label="${modeName[s.mode]}: ${ok} of ${n} right" style="padding-top:1.25rem"><b role="heading" aria-level="1">${modeName[s.mode]}</b>${bee(face,140)}<p class="score">${ok} / ${n}</p>`;
+let html=`<div class="sky rsky"><b role="heading" aria-level="1">${modeName[s.mode]}</b><div class="bee1">${bee(face,140)}</div><i class="w1"></i><i class="w2"></i></div><div class="rl"><div class="verdict" role="group" aria-label="${modeName[s.mode]}: ${ok} of ${n} right"><p class="score">${ok} / ${n}</p>`;
 if(mock){S.meta.mocks=[...(S.meta.mocks||[]),{d:today(),s:ok,n}].slice(-10);touch("meta");
 html+=`<span class="stamp ${pass?"y":"n"}">${pass?"Passed":"Not passed"}, 22 needed</span>${s.res.length<n?`<p class="small" style="margin-top:0.375rem">${n-s.res.length} unanswered when time ran out</p>`:""}`}
 else html+=`<p>${wrong.length?`${wrong.length} to look at again`:"No mistakes!"}</p>`;
@@ -1227,7 +1392,7 @@ $("loading").remove();$("tabs").hidden=false;$("saveBee").innerHTML=bee("cheer",
 catch(e){$("loading").innerHTML=bee("lost",140)+"<p>Couldn’t load the questions.<br>Check your connection and reload.</p>"}}
 boot();
 if("serviceWorker" in navigator&&!window.claude?.use&&(location.protocol==="https:"||location.hostname==="localhost")){try{
-const VERSION="biobuzz-v13",hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;
+const VERSION="biobuzz-v14",hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;
 const newer=()=>{const go=()=>{if(!sess&&curView!=="results")doReload();else pendingReload=true};if($("splash"))addEventListener("opened",go,{once:true});else go()};
 const doReload=()=>{if(reloaded)return;reloaded=true;try{sessionStorage.setItem("bz-upd","1")}catch(e){}location.reload()};
 navigator.serviceWorker.addEventListener("controllerchange",async()=>{const num=k=>+k.replace("biobuzz-v","")||0,ks=await caches.keys().catch(()=>[]);if(!hadSW||Math.max(...ks.map(num),0)<=num(VERSION))return;newer()});

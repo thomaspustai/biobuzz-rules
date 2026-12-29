@@ -44,14 +44,14 @@ html{font-size:clamp(12.500px,calc(var(--z,1)*min(4.100vw,2.250vh)),22px)}
 /* opening animation */
 #splash{position:fixed;inset:0;z-index:50;background:var(--honey);display:flex;align-items:center;justify-content:center;touch-action:none;will-change:transform}
 html.opening{overflow:hidden}
-.sp-in{display:flex;flex-direction:column;align-items:center;margin-top:3.75rem}
-.sp-hive{position:relative;width:min(56vw,40vh)}
-#spComb{width:100%;height:auto;overflow:visible;transform-origin:50% 100%}#spComb .c{transform-box:fill-box;transform-origin:center}
-#spBee{position:absolute;left:50%;bottom:calc(100% - 1.875rem);width:62%;margin-left:-31%}#spBee>div{transform-origin:50% 88%}#spBee svg{width:100%;height:auto;overflow:visible}
-#spName{font-size:min(14vw,9vh);line-height:1.15;font-weight:700;margin-top:1.375rem;display:flex;overflow:hidden;padding:0 0.375rem}#spName span{display:inline-block}
-#spBy{background:var(--ink);color:var(--bg);font-weight:700;font-size:1rem;padding:0.375rem 1.125rem;border-radius:1.25rem;margin-top:0.375rem}
-#spDrip{position:absolute;left:0;right:0;top:calc(100% - 3.75rem);height:11.875rem;pointer-events:none}
-#spDrip svg{position:absolute;left:0;top:0;width:100%;height:11.875rem}#spDrip path{fill:var(--honey)}#spDrip .d2,#spDrip .d3{display:none}
+
+
+
+
+
+
+
+
 
 /* share picture */
 #shareDlg{width:min(25rem,calc(100vw - 2rem));text-align:center}
@@ -278,8 +278,8 @@ h1{font-size:2rem}h2{font-size:1.375rem}
 #tabs .logo{white-space:nowrap}#tabs .logo b{display:block;font-size:1.4375rem;line-height:1.1}
 #tabs .logo img{width:3.125rem;height:3.125rem;border-radius:0.8125rem}
 /* opening */
-.sp-hive{width:min(20.625rem,46vh)}#spName{font-size:min(5.5rem,14vh)}#spBy{font-size:1.25rem;padding:0.5rem 1.5rem;border-radius:1.625rem}.sp-in{margin-top:min(5.625rem,12vh)}
-#spDrip svg{width:50.6%}#spDrip .d2{display:block;left:49.400%;transform:scaleX(-1)}
+
+
 /* home */
 
 
@@ -343,7 +343,7 @@ html{font-size:clamp(14px,calc(var(--z,1)*min(2.35vw,1.8vh)),46px)}
 /* ---------- wide: PCs, laptops, TVs, tablets and phones on their side ---------- */
 @media (min-width:520px) and (min-aspect-ratio:11/10){
 html{font-size:clamp(13.500px,calc(var(--z,1)*min(1.18vw,2.1vh)),48px)}
-#spDrip svg{width:33.900%}#spDrip .d2{left:33.050%}#spDrip .d3{display:block;left:66.100%}
+
 
 /* home */
 
@@ -412,7 +412,7 @@ html{font-size:clamp(13.500px,calc(var(--z,1)*min(1.18vw,2.1vh)),48px)}
 #qBox{padding-top:0}.idle{padding:0.75rem 1.125rem}.idle svg{width:5.25rem;height:5.25rem}
 .typed{margin-bottom:0.5rem}.typed span{width:2.875rem;height:3.1875rem;font-size:1.3125rem}.pad button{min-height:2.5rem;font-size:1.0625rem}.pad{gap:0.375rem}
 .verdict svg{width:5.25rem;height:5.25rem}.score{font-size:3.25rem}
-.sp-in{margin-top:12vh;display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto auto 1fr;column-gap:min(2.75rem,5vw);align-items:center}.sp-hive{grid-row:1/5;width:min(56vh,34vw)}#spName{grid-row:2;grid-column:2;margin:0;font-size:min(24vh,10vw)}#spBy{grid-row:3;grid-column:2;justify-self:start;white-space:nowrap;margin-top:0.5rem}
+
 }
 
 @media (min-width:520px) and (hover:hover), (min-width:520px) and (min-aspect-ratio:11/10) and (hover:hover){
@@ -610,66 +610,69 @@ body.focus .view{padding-top:0}
 #say{transform-origin:100% 80%;animation:sayPop .35s .25s cubic-bezier(.34,1.56,.64,1) both}@keyframes sayPop{from{transform:scale(0);opacity:0}}
 }
 #fbArea .card,#callBox{scroll-margin-top:6rem}
+/* opening */
+#splash{display:block;background:#fff8e6;will-change:auto}#splash svg{display:block}#splash text{font-family:Poppins,system-ui,sans-serif;fill:#2a1a06}#splash .tx{fill:#fff8e6}html.opening{overflow:visible}html.arriving #app{overflow:clip}
+html.arriving body{background:linear-gradient(var(--glass) 0 6rem,var(--honey) 0)}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true">
-<div class="sp-in"><div class="sp-hive"><svg id="spComb" viewBox="0 0 338 322"></svg><div id="spBee"><div><svg width="6.5rem" height="6.5rem" viewBox="0 0 200 200" role="img" aria-label="Referee bee, cheering">
-<ellipse cx="45" cy="92" rx="30" ry="20" transform="rotate(25 45 92)" fill="#fff" stroke="#2a1a06" stroke-width="5"></ellipse>
-<ellipse cx="155" cy="92" rx="30" ry="20" transform="rotate(-25 155 92)" fill="#fff" stroke="#2a1a06" stroke-width="5"></ellipse>
-<path d="M82 46Q76 28 64 24M118 46q6-18 18-22" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round"></path>
-<circle cx="63" cy="23" r="7" fill="#2a1a06"></circle><circle cx="137" cy="23" r="7" fill="#2a1a06"></circle>
-<clipPath id="bm"><ellipse cx="100" cy="110" rx="58" ry="68"></ellipse></clipPath>
-<g clip-path="url(#bm)"><rect width="200" height="200" fill="#ffc627"></rect><rect y="124" width="200" height="80" fill="#fff"></rect><path d="M50 124h14v70H50zM78 124h14v70H78zM108 124h14v70h-14zM136 124h14v70h-14z" fill="#2a1a06"></path><path d="M40 124h120" stroke="#2a1a06" stroke-width="5"></path></g>
-<ellipse cx="100" cy="110" rx="58" ry="68" fill="none" stroke="#2a1a06" stroke-width="5"></ellipse>
-<path d="M48 120L22 62" fill="none" stroke="#2a1a06" stroke-width="7" stroke-linecap="round"></path><path d="M152 120l26-58" fill="none" stroke="#2a1a06" stroke-width="7" stroke-linecap="round"></path><path d="M71 90q8-10 16 0" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M113 90q8-10 16 0" fill="none" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M86 102q14 24 28 0z" fill="#2a1a06" stroke="#2a1a06" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div></div>
-<p id="spName"></p><p id="spBy"><span>by B-Robo 19115</span></p></div>
-<div id="spDrip"><svg viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="d2" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg><svg class="d3" viewBox="0 0 390 172" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H390V118c-12 0-14 8-14 22a13 13 0 01-26 0c0-20-8-24-24-22s-20 4-40 2-18 8-18 36a12 12 0 01-24 0c0-28-6-34-30-34H128c-18 2-18 10-18 20a12 12 0 01-24 0c0-18-10-22-36-20S14 118 0 122z" fill="#e89a00"></path></svg></div>
-</div>
+<div id="splash" aria-hidden="true"></div>
 <script>
-/* Opening animation. Plays every time the page loads. Not after the app reloads itself for an update, so it never runs twice in a row. */
-(()=>{const s=document.getElementById("splash");let skip=false;
+/* Opening animation. An empty jar waits until the app is ready, honey pours in up to this person's own progress, the lid goes on, and the jar grows until it is the app.
+Plays every time the page loads. Not after the app reloads itself for an update, so it never runs twice in a row. */
+(()=>{const s=document.getElementById("splash"),root=document.documentElement;let skip=false;
 try{skip=!!sessionStorage.getItem("bz-upd");sessionStorage.removeItem("bz-upd")}catch(e){}
 const nav=performance.getEntriesByType?.("navigation")[0]?.type,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const force=location.search.includes("splash");
 if(!force&&(skip||nav==="back_forward"||still||document.hidden||!s.animate)){s.remove();return}
-const tc=document.querySelector("meta[name=theme-color]");tc.content="#ffc627";document.documentElement.classList.add("opening");
-const $=i=>document.getElementById(i),pop="cubic-bezier(.34,1.56,.64,1)",ease="cubic-bezier(.3,0,.2,1)",A=[];
-const an=(el,k,o)=>{const a=el.animate(k,{fill:"both",...o});A.push(a);return a};
-/* the logo: seven cells, four dark and three light, exactly like the app icon */
-const W=107.4,R=62,cell=[[0,0,1],[1,0,1],[.5,1,0],[-.5,1,1],[-1,0,1],[-.5,-1,0],[.5,-1,0]];
-const hex=(x,y,r)=>[[0,-1],[.866,-.5],[.866,.5],[0,1],[-.866,.5],[-.866,-.5]].map(p=>(x+p[0]*r).toFixed(1)+","+(y+p[1]*r).toFixed(1)).join(" ");
-$("spComb").innerHTML=cell.map(([a,b,d],i)=>{const x=169+a*W,y=161+b*93,h=hex(x,y,56);
-return `<g class="c"><clipPath id="sp${i}"><polygon points="${h}"/></clipPath><polygon points="${h}" fill="#fff8e6"/><g clip-path="url(#sp${i})"><path class="f" d="M${x-170} ${y-66}q15 -11 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V${y+70}H${x-170}z" fill="${d?"#2a1a06":"#ffe08a"}"/></g><polygon points="${h}" fill="none" stroke="#2a1a06" stroke-width="9" stroke-linejoin="round"/></g>`}).join("");
-const cs=[...document.querySelectorAll("#spComb .c")],fs=[...document.querySelectorAll("#spComb .f")];
-cs.forEach((c,i)=>an(c,[{transform:"scale(0) rotate(-40deg)"},{transform:"none"}],{duration:420,delay:60+i*55,easing:pop}));
-/* cells fill from the bottom row up, with a moving wave */
-fs.forEach((f,i)=>{const row=cell[i][1];an(f,[{transform:"translate(60px,140px)"},{transform:"translate(0,-4px)"}],{duration:760,delay:520+(1-row)*190+i*18,easing:"cubic-bezier(.35,.1,.3,1)"})});
-/* the bee flies in, circles once, lands, and the hive gives under its weight */
-const b=$("spBee"),bi=b.firstElementChild,w=[...b.querySelectorAll("svg > ellipse")].slice(0,2),k=Math.min(innerWidth,innerHeight*1.1);
-an(b,[{transform:`translate(${-k*.75}px,3.75rem) rotate(18deg) scale(.7)`,easing:"cubic-bezier(.3,.1,.5,1)"},{transform:`translate(${-k*.2}px,-9.375rem) rotate(8deg) scale(.85)`,offset:.32,easing:"ease-in-out"},{transform:`translate(${k*.25}px,-6.875rem) rotate(-14deg) scale(.95)`,offset:.62,easing:"ease-in-out"},{transform:"translate(0,-2.875rem) rotate(0) scale(1)",offset:.86,easing:"cubic-bezier(.5,0,.9,.6)"},{transform:"none"}],{duration:1320,delay:420});
-an(bi,[{transform:"scale(1)"},{transform:"scale(1.12,.84)",offset:.3},{transform:"scale(.95,1.07)",offset:.62},{transform:"scale(1)"}],{duration:380,delay:1740,easing:"ease-out"});
-an($("spComb"),[{transform:"none"},{transform:"translateY(0.5625rem) scale(1.03,.965)",offset:.3},{transform:"translateY(-0.1875rem) scale(.99,1.012)",offset:.65},{transform:"none"}],{duration:420,delay:1730,easing:"ease-out"});
-w.forEach((e,i)=>{const r=i?-25:25;e.style.transformBox="fill-box";e.style.transformOrigin="center";e.removeAttribute("transform");
-an(e,[{transform:`rotate(${r}deg)`},{transform:`rotate(${r*1.9}deg) scaleY(.4)`}],{duration:62,iterations:28,direction:"alternate"})});
-/* the name */
-$("spName").innerHTML=[..."BuzzRef"].map(c=>`<span>${c}</span>`).join("");
-[...$("spName").children].forEach((c,i)=>an(c,[{transform:"translateY(110%) rotate(12deg)",opacity:0},{transform:"none",opacity:1}],{duration:430,delay:1180+i*48,easing:pop}));
-an($("spBy"),[{clipPath:"inset(0 50% 0 50% round 20px)"},{clipPath:"inset(0 0 0 0 round 20px)"}],{duration:380,delay:1720,easing:ease});
-/* the whole screen lifts off like honey pouring upwards */
-const T=2480,out=an(s,[{transform:"none"},{transform:"translateY(-6px)",offset:.12},{transform:"translateY(calc(-100% - 12rem))"}],{duration:680,delay:T,easing:"cubic-bezier(.6,0,.25,1)"});
-let done=false,held=false;const end=()=>{if(done)return;done=true;s.remove();document.documentElement.classList.remove("opening");dispatchEvent(new Event("opened"));tc.content=document.body.dataset.tc||"#2a1a06"};
-out.onfinish=()=>{if(!tapped&&last&&performance.now()-last>250&&shown<T+2000)A.forEach(a=>a.currentTime=at);else end()};
-/* counted in frames that were really shown. After a freeze (or a hidden tab) it goes on where it was instead of skipping ahead. If it ever hangs, the app still opens */
-let last=0,at=0,shown=0,tapped=false,stop=false;const watch=n=>{if(done||stop)return;const d=last?n-last:0,c=out.currentTime||0;last=n;shown+=Math.min(d,100);
-if(d>250&&held&&!tapped&&c>at+100)A.forEach(a=>a.currentTime=at);else at=c;
-if(shown>T+2000)end();else requestAnimationFrame(watch)};requestAnimationFrame(watch);
-/* hold the first frame until Poppins is ready, so no letter ever shows in another font */
-A.forEach(a=>a.pause());const play=()=>{if(!held&&!done){held=true;A.forEach(a=>a.play())}};
-Promise.race([document.fonts.load("700 48px Poppins","BuzzRef19115"),new Promise(r=>setTimeout(r,600))]).then(play,play);
-s.addEventListener("pointerdown",()=>{if(out.currentTime<T){tapped=true;out.currentTime=T}});
-s._a=A;s._stop=()=>{held=stop=true;A.forEach(a=>a.pause())};
-})();
+const tc=document.querySelector("meta[name=theme-color]");tc.content="#fff8e6";root.classList.add("opening");
+const E=q=>document.querySelector(q),cl=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,f1=x=>x.toFixed(1),mix=(a,b,e)=>a+(b-a)*e;
+s.innerHTML=`<svg width="100%" height="100%"><defs><clipPath id="oJ"><path/></clipPath><clipPath id="oL"><rect/></clipPath><clipPath id="oI"><rect width="100" height="100" rx="26"/></clipPath></defs><path class="gl" fill="#e3f1f2"/><g clip-path="url(#oJ)"><path class="bk" fill="#e89a00"/></g><path class="rb" fill="#ffc627"/><g clip-path="url(#oJ)"><path class="ft" fill="#ffc627"/></g><path class="sh" stroke="#fff"/><g class="nm" visibility="hidden"><text class="n" text-anchor="middle" font-weight="700" letter-spacing="-.03em"></text><text class="of" text-anchor="middle" font-weight="600"></text></g><path class="ol" fill="none"/><path class="ld"/><path class="rd" fill="#5a4017"/><g clip-path="url(#oL)"><g class="br"><g class="ic"><image href="images/icons/icon-192.png" width="100" height="100" clip-path="url(#oI)"/></g><text class="tx" font-weight="700" fill="#fff8e6">BuzzRef</text></g></g></svg>`;
+const q=c=>s.querySelector(c),P=(el,o)=>{for(const k in o)el.setAttribute(k,o[k])},el={jc:q("#oJ path"),lc:q("#oL rect"),gl:q(".gl"),bk:q(".bk"),rb:q(".rb"),ft:q(".ft"),sh:q(".sh"),nm:q(".nm"),n:q(".n"),of:q(".of"),ol:q(".ol"),ld:q(".ld"),rd:q(".rd"),br:q(".br"),ic:q(".ic"),tx:q(".tx")};
+/* the jar: x walls, n neck, l lid, y heights. It is drawn from these numbers, so it can grow into the screen */
+const glass=g=>{const n=g.yN,m=g.yS-n;return `M${f1(g.n0)} ${f1(n)}V${f1(n+m*.12)}C${f1(g.n0)} ${f1(n+m*.62)} ${f1(g.x0)} ${f1(n+m*.42)} ${f1(g.x0)} ${f1(g.yS)}V${f1(g.yB-g.rb)}Q${f1(g.x0)} ${f1(g.yB)} ${f1(g.x0+g.rb)} ${f1(g.yB)}H${f1(g.x1-g.rb)}Q${f1(g.x1)} ${f1(g.yB)} ${f1(g.x1)} ${f1(g.yB-g.rb)}V${f1(g.yS)}C${f1(g.x1)} ${f1(n+m*.42)} ${f1(g.n1)} ${f1(n+m*.62)} ${f1(g.n1)} ${f1(n+m*.12)}V${f1(n)}Z`};
+const small=(W,H,k)=>{const c=W/2,w=126*k,t=H/2-134*k;return{x0:c-w,x1:c+w,n0:c-w*.74,n1:c+w*.74,l0:c-w*.84,l1:c+w*.84,y0:t-62*k,yL:t+2*k,yN:t,yS:t+58*k,yB:t+318*k,rb:52*k,r:13*k,rs:15*k,rh:9*k}};
+/* where it ends: the lid is the app's own top bar, the walls and the bottom are outside the screen */
+let end0=null;const target=(W,H)=>{const u=parseFloat(getComputedStyle(root).fontSize)/16,big=innerWidth>=520,bar=E(big?"#tabs":"#lid").getBoundingClientRect(),V=E(".view.on"),sky=V?.querySelector(".sky"),R=e=>e.getBoundingClientRect(),m=W*.1+20*u,b=bar.bottom;
+if(!sky||!b)return null;const c=V.id==="v-home"&&E("#cnt b"),nm=E(big?"#tabs .logo b":"#lid b"),ic=E(big?"#tabs .logo img":"#lid img"),rg=document.createRange();rg.selectNodeContents(nm);
+return{u,big,V,sky,lvl:R(sky).bottom-22*u,wl:(big?420:200)*u,cnt:c&&{x:R(c).left+R(c).width/2,y:R(c).top+R(c).height/2+parseFloat(getComputedStyle(c).fontSize)*.35,f:parseFloat(getComputedStyle(c).fontSize)},ic:R(ic),nm:rg.getBoundingClientRect(),fs:parseFloat(getComputedStyle(nm).fontSize),g:{x0:-m,x1:W+m,n0:0,n1:W,l0:0,l1:W,y0:-24*u,yL:b,yN:b-4*u,yS:b+70*u,yB:H+90*u,rb:70*u,r:(big?18:14)*u,rs:(big?14:13)*u,rh:(big?9:7)*u}}};
+const wave=(x,y,a,l,W,H)=>{let d=`M${f1(x)} ${f1(y)}q${f1(l/4)} ${f1(-a)} ${f1(l/2)} 0`;for(let p=x+l/2;p<W+l;p+=l/2)d+=`t${f1(l/2)} 0`;return d+`V${H+300}H${f1(x)}Z`};
+/* the times; more honey pours longer */
+let N=0,M=0,L0=240,L1,D0,D1,W0,W1,Z0=1e9,Z1=1e9;const plan=()=>{const p=M?N/M:0;L1=L0+240+580*Math.sqrt(p);D0=L1-10;D1=D0+190;W0=D1+10;W1=W0+270;Z0=W1+20;Z1=Z0+480};plan();Z0=Z1=1e9;
+function draw(t){const W=root.clientWidth,H=innerHeight,k=Math.min(W/390,H/(W<520?700:640),2.6),a=small(W,H,k),z=t>=Z0&&(end0||=target(W,H)),e=z?io(cl(t,Z0,Z1)):0,g={};for(const i in a)g[i]=z?mix(a[i],z.g[i],e):a[i];
+const p=glass(g),part=M?Math.max(.025,N/M):.025,top=a.yB-9*k-(a.yB-a.yN-25*k)*part,dry=g.yB+16*k,lv0=dry+(top-dry)*(1-(1-cl(t,L0,L1))**1.8),lvl=z?mix(lv0,z.lvl,e):lv0,wl=mix(95*k,z?z.wl:0,e),am=mix(9*k*(1-.6*cl(t,L1,L1+500))*Math.min(1,.4+part*3),z?20*z.u:0,e),bk=lvl-mix(6*k,z?11*z.u:0,e);
+const meet=(c,x)=>{if(!z)return x;const o=z.sky.querySelector(c).getBoundingClientRect().left;return x+(o+Math.round((x-o)/wl)*wl-x)*cl(e,.4,1)},x1=meet(".w2",g.x0-2*wl+Math.sin(t/170)*18*k),x2=meet(".w1",g.x0-1.6*wl-Math.sin(t/170)*18*k),ln={stroke:"#2a1a06","stroke-width":f1(4*k*(1-e)+(z?4*z.u:0)*e)};
+el.jc.setAttribute("d",p);el.gl.setAttribute("d",p);P(el.ol,{d:p,stroke:"#2a1a06","stroke-width":f1(5.5*k*(1-e**7)),"stroke-linejoin":"round"});P(el.bk,{d:t>L0?wave(x2,bk,am*1.15,wl,W+99,H):"",...ln});P(el.ft,{d:t>L0?wave(x1,lvl,am,wl,W+99,H):"",...ln});
+/* the honey that pours in */
+const rx=W/2+73*k,tail=t>L1-150?(t-L1+150)**2/260*k:0,ra=-20+tail,rh=Math.min(lvl+10*k,a.yB-3*k,-20+(t-40)**2/52*k*H/844),sw=y=>rx+Math.sin(y/70/k+t/130)*3.5*k;let d="";
+if(M&&t>40&&rh-ra>14*k){const l=[],r=[];for(let i=0;i<=16;i++){const y=ra+(rh-ra)*i/16,w=11*k*(i===0&&tail?.4:i===16&&rh<lvl?.75:1);l.push(f1(sw(y)-w)+" "+f1(y));r.unshift(f1(sw(y)+w)+" "+f1(y))}d="M"+[...l,...r].join("L")+"Z"}P(el.rb,{d,stroke:"#2a1a06","stroke-width":4.5*k,"stroke-linejoin":"round"});
+P(el.sh,{d:`M${f1(g.x0+17*k)} ${f1(g.yS+6*k)}v${f1(74*k)}m0 ${f1(16*k)}v${f1(8*k)}`,"stroke-width":8*k,"stroke-linecap":"round",opacity:f1(1-e)});
+/* the number: in the middle of the air above a low level, or in the middle of the honey under a high one, so the surface never stops on it */
+if(M){const ny=(part<=.5?a.yN+top:top+a.yB)/2+15*k,nx=W/2,to=z&&z.cnt,fx=to?mix(nx,to.x,e):nx,fy=to?mix(ny,to.y,e):ny;P(el.nm,{visibility:"visible",opacity:to||!z?1:f1(1-cl(e,0,.4))});P(el.n,{x:f1(fx),y:f1(fy),"font-size":f1(mix(78*k,to?to.f:78*k,e))});el.n.textContent=Math.round(N*cl(t,L0,L1-40));P(el.of,{x:nx,y:f1(ny+25*k),"font-size":f1(16*k),opacity:f1(1-cl(e,0,.15))});el.of.textContent=`of ${M} rules`}
+/* the lid falls on with the logo on it, and turns a little */
+const dn=cl(t,D0,D1),up=(M?-(1-dn*dn)*(a.yL+70*k):-9e3)+Math.sin(cl(t,D1,D1+130)*Math.PI)*3*k,y0=g.y0+up,yL=g.yL+up,tw=io(cl(t,W0,W1)),r=g.r;
+P(el.ld,{fill:"#2a1a06",d:`M${f1(g.l0+r)} ${f1(y0)}H${f1(g.l1-r)}q${f1(r)} 0 ${f1(r)} ${f1(r)}V${f1(yL-r)}q0 ${f1(r)} ${f1(-r)} ${f1(r)}H${f1(g.l0+r)}q${f1(-r)} 0 ${f1(-r)} ${f1(-r)}V${f1(y0+r)}q0 ${f1(-r)} ${f1(r)} ${f1(-r)}Z`});
+d="";for(let x=g.l0+r+((tw*20*k)%g.rs);x<g.l1-r-g.rs*.3;x+=g.rs)d+=`M${f1(x)} ${f1(yL-g.rh)}h${f1(g.rs*.23)}v${f1(g.rh)}h${f1(-g.rs*.23)}z`;el.rd.setAttribute("d",d);
+P(el.lc,{x:f1(g.l0),y:f1(y0),width:f1(g.l1-g.l0),height:f1(yL-y0)});const big=z?z.big:innerWidth>=520,is=36*k,iy=a.y0+8.5*k,ix=big?a.l0+150*k:a.l0+27*k,tx=big?a.l0+26*k:ix+is+11*k,ty=iy+is/2+9.5*k,i=z?{x:mix(ix,z.ic.left,e),y:mix(iy,z.ic.top,e),w:mix(is,z.ic.width,e)}:{x:ix,y:iy,w:is};
+P(el.br,{transform:`translate(${f1((tw-1)*20*k)} ${f1(up)})`});P(el.ic,{transform:`translate(${f1(i.x)} ${f1(i.y)}) scale(${(i.w/100).toFixed(4)})`});P(el.tx,{x:f1(z?mix(tx,z.nm.left,e):tx),y:f1(z?mix(ty,z.nm.top+z.nm.height/2+z.fs*.35,e):ty),"font-size":f1(mix(27*k,z?z.fs:0,e))});}
+/* the real page takes over: what hangs on the lid comes down with it, the rest comes up out of the honey */
+function arrive(z){const{V,sky,u}=z,H=innerHeight,out="cubic-bezier(.16,.84,.3,1)",an=(e,k,d,t,o={})=>e?.animate(k,{duration:d,delay:t,easing:out,fill:"backwards",...o});root.classList.add("arriving");setTimeout(()=>root.classList.remove("arriving"),720);
+const low=[],from=(e,y,t=0)=>an(e,[{translate:`0 ${y}px`},{translate:"0 0"}],y<0?340:400,t);
+for(const c of sky.children)if(!c.matches(".w1,.w2,.bee1,#homeBee,#say"))from(c,-c.getBoundingClientRect().bottom-20*u);const bk=V.querySelector(".back");if(bk&&!bk.contains(sky))from(bk,-bk.getBoundingClientRect().bottom-20*u);
+for(let e=sky;e!==V;e=e.parentNode)for(const c of e.parentNode.children)if(c!==e&&c!==bk)low.push(...(c.id==="hAct"?[...c.children].filter(x=>x.id!=="cnt"):[c]));low.forEach(e=>from(e,H*.8));
+/* the rest of the top bar */
+for(const e of z.big?document.querySelectorAll("#tabs button"):[E("#lid small"),E("#goPrefs")])an(e,[{opacity:0},{opacity:1}],300,60,{easing:"ease-out"});if(z.big)an(E("#tabs .logo span"),[{color:"transparent"},{}],300,60,{easing:"ease-out"});
+if(!z.big)an(E("#tabs"),[{translate:"0 110%"},{translate:"0 0"}],260,0);
+const b=sky.querySelector("#homeBee,.bee1");if(b&&!b.querySelector(".smash"))an(b,[[140,0,"cubic-bezier(.2,.7,.3,1)"],[-18,.6,"ease-in-out"],[0,1]].map(([y,offset,easing="linear"])=>({translate:`0 ${y*u}px`,clipPath:`inset(${-90*u}px ${-60*u}px ${y*u}px)`,offset,easing})),480,40,{easing:"linear"});
+an(E("#say"),[{scale:0},{scale:1}],210,430)}
+let done=false,stop=false,t=0,last=0,idle=0,go=false;
+const end=()=>{if(done)return;done=true;const z=end0;s.remove();root.classList.remove("opening");dispatchEvent(new Event("opened"));tc.content=document.body.dataset.tc||"#2a1a06";if(z&&t>=Z1)try{arrive(z)}catch(e){}};
+/* its own clock: after a freeze it goes on where it was. If the app takes too long to load, the jar gets out of the way */
+const tick=n=>{if(done||stop)return;const d=last?n-last:0;last=n;if(go)t+=Math.min(d,50);else if((idle+=Math.min(d,100))>9000)return end();try{draw(t)}catch(e){return end()}if(go&&t>=Z0&&!end0||t>=Z1)return end();requestAnimationFrame(tick)};
+const fonts=Promise.race([Promise.all([document.fonts.load("700 48px Poppins","BuzzRef0123456789"),document.fonts.load("600 16px Poppins","of rules")]),new Promise(r=>setTimeout(r,600))]);
+addEventListener("ready",e=>{const x=e.detail;if(!x)return end();const f=()=>{N=x.n;M=x.m;plan();go=true};fonts.then(f,f)},{once:true});
+s.addEventListener("pointerdown",()=>{if(!go)end();else if(t<Z0)t=Z0});s.addEventListener("wheel",e=>e.preventDefault(),{passive:false});
+s._stop=()=>{stop=true};s._go=x=>{t=x;draw(x)};s._len=()=>Z1;s._end=x=>{t=x;draw(x);end()};draw(0);requestAnimationFrame(tick)})();
 </script>
 <header id="lid"><img src="images/icons/icon-192.png" alt="" width="38" height="38"><b>BuzzRef</b><small>by B-Robo #19115</small><button id="goPrefs" aria-label="Settings"><svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18M9 4v6M15 14v6" stroke="#2a1a06" stroke-width="2.5"></path></svg></button></header>
 <main id="app">
@@ -975,12 +978,12 @@ jarLevel(full,AR().length);
 /* what the bee says */
 $("say").hidden=!!smashing;$("say").textContent=done?full===AR().length?"The jar is full!":PARTY.includes(S.meta.streak)?`${S.meta.streak} days in a row!`:"Done for today. Sweet!":!full&&!c.learning?"Hi! Let’s fill this jar.":hr>=18?on?"It’s late! Save your streak.":"There’s still time today.":!on?"Wake me up with a drill.":hr>=12?"Not done yet?":due?`Morning! ${due} ${due===1?"rule is":"rules are"} waiting.`:"Morning! Ready?";
 drawHive()}
-/* how high the honey stands: rises from the bottom after the opening animation, and from the old level after a quiz */
+/* how high the honey stands: it rises from the old level after a quiz */
 let jarP=null;
-function jarLevel(full,n){const V=$("v-home"),p=full/n,hi=p>=.6,set=x=>V.style.setProperty("--p",x),hs=$("hs"),box=$(hi?"hAct":"hSky"),wait=document.documentElement.classList.contains("opening");
+function jarLevel(full,n){const V=$("v-home"),p=full/n,hi=p>=.6,set=x=>V.style.setProperty("--p",x),hs=$("hs"),box=$(hi?"hAct":"hSky");
 $("cnt").innerHTML=`<b>${full}</b> of ${n} rules learned`;V.classList.toggle("high",hi);if(hs.parentNode!==box)box.prepend(hs);
-const from=wait?0:jarP,low=hi?.6:0;if(from!==null&&from!==p){$("hSky").style.transition="none";set(Math.max(low,Math.min(from,hi?1:.6)));void $("hSky").offsetHeight;$("hSky").style.transition=""}
-if(!wait)set(p);jarP=wait?0:p}
+const from=jarP,low=hi?.6:0;if(from!==null&&from!==p){$("hSky").style.transition="none";set(Math.max(low,Math.min(from,hi?1:.6)));void $("hSky").offsetHeight;$("hSky").style.transition=""}
+set(p);jarP=p}
 const cellMsg=id=>`${id}: ${RM[id].h}`;
 /* mouse: hover shows the number, click opens. touch: first tap shows it, second tap opens */
 $("hive").addEventListener("click",e=>{const g=e.target.closest("g[data-id]");if(!g)return;const id=g.dataset.id;
@@ -1388,11 +1391,11 @@ async function boot(){try{
 const [rj,qj]=await Promise.all([fetch("data/rules.json").then(r=>r.json()),fetch("data/questions.json").then(r=>r.json())]);
 R=rj.rules;SEC=rj.sections;TW=rj.twins;R.forEach(r=>RM[r.id]=r);
 Q=qj.filter(q=>q.kind!=="qbox"&&RM[q.answer==="NONE"?q.related:q.answer]);QB=qj.filter(q=>q.kind==="qbox");
-$("loading").remove();$("tabs").hidden=false;$("saveBee").innerHTML=bee("cheer",56);route();startSync()}
-catch(e){$("loading").innerHTML=bee("lost",140)+"<p>Couldn’t load the questions.<br>Check your connection and reload.</p>"}}
+$("loading").remove();$("tabs").hidden=false;$("saveBee").innerHTML=bee("cheer",56);route();const al=AR();dispatchEvent(new CustomEvent("ready",{detail:{n:al.filter(r=>["drilled","ready"].includes(status(r.id))).length,m:al.length}}));startSync()}
+catch(e){dispatchEvent(new CustomEvent("ready"));$("loading").innerHTML=bee("lost",140)+"<p>Couldn’t load the questions.<br>Check your connection and reload.</p>"}}
 boot();
 if("serviceWorker" in navigator&&!window.claude?.use&&(location.protocol==="https:"||location.hostname==="localhost")){try{
-const VERSION="biobuzz-v14",hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;
+const VERSION="biobuzz-v15",hadSW=!!navigator.serviceWorker.controller;let reloaded=false,pendingReload=false;
 const newer=()=>{const go=()=>{if(!sess&&curView!=="results")doReload();else pendingReload=true};if($("splash"))addEventListener("opened",go,{once:true});else go()};
 const doReload=()=>{if(reloaded)return;reloaded=true;try{sessionStorage.setItem("bz-upd","1")}catch(e){}location.reload()};
 navigator.serviceWorker.addEventListener("controllerchange",async()=>{const num=k=>+k.replace("biobuzz-v","")||0,ks=await caches.keys().catch(()=>[]);if(!hadSW||Math.max(...ks.map(num),0)<=num(VERSION))return;newer()});

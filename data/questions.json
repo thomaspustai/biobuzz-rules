@@ -277,11 +277,14 @@
 "distractors": [
 "G201",
 "G204",
-"G205"
+"G203"
 ],
 "explain": "G202 lists throwing MATCHES or playing beneath your ability to manipulate rankings as a breach of the Competition Integrity Contract. Deciding that it was deliberate is the REFEREE's judgment.",
 "basis": "rule",
 "refcall": true,
+"avoid": [
+"G205"
+],
 "id": "G202-1"
 },
 {
@@ -297,6 +300,9 @@
 "explain": "Deliberately missing RPs to manipulate rankings is a listed G202 example. Whether it was deliberate is for the REFEREES to judge.",
 "basis": "rule",
 "refcall": true,
+"avoid": [
+"G205"
+],
 "id": "G202-2"
 },
 {
@@ -307,11 +313,14 @@
 "distractors": [
 "G201",
 "G204",
-"G205"
+"G203"
 ],
 "explain": "G202 lists asking other teams to deliberately miss RPs or play beneath their ability to manipulate rankings. Making the request is itself the violation.",
 "basis": "rule",
 "refcall": false,
+"avoid": [
+"G205"
+],
 "id": "G202-3"
 },
 {
@@ -327,6 +336,9 @@
 "explain": "Asking teams not to show up to their MATCH is a listed G202 example. G203 would cover the team that fails to show, not the team that asked.",
 "basis": "rule",
 "refcall": false,
+"avoid": [
+"G205"
+],
 "id": "G202-4"
 },
 {
@@ -342,6 +354,9 @@
 "explain": "G202 lists taunting opponents as a breach of the Competition Integrity Contract during a MATCH. The severity of the response is at the Head REFEREE's discretion.",
 "basis": "rule",
 "refcall": true,
+"avoid": [
+"G205"
+],
 "id": "G202-5"
 },
 {
@@ -351,12 +366,15 @@
 "related": null,
 "distractors": [
 "G204",
-"G205",
+"G203",
 "G423"
 ],
 "explain": "Distracting or disrupting opponents is a listed G202 example. The REFEREE judges whether the behavior meets that bar.",
 "basis": "rule",
 "refcall": true,
+"avoid": [
+"G205"
+],
 "id": "G202-6"
 },
 {
@@ -537,6 +555,9 @@
 "explain": "G205 says a YELLOW-CARD-only violation in a team's possible last MATCH before cards clear gets increased scrutiny and will likely result in a RED CARD. 'Likely' leaves it to the Head REFEREE.",
 "basis": "rule",
 "refcall": true,
+"avoid": [
+"G202"
+],
 "id": "G205-2"
 },
 {
@@ -4156,7 +4177,7 @@
 },
 {
 "kind": "situation",
-"text": "The original MATCH badly damaged its FIELD. Can the replay be played on another FIELD?",
+"text": "The original MATCH badly damaged its FIELD, so a team asks to play the replay on another FIELD. Which rule covers this?",
 "answer": "T202",
 "related": null,
 "distractors": [
@@ -4216,7 +4237,7 @@
 },
 {
 "kind": "situation",
-"text": "Only DRIVE TEAM badges are allowed in the ARENA, and the team member who wants to go to the Question Box does not have one. Can they swap badges?",
+"text": "Only DRIVE TEAM badges are allowed in the ARENA, and the team member who wants to go to the Question Box does not have one. Which rule covers swapping badges?",
 "answer": "T301",
 "related": null,
 "distractors": [
@@ -4227,6 +4248,7 @@
 "explain": "The T301 note says team members are permitted to swap buttons (badges) within their team as needed to access the Question Box.",
 "basis": "note",
 "refcall": false,
+"nocall": true,
 "id": "T301-3"
 },
 {
@@ -4242,6 +4264,7 @@
 "explain": "The T301 note says teams should not record interactions without consent, pointing to E116.",
 "basis": "note",
 "refcall": false,
+"nocall": true,
 "id": "T301-4"
 },
 {
@@ -4411,7 +4434,7 @@
 },
 {
 "kind": "situation",
-"text": "Before ruling on a gameplay question, the Head REFEREE talks with the FTA and the Event Director. A team asks whether that is allowed.",
+"text": "Before ruling on a gameplay question, the Head REFEREE talks with the FTA and the Event Director. A team says that is not allowed.",
 "answer": "T401",
 "related": null,
 "distractors": [
@@ -4426,7 +4449,7 @@
 },
 {
 "kind": "situation",
-"text": "Two teams disagree about whether a ROBOT action during a MATCH should have been a MAJOR FOUL. Who has the final say, and under which rule?",
+"text": "Two teams disagree about whether a ROBOT action during a MATCH should have been a MAJOR FOUL. Which rule says who has the final say?",
 "answer": "T401",
 "related": null,
 "distractors": [
@@ -4456,7 +4479,7 @@
 },
 {
 "kind": "situation",
-"text": "A ROBOT's battery dies mid-MATCH and it stops moving, but no REFEREE says anything. A team asks if it now counts as DISABLED.",
+"text": "A ROBOT's battery dies mid-MATCH and it stops moving, but no REFEREE says anything. A team says the ROBOT now counts as DISABLED.",
 "answer": "T402",
 "related": null,
 "distractors": [
@@ -4501,7 +4524,7 @@
 },
 {
 "kind": "situation",
-"text": "A team complains to event staff that its pit is too small and has no power outlet. Whose decision is this, under which rule?",
+"text": "A team complains to event staff that its pit is too small and has no power outlet. Which rule says whose decision this is?",
 "answer": "T403",
 "related": null,
 "distractors": [
@@ -4771,7 +4794,7 @@
 },
 {
 "kind": "situation",
-"text": "A team plays Qualification MATCH 40 and is also scheduled for MATCH 41. Which rule guarantees them a minimum break, and how long?",
+"text": "A team plays Qualification MATCH 40 and is also scheduled for MATCH 41. Which rule guarantees them a minimum break?",
 "answer": "T406",
 "related": null,
 "distractors": [
@@ -4786,7 +4809,7 @@
 },
 {
 "kind": "situation",
-"text": "In the Playoffs, an ALLIANCE wins and is due back on the FIELD for its next MATCH right away. Which rule sets their minimum break, and how long?",
+"text": "In the Playoffs, an ALLIANCE wins and is due back on the FIELD for its next MATCH right away. Which rule sets their minimum break?",
 "answer": "T406",
 "related": null,
 "distractors": [
@@ -4921,7 +4944,7 @@
 },
 {
 "kind": "situation",
-"text": "In a Qualification MATCH, one red team gets a RED CARD. Its ALLIANCE partner asks whether it also loses its MATCH points.",
+"text": "In a Qualification MATCH, one red team gets a RED CARD. Its ALLIANCE partner fears it will lose its MATCH points too.",
 "answer": "T601",
 "related": null,
 "distractors": [
@@ -4936,7 +4959,7 @@
 },
 {
 "kind": "situation",
-"text": "Blue wins a Qualification MATCH, but one blue team is DISQUALIFIED. The other blue team asks if it still gets its RANKING POINTS.",
+"text": "Blue wins a Qualification MATCH, but one blue team is DISQUALIFIED. The other blue team fears it will lose its RANKING POINTS too.",
 "answer": "T601",
 "related": null,
 "distractors": [
@@ -5037,6 +5060,7 @@
 "explain": "The T701 note says a team planning not to take part in the playoff tournament should tell the Event Director and Head REFEREE early.",
 "basis": "note",
 "refcall": false,
+"nocall": true,
 "id": "T701-5"
 },
 {
@@ -5311,7 +5335,7 @@
 },
 {
 "kind": "situation",
-"text": "A team at a Dual Division event asks whether it competes for awards only against teams in its own division.",
+"text": "A team at a Dual Division event thinks it competes for awards only against teams in its own division.",
 "answer": "T802",
 "related": null,
 "distractors": [

@@ -1,6 +1,6 @@
 // BIOBUZZ rules: offline support.
 // Bump VERSION whenever you upload changed files.
-const VERSION = "biobuzz-v15";
+const VERSION = "biobuzz-v16";
 const SHELL = [
   "./",
   "index.html",
